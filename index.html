@@ -49,8 +49,11 @@ const games=[
  {id:'minecraft',name:'Minecraft',desc:'Sandbox • Rasmiy web versiya emas',cat:'sandbox',emoji:'🧱',tag:'ADD URL',art:'block',url:''},
  {id:'roblox',name:'Roblox',desc:'Game platform • Web link kerak',cat:'sandbox',emoji:'🟦',tag:'ADD URL',art:'space',url:''},
  {id:'quake',name:'Classic FPS',desc:'Browser FPS • Demo / URL kerak',cat:'arcade',emoji:'🎯',tag:'ADD URL',art:'arcade',url:''}
+,
+ {id:'neverball',name:'Neverball',desc:'Haqiqiy 3D brauzer o‘yini • bepul va open-source',cat:'driving',emoji:'🌐',tag:'REAL WEB GAME',art:'racer',url:'https://play.neverball.org',actual:true},
+ {id:'playkovo',name:'PlayKovo Arcade',desc:'Brauzerda ochiladigan ko‘plab HTML5 o‘yinlar katalogi',cat:'arcade',emoji:'🕹️',tag:'GAME LIBRARY',art:'arcade',url:'https://playkovo.com',actual:true},
+ {id:'gugi',name:'Gugi Games',desc:'Racing, puzzle va boshqa brauzer o‘yinlari katalogi',cat:'arcade',emoji:'🎮',tag:'GAME LIBRARY',art:'space',url:'https://gugi.io',actual:true}
 ];let selected=null,playMode='phone',filter='all',pair='';let audio;
 function sound(){if(!document.getElementById('soundToggle')?.checked)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(620,audio.currentTime);o.frequency.exponentialRampToValueAtTime(900,audio.currentTime+.045);g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.075);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.08)}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('button'))sound()});
-function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>el.classList.remove('show'),2400)}
-function renderGames(){let q=(document.getElementById('search').value||'').toLowerCase();let arr=games.filter(g=>(filter==='all'||g.cat===filter||filter==='custom'&&g.custom)&&(g.name.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q)));document.getElementById('games').innerHTML=arr.map(g=>`<button class="game glass" onclick="selectGame('${g.id}')"><div class="art ${g.art}"><span clas
+functio
