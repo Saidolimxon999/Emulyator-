@@ -96,7 +96,7 @@
   #finale p { margin-top: 14px; }
   #hint { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); font-size: 11px; letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; opacity: 0.8; }
 </style>
-</head>
+<style id="mobile-pad-style">#mobile-pad{position:fixed;z-index:99999;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:none;justify-content:space-between;align-items:flex-end;padding:0 16px;pointer-events:none;touch-action:none;font:700 12px system-ui}#mobile-pad .mp-left,#mobile-pad .mp-right{display:flex;flex-direction:column;gap:8px;pointer-events:auto}#mobile-pad .mp-left>div{display:flex;gap:8px}#mobile-pad button{min-width:48px;height:48px;border:1px solid #9eeaff99;border-radius:15px;background:#06172bd9;color:#e8fbff;box-shadow:0 0 16px #27cfff44,inset 0 1px #fff3;backdrop-filter:blur(12px);font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}#mobile-pad .mp-right{display:grid;grid-template-columns:repeat(2,auto)}#mobile-pad button:active,#mobile-pad button.down{background:#168acbdb;transform:scale(.94)}@media(pointer:coarse),(max-width:800px){#mobile-pad{display:flex}}</style></head>
 <body>
 <canvas id="view"></canvas>
 <div id="hud" class="layer">
@@ -5631,5 +5631,5 @@ three/build/three.module.js:
    *)
 */
 </script>
-</body>
+<div id="mobile-pad" aria-label="Touch controls"><div class="mp-left"><button data-mkey="KeyW">▲</button><div><button data-mkey="KeyA">◀</button><button data-mkey="KeyS">▼</button><button data-mkey="KeyD">▶</button></div></div><div class="mp-right"><button data-mkey="Space">RISE</button><button data-mkey="KeyC">SINK</button><button data-mkey="KeyE">WAKE</button><button data-mkey="KeyQ">SONAR</button><button data-mkey="KeyF">LAMP</button></div></div><script id="mobile-pad-logic">(function(){const pad=document.getElementById('mobile-pad');if(!pad)return;const held=new Map();function key(code,type){window.dispatchEvent(new KeyboardEvent(type,{code:code,key:code==='Space'?' ':code.replace('Key',''),bubbles:true,cancelable:true}));}function down(e){e.preventDefault();const b=e.currentTarget,code=b.dataset.mkey;if(held.has(e.pointerId))return;held.set(e.pointerId,code);b.classList.add('down');try{b.setPointerCapture(e.pointerId)}catch(_){}key(code,'keydown')}function up(e){const code=held.get(e.pointerId);if(!code)return;held.delete(e.pointerId);e.currentTarget.classList.remove('down');key(code,'keyup')}pad.querySelectorAll('[data-mkey]').forEach(b=>{b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)});window.addEventListener('blur',()=>{for(const code of held.values())key(code,'keyup');held.clear();pad.querySelectorAll('.down').forEach(b=>b.classList.remove('down'))});})();</script></body>
 </html>
