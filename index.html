@@ -92,6 +92,7 @@ let snake=[],food={},dir={x:1,y:0},tick=0;
 let ball={x:400,y:250,vx:5,vy:3,r:10},paddle=350,ai=350,bricks=[];
 let grid=[],turn=0,mem=[],revealed=[],matched=[],cursor=0,reactionState='wait',reactionAt=0,reactionStart=0,blocks=[],player=380;
 function init(){
+reactionStart=0;reactionState='wait';
 if(id==='snake'){snake=[{x:8,y:7},{x:7,y:7},{x:6,y:7}];dir={x:1,y:0};food={x:15,y:7};}
 if(id==='pong'){ball={x:400,y:250,vx:5,vy:3,r:10};paddle=210;ai=210;}
 if(id==='breakout'){ball={x:400,y:410,vx:4,vy:-5,r:9};paddle=340;bricks=Array.from({length:35},(_,i)=>({x:35+(i%7)*105,y:55+Math.floor(i/7)*34,on:true}));}
