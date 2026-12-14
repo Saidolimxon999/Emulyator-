@@ -65,6 +65,14 @@ button:focus-visible,.game:focus-visible,input:focus-visible{outline:2px solid v
 #controllerPanel .remote-pad.compact{gap:18px}
 #controllerPanel .remote-pad.compact .dpad,#controllerPanel .remote-pad.compact .abpad{transform:scale(.88)}
 @media(max-width:480px){.remote-pad{gap:12px;padding:12px 6px}.controller-tools,.controller-settings-grid{grid-template-columns:1fr}.controller-settings{padding:11px}}
+
+/* Illustrated premium game covers */
+.cover{height:158px;position:relative;overflow:hidden;background:#071426}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .3s ease}
+.game:hover .cover img{transform:scale(1.055);filter:saturate(1.12) brightness(1.06)}
+.cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(3,8,18,.56));pointer-events:none}
+.cover .cover-label{position:absolute;z-index:1;left:12px;bottom:10px;font-size:10px;letter-spacing:.18em;color:#f2fbff;text-shadow:0 2px 8px #000;font-weight:800}
+@media(max-width:480px){.cover{height:126px}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar glass"><div class="brand"><div class="logo">✦</div> FIVEPLAY</div>
