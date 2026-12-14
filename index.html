@@ -34,7 +34,7 @@ main{min-width:0}.top{display:flex;align-items:center;justify-content:space-betw
 <div class="brand"><div class="logo">✦</div> FIVEPLAY</div>
 <nav class="nav">
 <button class="active" data-page="home">⌂ <span>Asosiy</span></button><button data-page="library">▦ <span>O‘yinlar</span></button><button data-page="play">▶ <span>O‘yin oynasi</span></button><button data-page="connect">⌁ <span>Ulanish</span></button><button data-page="settings">⚙ <span>Sozlamalar</span></button>
-</nav><div class="sidebottom"><span class="online"></span>Tizim tayyor<br><br>FivePlay Web Hub · v4.1</div>
+</nav><div class="sidebottom"><span class="online"></span>Tizim tayyor<br><br>FivePlay Web Hub · v5.0</div>
 </aside>
 <main>
 <header class="top"><div><div class="eyebrow">NEXT LEVEL PLAY</div><b style="font-size:18px">Gaming Center</b></div><label class="search glass">⌕ <input id="search" placeholder="O‘yin qidirish..."></label><div class="topright"><span class="chip hideMobile">● Reklamasiz interfeys</span><span class="chip" id="clock">--:--</span></div></header>
@@ -51,36 +51,21 @@ main{min-width:0}.top{display:flex;align-items:center;justify-content:space-betw
 <section id="play" class="page"><div class="spread"><div><div class="eyebrow">PLAYER</div><h1 style="margin:5px 0">O‘yin oynasi</h1><p class="muted" id="playingTitle">O‘yin tanlanmagan</p></div><button class="close" data-go="library">← Kutubxonaga</button></div><div class="panel glass"><div class="spread" style="margin-bottom:12px"><b id="frameTitle">FivePlay Player</b><span class="tag">WEB PLAYER</span></div><iframe id="gameFrame" class="gameframe" title="FivePlay ichki o‘yin oynasi" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" allow="fullscreen; autoplay; gamepad" referrerpolicy="no-referrer" srcdoc="<body style='background:#080d1b;color:#aebbd7;font:16px system-ui;display:grid;place-items:center;text-align:center'><div><div style='font-size:48px'>🎮</div><h2>O‘yin tanlang</h2><p>Kutubxonadan o‘yin kartasini bosing.</p></div></body>"></iframe><p class="muted" style="font-size:12px" id="playerNotice">O‘yin FivePlay ichidagi oynada ochiladi. Tashqi saytga o‘tish tugmasi yo‘q. Agar manba sayt ichki oynada ishlashga ruxsat bermasa, o‘yin bloklangan deb ko‘rsatiladi.</p></div></section>
 <section id="connect" class="page"><div class="eyebrow">SECOND SCREEN</div><h1>Telefon — joystick · TV — ekran</h1><div class="panel glass"><p class="muted">Televizorda FivePlay’ni ochib TV rejimini boshlang. Telefon QR-kodni skanerlab joystickga aylanadi. Internet aloqasi talab qilinishi mumkin.</p><div class="row"><button class="primary" id="hostMode">📺 TV rejimini boshlash</button><span class="chip" id="connectionStatus">Ulanmagan</span></div><div id="hostPanel" style="display:none;margin-top:18px"><b>Telefon bilan ulanish</b><p class="muted">QR-kodni telefon bilan skanerlang.</p><div class="row"><div id="qrholder"></div><div><div class="eyebrow">ULANISH ID</div><strong id="paircode" style="font-size:18px;word-break:break-all">—</strong></div></div></div><div id="controllerPanel" style="display:none;margin-top:18px"><div class="spread"><b>🎮 Masofaviy joystick</b><span class="tag">PHONE MODE</span></div><p class="muted">Tugmalarni bosib ushlab turing.</p><div class="remote-pad"><div class="dpad"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div class="abpad"><button data-key="KeyY">Y</button><button data-key="KeyB">B</button><button data-key="KeyA">A</button><button data-key="KeyX">X</button></div></div><div class="row" style="justify-content:center"><button class="smallbtn" data-key="Escape">PAUSE</button><button class="smallbtn" data-key="Enter">START</button></div></div><div class="sectionhead"><h2>Moslik haqida</h2></div><p class="muted" style="font-size:13px">Telefon buyruqlari TV brauzeriga yuboriladi. Tashqi sayt ichidagi o‘yinlar brauzer xavfsizligi sababli buyruqlarni qabul qilmasligi mumkin. To‘liq boshqaruv uchun o‘yin gamepad yoki masofaviy boshqaruvni qo‘llashi kerak.</p></div></section>
 <section id="settings" class="page"><div class="eyebrow">PREFERENCES</div><h1>Sozlamalar</h1><div class="panel glass"><div class="setting"><div><b>Interfeys animatsiyalari</b><div class="muted">Oyna va tugmalarning harakati</div></div><input class="switch" type="checkbox" checked id="animations"></div><div class="setting"><div><b>Tugma tovushlari</b><div class="muted">Menyu bosilganda qisqa tovush</div></div><input class="switch" type="checkbox" id="sounds"></div><div class="setting"><div><b>Shaffoflik</b><div class="muted">Glass blur kuchi</div></div><select class="field" id="blur"><option value="16">Yengil</option><option value="28" selected>Yuqori</option><option value="38">Juda yuqori</option></select></div><div class="setting"><div><b>Grafika profili</b><div class="muted">Faqat interfeys sifatiga ta’sir qiladi</div></div><select class="field" id="quality"><option>Tejamkor</option><option selected>Balans</option><option>Yuqori</option></select></div><div class="setting"><div><b>Internet tezligini tekshirish</b><div class="muted">Taxminiy ping</div></div><button class="primary" id="testNetwork">Tekshirish</button></div><div class="setting"><div><b>FPS hisoblagichi</b><div class="muted">Brauzer interfeysi</div></div><span class="tag" id="fpsSetting">-- FPS</span></div><div class="setting"><div><b>Reklama</b><div class="muted">Ilova ichida reklama bloklari yo‘q</div></div><span class="tag">O‘CHIRILGAN</span></div></div></section>
-<footer>FivePlay v4.1 · Tashqi saytlardagi kontent mustaqil boshqariladi</footer>
+<footer>FivePlay v5.0 · Ichki HTML5 o‘yinlar</footer>
 </main></div>
 <div class="modalback" id="modal"><div class="modal glass"><div class="spread"><h2>O‘yin qo‘shish</h2><button class="close" id="closeModal">✕</button></div><p class="muted">Foydalanishga ruxsat berilgan HTML5 o‘yin havolasini kiriting.</p><input id="newName" class="field" style="width:100%;margin:6px 0" placeholder="O‘yin nomi"><input id="newUrl" class="field" style="width:100%;margin:6px 0" placeholder="https://..."><button class="primary" style="width:100%;margin-top:10px" id="saveGame">Saqlash</button></div></div><div id="toast" role="status"></div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 'use strict';
 const games=[
-{name:'2048',cat:'puzzle',emoji:'🔢',desc:'Raqamli puzzle',url:'https://play2048.co/',c1:'#254b70',c2:'#16233d'},
-{name:'HexGL',cat:'arcade',emoji:'🏎️',desc:'Futuristik poyga',url:'https://hexgl.bkcore.com/play/',c1:'#174c64',c2:'#17244b'},
-{name:'Little Alchemy 2',cat:'puzzle',emoji:'🧪',desc:'Elementlarni birlashtiring',url:'https://littlealchemy2.com/',c1:'#55427c',c2:'#252044'},
-{name:'Classic Snake',cat:'arcade',emoji:'🐍',desc:'Klassik arcade',url:'https://playsnake.org/',c1:'#245b48',c2:'#172e32'},
-{name:'Pac-Man',cat:'arcade',emoji:'👾',desc:'Arcade klassikasi',url:'https://www.google.com/logos/2010/pacman10-i.html',c1:'#6b4a16',c2:'#2e2043'},
-{name:'Tetris',cat:'puzzle',emoji:'🧩',desc:'Bloklar boshqotirmasi',url:'https://tetris.com/play-tetris',c1:'#3750a0',c2:'#27204e'},
-{name:'A Dark Room',cat:'action',emoji:'🌌',desc:'Matnli sarguzasht',url:'https://adarkroom.doublespeakgames.com/',c1:'#343a4d',c2:'#111827'},
-{name:'Cookie Clicker',cat:'arcade',emoji:'🍪',desc:'Idle o‘yin',url:'https://orteil.dashnet.org/cookieclicker/',c1:'#78502d',c2:'#33203a'},
-{name:'Minesweeper',cat:'puzzle',emoji:'💣',desc:'Mantiqiy boshqotirma',url:'https://minesweeper.online/',c1:'#46566d',c2:'#202d43'},
-{name:'Chess',cat:'puzzle',emoji:'♟️',desc:'Shaxmat',url:'https://www.chess.com/play/computer',c1:'#44614d',c2:'#182d2b'},
-{name:'Sudoku',cat:'puzzle',emoji:'🔢',desc:'Sonli boshqotirma',url:'https://sudoku.com/',c1:'#355b80',c2:'#182843'},
-{name:'Slope',cat:'arcade',emoji:'🔴',desc:'Tezkor arcade',url:'https://slopegame.online/',c1:'#315c7b',c2:'#171e3e'},
-{name:'Krunker',cat:'action',emoji:'🎯',desc:'Brauzer FPS',url:'https://krunker.io/',c1:'#4b526f',c2:'#20243a'},
-{name:'GeoGuessr',cat:'puzzle',emoji:'🌍',desc:'Geografik topishmoq',url:'https://www.geoguessr.com/',c1:'#426d62',c2:'#1b353b'},
-{name:'Cut the Rope',cat:'puzzle',emoji:'🍬',desc:'Fizikaga asoslangan puzzle',url:'https://www.crazygames.com/game/cut-the-rope',c1:'#527b48',c2:'#233c32'},
-{name:'Moto X3M',cat:'arcade',emoji:'🏍️',desc:'Mototsikl poygasi',url:'https://www.crazygames.com/game/moto-x3m',c1:'#765331',c2:'#30253c'},
-{name:'Fireboy & Watergirl',cat:'arcade',emoji:'🔥',desc:'Ikki qahramonli sarguzasht',url:'https://www.coolmathgames.com/0-fireboy-water-girl-in-the-forest-temple',c1:'#315c85',c2:'#30204b'},
-{name:'Idle Breakout',cat:'arcade',emoji:'🟣',desc:'Arkanoid uslubidagi o‘yin',url:'https://www.coolmathgames.com/0-idle-breakout',c1:'#563e83',c2:'#211b43'},
-{name:'The Wiki Game',cat:'puzzle',emoji:'📚',desc:'Bilim va tezkorlik',url:'https://www.thewikigame.com/',c1:'#52677a',c2:'#26364a'},
-{name:'Gartic Phone',cat:'arcade',emoji:'✏️',desc:'Do‘stlar bilan chizish',url:'https://garticphone.com/',c1:'#4c5480',c2:'#242448'},
-{name:'1 on 1 Soccer',cat:'arcade',emoji:'⚽',desc:'Quenq klassik futbol o‘yini',url:'https://static.quenq.com/games/1-on-1-soccer/',c1:'#246c55',c2:'#18364b'},
-{name:'Bloxorz',cat:'puzzle',emoji:'🧊',desc:'Blokni teshikka olib boring',url:'https://static.quenq.com/games/bloxorz/',c1:'#45618b',c2:'#1c2948'},
-{name:'Club 300 Bowling',cat:'arcade',emoji:'🎳',desc:'Klassik bouling',url:'https://quenq.com/arcade/data/games/club-300-bowling/',c1:'#6b4b78',c2:'#2a294c'}
+{name:'Snake',cat:'arcade',emoji:'🐍',desc:'Klassik ilon o‘yini',builtin:'snake',c1:'#245b48',c2:'#172e32'},
+{name:'Pong',cat:'arcade',emoji:'🏓',desc:'Raketka bilan to‘pni qaytaring',builtin:'pong',c1:'#174c64',c2:'#17244b'},
+{name:'Breakout',cat:'arcade',emoji:'🧱',desc:'G‘ishtlarni to‘p bilan sindiring',builtin:'breakout',c1:'#3750a0',c2:'#27204e'},
+{name:'2048',cat:'puzzle',emoji:'🔢',desc:'Bir xil raqamlarni birlashtiring',builtin:'2048',c1:'#254b70',c2:'#16233d'},
+{name:'Tic Tac Toe',cat:'puzzle',emoji:'⭕',desc:'Kompyuterga qarshi X va O',builtin:'tictactoe',c1:'#44614d',c2:'#182d2b'},
+{name:'Memory Match',cat:'puzzle',emoji:'🧠',desc:'Bir xil kartalarni toping',builtin:'memory',c1:'#55427c',c2:'#252044'},
+{name:'Reaction Test',cat:'arcade',emoji:'⚡',desc:'Reaksiya tezligini sinang',builtin:'reaction',c1:'#6b4a16',c2:'#2e2043'},
+{name:'Block Dodger',cat:'arcade',emoji:'🚀',desc:'To‘siqlardan chap-o‘ngga qoching',builtin:'dodger',c1:'#315c7b',c2:'#171e3e'}
 ];
 let activeFilter='all',currentUrl='',currentSlide=0,slideTimer=null,pairingCode='';
 const $=id=>document.getElementById(id);
@@ -90,7 +75,70 @@ function gameCard(g){return '<article class="game glass" data-game="'+encodeURIC
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderGames(query=''){const q=query.trim().toLowerCase();const list=games.filter(g=>(activeFilter==='all'||g.cat===activeFilter)&&(!q||(g.name+' '+g.desc+' '+g.cat).toLowerCase().includes(q)));$('libraryCards').innerHTML=list.map(gameCard).join('')||'<p class="muted">Bu qidiruv bo‘yicha o‘yin topilmadi.</p>'}
 function renderFeatured(){ $('featured').innerHTML=games.slice(0,4).map(gameCard).join('') }
-function launchGame(name){const g=games.find(x=>x.name===name);if(!g)return;currentUrl=g.url;$('playingTitle').textContent=g.name+' — '+g.desc;$('frameTitle').textContent=g.name;$('playerNotice').textContent='O‘yin FivePlay ichida yuklanmoqda. Tashqi saytga yo‘naltirish o‘chirilgan.';$('gameFrame').src='about:blank';requestAnimationFrame(()=>$('gameFrame').src=g.url);go('play')}
+
+function builtinDoc(id){
+const html = \`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><style>
+*{box-sizing:border-box}body{margin:0;background:#080d1b;color:#eef5ff;font:16px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}h2{margin:8px}#hint{color:#9eb2d2;font-size:13px;text-align:center;padding:0 10px}canvas{width:min(94vw,900px);height:auto;max-height:72vh;aspect-ratio:8/5;background:#101a2e;border:1px solid #71d7ff66;border-radius:14px;touch-action:none}.pad{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}.pad button{background:#1c3150;color:white;border:1px solid #71d7ff88;border-radius:12px;padding:12px 18px;font-size:18px;touch-action:none}
+</style></head><body><h2 id="title"></h2><div id="hint">TV joystick yoki klaviatura bilan boshqaring · Enter — qayta boshlash</div><canvas id="c" width="800" height="500"></canvas><div class="pad"><button data-k="ArrowLeft">◀</button><button data-k="ArrowUp">▲</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button><button data-k="Enter">START</button><button data-k="Space">●</button></div><script>
+const id='__GAME__',c=document.getElementById('c'),x=c.getContext('2d'),W=800,H=500;
+document.getElementById('title').textContent=({snake:'Snake',pong:'Pong',breakout:'Breakout','2048':'2048',tictactoe:'Tic Tac Toe',memory:'Memory Match',reaction:'Reaction Test',dodger:'Block Dodger'})[id]||'FivePlay';
+const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});addEventListener('keyup',e=>keys[e.code]=false);
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>keys[k]=false))});
+let last=0,score=0,over=false,started=false;
+function text(t,y=250,size=30){x.fillStyle='#f4f8ff';x.font='bold '+size+'px system-ui';x.textAlign='center';x.fillText(t,W/2,y)}
+function bg(){x.fillStyle='#0d172a';x.fillRect(0,0,W,H)}
+function reset(){score=0;over=false;started=false;init()}
+let snake=[],food={},dir={x:1,y:0},tick=0;
+let ball={x:400,y:250,vx:5,vy:3,r:10},paddle=350,ai=350,bricks=[];
+let grid=[],turn=0,mem=[],revealed=[],matched=[],cursor=0,reactionState='wait',reactionAt=0,reactionStart=0,blocks=[],player=380;
+function init(){
+if(id==='snake'){snake=[{x:8,y:7},{x:7,y:7},{x:6,y:7}];dir={x:1,y:0};food={x:15,y:7};}
+if(id==='pong'){ball={x:400,y:250,vx:5,vy:3,r:10};paddle=210;ai=210;}
+if(id==='breakout'){ball={x:400,y:410,vx:4,vy:-5,r:9};paddle=340;bricks=Array.from({length:35},(_,i)=>({x:35+(i%7)*105,y:55+Math.floor(i/7)*34,on:true}));}
+if(id==='2048'){grid=Array.from({length:4},()=>[0,0,0,0]);spawn();spawn();}
+if(id==='tictactoe'){grid=Array(9).fill('');turn=0;cursor=4;}
+if(id==='memory'){mem=['🍎','🚀','🎮','🌙','🍎','🚀','🎮','🌙'].sort(()=>Math.random()-.5);revealed=[];matched=[];}
+if(id==='reaction'){reactionState='wait';reactionAt=0;reactionStart=0;}
+if(id==='dodger'){player=380;blocks=[];}
+}
+function spawn(){let a=[];grid.forEach((r,y)=>r.forEach((v,z)=>{if(!v)a.push([y,z])}));if(a.length){let [y,z]=a[Math.floor(Math.random()*a.length)];grid[y][z]=Math.random()<.88?2:4}}
+function move2048(d){let moved=false;for(let i=0;i<4;i++){let vals=[];for(let j=0;j<4;j++){let y=d==='up'?j:d==='down'?3-j:i,z=d==='left'?j:d==='right'?3-j:i;vals.push(grid[y][z])}let arr=vals.filter(Boolean);for(let k=0;k<arr.length-1;k++)if(arr[k]===arr[k+1]){arr[k]*=2;score+=arr[k];arr.splice(k+1,1)}while(arr.length<4)arr.push(0);for(let j=0;j<4;j++){let y=d==='up'?j:d==='down'?3-j:i,z=d==='left'?j:d==='right'?3-j:i;if(grid[y][z]!==arr[j])moved=true;grid[y][z]=arr[j]}}if(moved)spawn()}
+function clickGame(e){const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
+if(id==='tictactoe'&&turn===0&&!over){let z=Math.floor(mx/(W/3)),y=Math.floor(my/(H/3)),n=y*3+z;if(!grid[n]){grid[n]='X';turn=1;let free=grid.map((v,i)=>v?null:i).filter(v=>v!==null);if(checkWin('X'))over=true;else if(free.length){let ai=free[Math.floor(Math.random()*free.length)];grid[ai]='O';turn=0;if(checkWin('O')||!grid.includes(''))over=true}}}
+if(id==='memory'&&!over){let n=Math.floor(mx/(W/4))+Math.floor(my/(H/2))*4;if(n<8&&!matched.includes(n)&&!revealed.includes(n)){revealed.push(n);if(revealed.length===2){if(mem[revealed[0]]===mem[revealed[1]])matched.push(...revealed);setTimeout(()=>revealed=[],650);if(matched.length===8)over=true}}}
+if(id==='reaction'){if(reactionState==='ready'){score=Math.round(performance.now()-reactionAt);reactionState='done';over=true}else if(reactionState==='wait'){reactionState='early';over=true}}
+}
+c.addEventListener('pointerdown',clickGame);
+function checkWin(p){for(let a of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(a.every(i=>grid[i]===p))return true;return false}
+function update(dt){
+if(keys.Enter){if(over){reset();keys.Enter=false;return}if(!started)started=true}
+if(id==='snake'&&!over){if(keys.ArrowUp&&dir.y!==1)dir={x:0,y:-1};if(keys.ArrowDown&&dir.y!==-1)dir={x:0,y:1};if(keys.ArrowLeft&&dir.x!==1)dir={x:-1,y:0};if(keys.ArrowRight&&dir.x!==-1)dir={x:1,y:0};tick+=dt;if(tick>115){tick=0;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.x>=20||h.y<0||h.y>=12||snake.some(p=>p.x===h.x&&p.y===h.y)){over=true}else{snake.unshift(h);if(h.x===food.x&&h.y===food.y){score++;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*12)}}else snake.pop()}}}
+if(id==='pong'&&!over){if(keys.ArrowUp)paddle-=7;if(keys.ArrowDown)paddle+=7;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.y<10||ball.y>490)ball.vy*=-1;ai+=(ball.y-ai-40)*.035;if(ball.x<55&&ball.y>paddle&&ball.y<paddle+80)ball.vx=Math.abs(ball.vx)*1.04;if(ball.x>745&&ball.y>ai&&ball.y<ai+80)ball.vx=-Math.abs(ball.vx)*1.02;if(ball.x<0||ball.x>800){score+=ball.x>800?1:0;ball={x:400,y:250,vx:ball.x<0?5:-5,vy:3};if(score>=5)over=true}}
+if(id==='breakout'&&!over){if(keys.ArrowLeft)paddle-=8;if(keys.ArrowRight)paddle+=8;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<10||ball.x>790)ball.vx*=-1;if(ball.y<10)ball.vy*=-1;if(ball.y>455&&ball.x>paddle&&ball.x<paddle+120)ball.vy=-Math.abs(ball.vy);bricks.forEach(b=>{if(b.on&&ball.x>b.x&&ball.x<b.x+90&&ball.y>b.y&&ball.y<b.y+22){b.on=false;ball.vy*=-1;score++}});if(ball.y>510)over=true;if(score===35)over=true}
+if(id==='2048'&&!over){for(let k of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'])if(keys[k]){move2048(({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'})[k]);keys[k]=false}}
+if(id==='tictactoe'&&!over){if(keys.ArrowLeft){cursor=Math.max(0,cursor-1);keys.ArrowLeft=false}if(keys.ArrowRight){cursor=Math.min(8,cursor+1);keys.ArrowRight=false}if(keys.ArrowUp){cursor=Math.max(0,cursor-3);keys.ArrowUp=false}if(keys.ArrowDown){cursor=Math.min(8,cursor+3);keys.ArrowDown=false}if(keys.Enter&&turn===0&&!grid[cursor]){grid[cursor]='X';turn=1;let f=grid.map((v,i)=>v?null:i).filter(v=>v!==null);if(checkWin('X')||!f.length)over=true;else{grid[f[Math.floor(Math.random()*f.length)]]='O';turn=0;if(checkWin('O')||!grid.includes(''))over=true}keys.Enter=false}}
+if(id==='reaction'&&reactionState==='wait'&&reactionStart===0){reactionStart=performance.now();setTimeout(()=>{if(reactionState==='wait'){reactionState='ready';reactionAt=performance.now()}},1200+Math.random()*2500)}
+if(id==='dodger'&&!over){if(keys.ArrowLeft)player-=7;if(keys.ArrowRight)player+=7;tick+=dt;if(tick>550){tick=0;blocks.push({x:Math.random()*750,y:-30})}blocks.forEach(b=>b.y+=3.8);blocks=blocks.filter(b=>b.y<520);if(blocks.some(b=>Math.abs(b.x-player)<32&&b.y>410&&b.y<480))over=true;score+=dt*.01}
+}
+function draw(){
+bg();x.fillStyle='#71d7ff';x.textAlign='left';x.font='18px system-ui';x.fillText('BALL: '+Math.floor(score),20,30);
+if(id==='snake'){for(let p of snake){x.fillStyle='#58e6ad';x.fillRect(p.x*40+2,p.y*40+2,36,36)}x.fillStyle='#ffcc68';x.fillRect(food.x*40+4,food.y*40+4,32,32)}
+if(id==='pong'){x.fillStyle='#71d7ff';x.fillRect(35,paddle,15,80);x.fillRect(750,ai,15,80);x.beginPath();x.arc(ball.x,ball.y,ball.r,0,7);x.fill();text('Birinchi 5 ochko yutadi',470,18)}
+if(id==='breakout'){x.fillStyle='#71d7ff';x.fillRect(paddle,465,120,15);x.beginPath();x.arc(ball.x,ball.y,ball.r,0,7);x.fill();bricks.forEach((b,i)=>{if(b.on){x.fillStyle=['#71d7ff','#a88cff','#58e6ad'][i%3];x.fillRect(b.x,b.y,90,22)}})}
+if(id==='2048'){grid.forEach((r,y)=>r.forEach((v,z)=>{x.fillStyle=v?'#'+(['71d7ff','a88cff','58e6ad','ffcc68'][Math.min(3,Math.log2(v)-1)]):'#1b2942';x.fillRect(170+z*116,65+y*100,106,90);if(v){x.fillStyle='#07101d';x.font='bold 30px system-ui';x.textAlign='center';x.fillText(v,223+z*116,120+y*100)}}));text('2048 ga yeting',35,16)}
+if(id==='tictactoe'){grid.forEach((v,i)=>{let xx=i%3,yy=Math.floor(i/3);x.strokeStyle='#55708f';x.lineWidth=4;x.strokeRect(250+xx*100,100+yy*100,100,100);x.fillStyle=v==='X'?'#71d7ff':'#ffcc68';x.font='bold 55px system-ui';x.textAlign='center';x.fillText(v,300+xx*100,170+yy*100);if(i===cursor){x.strokeStyle='#58e6ad';x.lineWidth=3;x.strokeRect(253+xx*100,103+yy*100,94,94)}});text('Strelkalar + Enter',450,18)}
+if(id==='memory'){mem.forEach((v,i)=>{let show=matched.includes(i)||revealed.includes(i);x.fillStyle=show?'#294a69':'#25314b';x.fillRect(160+(i%4)*125,110+Math.floor(i/4)*150,110,130);x.fillStyle='#fff';x.font='40px system-ui';x.textAlign='center';x.fillText(show?v:'?',215+(i%4)*125,190+Math.floor(i/4)*150)})}
+if(id==='reaction'){x.fillStyle=reactionState==='ready'?'#32c985':reactionState==='early'?'#d65b68':'#b17a42';x.fillRect(200,100,400,280);text(reactionState==='wait'?'YASHIL BO‘LISHINI KUTING':reactionState==='ready'?'HOZIR BOSING!':reactionState==='done'?score+' ms':reactionState==='early'?'Juda erta bosdingiz':'',260,24);if(reactionState==='done')text('Enter — qayta boshlash',320,18)}
+if(id==='dodger'){x.fillStyle='#71d7ff';x.fillRect(player,435,40,40);x.fillStyle='#ffcc68';blocks.forEach(b=>x.fillRect(b.x,b.y,45,30))}
+if(!started&&!over&&id!=='2048'&&id!=='tictactoe'&&id!=='memory'&&id!=='reaction')text('Boshlash uchun Enter yoki START',260,22);
+if(over&&id!=='reaction')text('TUGADI · Enter — qayta boshlash',260,26);
+}
+function loop(t){let dt=Math.min(40,t-last);last=t;update(dt);draw();requestAnimationFrame(loop)}init();requestAnimationFrame(loop);
+<\/script></body></html>\`;
+return html.replace('__GAME__',id);
+}
+
+function launchGame(name){const g=games.find(x=>x.name===name);if(!g)return;currentUrl='';$('playingTitle').textContent=g.name+' — '+g.desc;$('frameTitle').textContent=g.name;$('playerNotice').textContent='FivePlay ichida joylashtirilgan o‘yin. Internet yoki tashqi saytga yo‘naltirish talab qilinmaydi.';$('gameFrame').src='about:blank';$('gameFrame').srcdoc=builtinDoc(g.builtin);go('play')}
 function showSlide(index){currentSlide=index;document.querySelectorAll('.hero-slide').forEach((s,i)=>s.classList.toggle('active',i===index));document.querySelectorAll('.hero-dot').forEach((s,i)=>s.classList.toggle('active',i===index))}
 function startSlides(){clearInterval(slideTimer);slideTimer=setInterval(()=>showSlide((currentSlide+1)%3),5500)}
 function openAdd(){$('modal').classList.add('show');$('newName').focus()}
@@ -101,12 +149,12 @@ function joinCode(){const value=$('joincode').value.trim();if(!/^\d{6}$/.test(va
 function testNetwork(){const start=performance.now();$('netstate').textContent='Tekshirilmoqda...';const img=new Image();img.onload=img.onerror=()=>{const ms=Math.max(1,Math.round(performance.now()-start));$('ping').textContent=ms+' ms';$('speed').textContent='—';$('netstate').textContent='Taxminiy javob vaqti';toast('Tekshiruv tugadi')};img.src='https://www.google.com/favicon.ico?'+Date.now()}
 document.addEventListener('click',e=>{const nav=e.target.closest('[data-page]');if(nav){go(nav.dataset.page);return}const goBtn=e.target.closest('[data-go]');if(goBtn){go(goBtn.dataset.go);return}const card=e.target.closest('[data-game]');if(card){launchGame(decodeURIComponent(card.dataset.game));return}const filter=e.target.closest('[data-filter]');if(filter){activeFilter=filter.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===filter));renderGames($('search').value);return}const dot=e.target.closest('[data-slide-to]');if(dot){showSlide(Number(dot.dataset.slideTo));return}const stick=e.target.closest('[data-stick]');if(stick){toast('Joystick demo: '+stick.dataset.stick);return}});
 $('search').addEventListener('input',e=>{activeFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));renderGames(e.target.value);if(e.target.value.trim())go('library')});
-$('openAdd').addEventListener('click',openAdd);$('closeModal').addEventListener('click',closeModal);$('saveGame').addEventListener('click',addGame);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});$('makeCode').addEventListener('click',makeCode);$('joinCode').addEventListener('click',joinCode);$('testNetwork').addEventListener('click',testNetwork);
+$('openAdd').addEventListener('click',openAdd);$('closeModal').addEventListener('click',closeModal);$('saveGame').addEventListener('click',addGame);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});$('testNetwork').addEventListener('click',testNetwork);
 let remotePeer=null,remoteConn=null;
 function remoteStatus(s){$('connectionStatus').textContent=s}
 function sendRemoteKey(key,action){if(remoteConn&&remoteConn.open)remoteConn.send({type:'key',key,action})}
 function setupRemoteButtons(){document.querySelectorAll('.remote-pad [data-key]').forEach(btn=>{const key=btn.dataset.key;const down=e=>{e.preventDefault();btn.classList.add('pressed');sendRemoteKey(key,'down')};const up=e=>{e.preventDefault();btn.classList.remove('pressed');sendRemoteKey(key,'up')};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,up))})}
-function startTvMode(){if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}if(remotePeer)remotePeer.destroy();remotePeer=new Peer();remoteStatus('TV ishga tushmoqda...');remotePeer.on('open',id=>{const link=location.href.split('#')[0]+'?controller='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img class="qr" alt="Joystick QR" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';remoteStatus('Telefon kutilmoqda')});remotePeer.on('connection',conn=>{remoteConn=conn;conn.on('open',()=>remoteStatus('Telefon ulandi ✓'));conn.on('data',data=>{if(!data||data.type!=='key')return;const type=data.action==='down'?'keydown':'keyup';window.dispatchEvent(new KeyboardEvent(type,{key:data.key,code:data.key,bubbles:true,cancelable:true}))});conn.on('close',()=>remoteStatus('Telefon uzildi'))});remotePeer.on('error',e=>{remoteStatus('Ulanish xatosi');toast('Ulanish xatosi: '+e.type)})}
+function startTvMode(){if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}if(remotePeer)remotePeer.destroy();remotePeer=new Peer();remoteStatus('TV ishga tushmoqda...');remotePeer.on('open',id=>{const link=location.href.split('#')[0]+'?controller='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img class="qr" alt="Joystick QR" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';remoteStatus('Telefon kutilmoqda')});remotePeer.on('connection',conn=>{remoteConn=conn;conn.on('open',()=>remoteStatus('Telefon ulandi ✓'));conn.on('data',data=>{if(!data||data.type!=='key')return;const type=data.action==='down'?'keydown':'keyup';const frame=$('gameFrame');try{frame.contentWindow.dispatchEvent(new KeyboardEvent(type,{key:data.key,code:data.key,bubbles:true,cancelable:true}));frame.contentDocument.dispatchEvent(new KeyboardEvent(type,{key:data.key,code:data.key,bubbles:true,cancelable:true}))}catch(err){window.dispatchEvent(new KeyboardEvent(type,{key:data.key,code:data.key,bubbles:true,cancelable:true}))}});conn.on('close',()=>remoteStatus('Telefon uzildi'))});remotePeer.on('error',e=>{remoteStatus('Ulanish xatosi');toast('Ulanish xatosi: '+e.type)})}
 function startPhoneMode(id){if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}$('hostPanel').style.display='none';$('controllerPanel').style.display='block';remotePeer=new Peer();remoteStatus('TV ga ulanmoqda...');remotePeer.on('open',()=>{remoteConn=remotePeer.connect(id,{reliable:true});remoteConn.on('open',()=>remoteStatus('TV ga ulandi ✓'));remoteConn.on('close',()=>remoteStatus('TV bilan aloqa uzildi'))});remotePeer.on('error',e=>{remoteStatus('Ulanish xatosi');toast('Ulanish xatosi: '+e.type)})}
 $('hostMode').addEventListener('click',startTvMode);setupRemoteButtons();
 const controllerId=new URLSearchParams(location.search).get('controller');if(controllerId){go('connect');startPhoneMode(controllerId)}
@@ -118,6 +166,6 @@ $('gameFrame').addEventListener('load',()=>{if(currentUrl)$('playerNotice').text
 function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});requestAnimationFrame(tick)}
 let frames=0,last=performance.now();function fpsLoop(now){frames++;if(now-last>=1000){const fps=Math.round(frames*1000/(now-last));$('fps').textContent=fps;$('fpsSetting').textContent=fps+' FPS';frames=0;last=now}requestAnimationFrame(fpsLoop)}
 renderFeatured();renderGames();startSlides();tick();requestAnimationFrame(fpsLoop);
-if(location.hash.startsWith('#join=')){go('connect');$('joincode').value=location.hash.slice(6);toast('Ulanish kodi QR orqali olindi')}
+
 </script>
 </body></html>
