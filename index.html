@@ -46,6 +46,25 @@ button:focus-visible,.game:focus-visible,input:focus-visible{outline:2px solid v
 .gamearea iframe{display:block;background:#02050c}
 @media(max-width:600px){.cards{gap:9px}.game{border-radius:15px}.cover{height:104px}.gameinfo small{line-height:1.35}.sidebar{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* PHONE CONTROLLER CUSTOMIZATION */
+.remote-pad{max-width:680px;gap:clamp(18px,7vw,70px);padding:20px 12px;border:1px solid #a8e6ff35;border-radius:26px;background:linear-gradient(135deg,#ffffff0d,#8bdcff08);backdrop-filter:blur(22px);box-shadow:inset 0 1px #ffffff20,0 12px 35px #0004}
+.remote-pad button{min-width:0;min-height:0;touch-action:none;-webkit-user-select:none;user-select:none}
+.dpad button,.abpad button{width:var(--pad-size,54px);height:var(--pad-size,50px);font-size:calc(var(--pad-size,54px)*.36);background:linear-gradient(145deg,rgba(112,225,255,var(--pad-alpha,.34)),rgba(172,137,255,var(--pad-alpha,.28)));border:1px solid #b5edff99;box-shadow:inset 0 1px #ffffff55,0 5px 18px #0005,0 0 18px #67dfff22}
+.remote-pad button.pressed{box-shadow:0 0 24px #64eaffaa,inset 0 0 18px #ffffff55}
+.controller-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.controller-tools .field{width:100%}
+.controller-settings{margin-top:16px;padding:15px;border:1px solid #9fe5ff35;border-radius:18px;background:#07132688}
+.controller-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.controller-settings label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+.controller-settings input[type=range]{width:100%;accent-color:#70ddff}
+.controller-toggle{display:flex!important;align-items:center;gap:8px}
+.controller-toggle input{accent-color:#70ddff}
+.controller-settings .btn{width:100%;text-align:center}
+#controllerPanel .remote-pad.left-handed{flex-direction:row-reverse}
+#controllerPanel .remote-pad.compact{gap:18px}
+#controllerPanel .remote-pad.compact .dpad,#controllerPanel .remote-pad.compact .abpad{transform:scale(.88)}
+@media(max-width:480px){.remote-pad{gap:12px;padding:12px 6px}.controller-tools,.controller-settings-grid{grid-template-columns:1fr}.controller-settings{padding:11px}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar glass"><div class="brand"><div class="logo">✦</div> FIVEPLAY</div>
@@ -57,7 +76,22 @@ button:focus-visible,.game:focus-visible,input:focus-visible{outline:2px solid v
 <div class="sectionhead"><h2>So‘nggi qo‘shilgan o‘yinlar</h2><button class="btn" data-go="library">Kutubxona →</button></div><div class="cards" id="recentCards"></div></section>
 <section id="library" class="page"><div class="spread"><div><div class="eyebrow">YOUR GAME COLLECTION</div><h1>Kutubxona</h1><p class="muted">O‘yin faylini o‘zingizning qurilmangizdan qo‘shing.</p></div><button class="primary" id="addGame">＋ Fayl qo‘shish</button></div><input id="romInput" type="file" hidden><div class="sectionhead"><div class="tabs" id="filters"><button class="tab active" data-filter="all">Barchasi</button><button class="tab" data-filter="Premium">Premium</button></div><span class="muted" id="gameCount">0 ta o‘yin</span></div><div class="cards" id="libraryCards"></div><p class="muted" style="font-size:12px;margin-top:15px">Eslatma: bu yerga faqat o‘zingizga tegishli qonuniy nusxalar yoki bepul tarqatishga ruxsat berilgan homebrew o‘yinlarini qo‘shing. Sayt ROM fayllarini tarqatmaydi.</p></section>
 <section id="player" class="page"><div class="spread"><div><div class="eyebrow">EMULATION SESSION</div><h1>Emulyator oynasi</h1><p class="muted" id="playingTitle">O‘yin tanlanmagan</p></div><div class="row"><button class="btn" id="fullscreen">⛶ To‘liq ekran</button><button class="btn" data-go="library">← Kutubxona</button></div></div><div class="panel glass"><div class="spread" style="margin-bottom:10px"><b id="coreLabel">FivePlay Emulator</b><span class="tag" id="runStatus">Kutilmoqda</span></div><div class="gamearea" id="gameArea"><div class="empty"><div><div style="font-size:52px">🎮</div><h2>O‘yin tanlang</h2><p>Kutubxonadan o‘yin tanlang yoki fayl qo‘shing.</p></div></div></div><div class="row" style="margin-top:12px"><button class="btn" id="stopGame">■ To‘xtatish</button><span class="muted" id="playerHint" style="font-size:12px">Mos platforma yadrosi avtomatik tanlanadi.</span></div></div></section>
-<section id="connect" class="page"><div class="eyebrow">SECOND SCREEN CONTROL</div><h1>Telefon — joystick · TV — ekran</h1><div class="panel glass"><p class="muted">TV yoki kompyuterda FivePlay sahifasini ochib TV rejimini boshlang. Telefonni shu sahifaga QR orqali ulang.</p><div class="row"><button class="primary" id="hostMode">📺 TV rejimini boshlash</button><span class="chip" id="connectionStatus">Ulanmagan</span></div><div id="hostPanel" style="display:none;margin-top:18px"><b>Telefon bilan ulanish</b><p class="muted">QR-kodni telefon bilan skanerlang.</p><div class="row"><div id="qrholder"></div><div><div class="eyebrow">ULANISH ID</div><strong id="paircode">—</strong></div></div></div><div id="controllerPanel" style="display:none;margin-top:18px"><div class="spread"><b>🎮 Masofaviy joystick</b><span class="tag">PHONE MODE</span></div><p class="muted">Tugmalarni bosib ushlab turing.</p><div class="remote-pad"><div class="dpad"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div class="abpad"><button data-key="KeyY">Y</button><button data-key="KeyB">B</button><button data-key="KeyA">A</button><button data-key="KeyX">X</button></div></div><div class="row" style="justify-content:center"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button></div></div></div></section>
+<section id="connect" class="page"><div class="eyebrow">SECOND SCREEN CONTROL</div><h1>Telefon — joystick · TV — ekran</h1><div class="panel glass"><p class="muted">TV yoki kompyuterda FivePlay sahifasini ochib TV rejimini boshlang. Telefonni shu sahifaga QR orqali ulang.</p><div class="row"><button class="primary" id="hostMode">📺 TV rejimini boshlash</button><span class="chip" id="connectionStatus">Ulanmagan</span></div><div id="hostPanel" style="display:none;margin-top:18px"><b>Telefon bilan ulanish</b><p class="muted">QR-kodni telefon bilan skanerlang.</p><div class="row"><div id="qrholder"></div><div><div class="eyebrow">ULANISH ID</div><strong id="paircode">—</strong></div></div></div><div id="controllerPanel" style="display:none;margin-top:18px"><div class="spread"><b>🎮 Masofaviy joystick</b><span class="tag">PHONE MODE</span></div><p class="muted">Tugmalarni bosib ushlab turing.</p><div class="remote-pad"><div class="dpad"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div class="abpad"><button data-key="KeyY">Y</button><button data-key="KeyB">B</button><button data-key="KeyA">A</button><button data-key="KeyX">X</button></div></div><div class="row" style="justify-content:center"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button></div></div>
+<div class="controller-settings" id="controllerSettings">
+ <div class="spread"><b>⚙ Joystick dizayni va tugmalar</b><button class="btn" id="toggleControllerSettings" type="button">Sozlash</button></div>
+ <div id="controllerSettingsBody" style="display:none;margin-top:13px">
+  <div class="controller-settings-grid">
+   <label>Joystick ko‘rinishi<select class="field" id="padLayout"><option value="standard">PlayStation Glass</option><option value="compact">Ixcham</option><option value="left">Chap qo‘l uchun</option></select></label>
+   <label>Tugmalar o‘lchami <span id="padSizeValue">54 px</span><input id="padSize" type="range" min="38" max="76" value="54"></label>
+   <label>Shaffoflik <span id="padAlphaValue">34%</span><input id="padAlpha" type="range" min="10" max="80" value="34"></label>
+   <label class="controller-toggle"><input type="checkbox" id="showDpad" checked> Yo‘nalish tugmalari</label>
+   <label class="controller-toggle"><input type="checkbox" id="showAB" checked> A / B / X / Y tugmalari</label>
+   <label class="controller-toggle"><input type="checkbox" id="showPause" checked> PAUSE tugmasi</label>
+   <label class="controller-toggle"><input type="checkbox" id="showStart" checked> START tugmasi</label>
+  </div>
+  <div class="row" style="margin-top:13px"><button class="primary" id="savePadSettings" type="button">✓ Sozlamalarni saqlash</button><button class="btn" id="resetPadSettings" type="button">Qayta tiklash</button></div>
+ </div>
+</div></div></section>
 <section id="systems" class="page"><div class="eyebrow">SUPPORTED SYSTEMS</div><h1>Platformalar</h1><p class="muted">Brauzer emulyatsiyasi qurilma kuchi va o‘yin formatiga bog‘liq.</p><div class="platforms" id="allPlatforms"></div><div class="panel glass" style="margin-top:15px"><b>Nega ayrim platformalar mavjud emas?</b><p class="muted">PS2, PS3, PS4, Xbox 360, Xbox One va 3DS kabi tizimlar uchun ushbu brauzer emulyatori mos emas yoki barqaror ishlash kafolati yo‘q. Ularni “qo‘llab-quvvatlaydi” deb ko‘rsatmaymiz. Keyinchalik alohida, ishonchli emulyator yoki PC streaming integratsiyasi kerak bo‘ladi.</p></div></section>
 <section id="settings" class="page"><div class="eyebrow">PREFERENCES</div><h1>Sozlamalar</h1><div class="panel glass"><div class="setting"><div><b>Shaffoflik</b><div class="muted">Glass blur kuchi</div></div><select class="field" id="blur"><option value="14">Yengil</option><option value="24" selected>Yuqori</option><option value="36">Juda yuqori</option></select></div><div class="setting"><div><b>Emulyator ma’lumotlari</b><div class="muted">Tashqi EmulatorJS yadrolari talab qilinadi</div></div><span class="tag">ON-DEMAND</span></div><div class="setting"><div><b>O‘yin fayllari</b><div class="muted">Brauzer xotirasida saqlanadi</div></div><button class="btn" id="clearLibrary">Kutubxonani tozalash</button></div><div class="setting"><div><b>Reklama</b><div class="muted">Interfeysda reklama bloklari yo‘q</div></div><span class="tag">O‘CHIRILGAN</span></div></div></section>
 <footer>FivePlay Universal Game Hub v6.0 · ROM fayllari foydalanuvchi tomonidan taqdim etiladi</footer></main></div><div id="toast" role="status"></div>
@@ -140,5 +174,32 @@ function status(s){$('connectionStatus').textContent=s}
 function startHost(){if(!window.Peer){toast('Joystick kutubxonasi yuklanmadi');return}if(remotePeer)remotePeer.destroy();remotePeer=new Peer();status('TV rejimi ochilmoqda...');remotePeer.on('open',id=>{const link=location.href.split('#')[0]+'?controller='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('Telefon kutilmoqda')});remotePeer.on('connection',c=>{remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d||d.type!=='key')return;const type=d.action==='down'?'keydown':'keyup';const target=$('gameArea');const code=d.key;const key=code.startsWith('Arrow')?code:code==='Enter'?'Enter':code==='Escape'?'Escape':code;[window,document].forEach(t=>t.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true})));const frame=target.querySelector('iframe');if(frame)try{const w=frame.contentWindow;w.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true}));w.document.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true}));const active=w.document.activeElement;if(active&&active!==w.document.body)active.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true}))}catch(e){}});c.on('close',()=>status('Telefon uzildi'))});remotePeer.on('error',e=>{status('Ulanish xatosi');toast('Ulanish xatosi: '+e.type)})}
 function startPhone(id){if(!window.Peer){toast('Joystick kutubxonasi yuklanmadi');return}$('hostPanel').style.display='none';$('controllerPanel').style.display='block';remotePeer=new Peer();status('TV ga ulanmoqda...');remotePeer.on('open',()=>{remoteConn=remotePeer.connect(id,{reliable:true});remoteConn.on('open',()=>status('TV ga ulandi ✓'));remoteConn.on('close',()=>status('TV bilan aloqa uzildi'))});remotePeer.on('error',e=>{status('Ulanish xatosi');toast('Ulanish xatosi: '+e.type)})}
 $('hostMode').onclick=startHost;setupPad();const controllerId=new URLSearchParams(location.search).get('controller');if(controllerId){go('connect');startPhone(controllerId)}
+
+/* Persistent controller layout and button settings */
+(function(){
+ const defaults={layout:'standard',size:54,alpha:34,dpad:true,ab:true,pause:true,start:true};
+ const get=id=>document.getElementById(id);
+ function applyPadSettings(v){
+  const pad=document.querySelector('#controllerPanel .remote-pad');if(!pad)return;
+  pad.classList.toggle('compact',v.layout==='compact');pad.classList.toggle('left-handed',v.layout==='left');
+  pad.style.setProperty('--pad-size',v.size+'px');pad.style.setProperty('--pad-alpha',String(v.alpha/100));
+  const d=pad.querySelector('.dpad'),ab=pad.querySelector('.abpad');if(d)d.style.display=v.dpad?'grid':'none';if(ab)ab.style.display=v.ab?'grid':'none';
+  const pause=document.querySelector('[data-key="Escape"]'),start=document.querySelector('[data-key="Enter"]');
+  if(pause)pause.style.display=v.pause?'':'none';if(start)start.style.display=v.start?'':'none';
+ }
+ function readPadSettings(){return {layout:get('padLayout').value,size:+get('padSize').value,alpha:+get('padAlpha').value,dpad:get('showDpad').checked,ab:get('showAB').checked,pause:get('showPause').checked,start:get('showStart').checked}}
+ function fillPadSettings(v){
+  get('padLayout').value=v.layout;get('padSize').value=v.size;get('padAlpha').value=v.alpha;
+  get('showDpad').checked=v.dpad;get('showAB').checked=v.ab;get('showPause').checked=v.pause;get('showStart').checked=v.start;
+  get('padSizeValue').textContent=v.size+' px';get('padAlphaValue').textContent=v.alpha+'%';applyPadSettings(v);
+ }
+ let saved=defaults;try{saved={...defaults,...JSON.parse(localStorage.getItem('fiveplay-controller-settings')||'{}')}}catch(e){}
+ fillPadSettings(saved);
+ get('toggleControllerSettings')?.addEventListener('click',()=>{const b=get('controllerSettingsBody');b.style.display=b.style.display==='none'?'block':'none'});
+ ['padLayout','padSize','padAlpha','showDpad','showAB','showPause','showStart'].forEach(id=>get(id)?.addEventListener('input',()=>{const v=readPadSettings();get('padSizeValue').textContent=v.size+' px';get('padAlphaValue').textContent=v.alpha+'%';applyPadSettings(v)}));
+ get('savePadSettings')?.addEventListener('click',()=>{const v=readPadSettings();try{localStorage.setItem('fiveplay-controller-settings',JSON.stringify(v));toast('Joystick sozlamalari saqlandi')}catch(e){toast('Saqlash imkoni bo‘lmadi')}});
+ get('resetPadSettings')?.addEventListener('click',()=>{fillPadSettings(defaults);try{localStorage.removeItem('fiveplay-controller-settings')}catch(e){}toast('Standart sozlamalar tiklandi')});
+})();
+
 renderLibrary();loadDB();
 </script></main></div></body></html>
