@@ -534,6 +534,72 @@ button:active,.game:active{transform:scale(.955);filter:brightness(1.25)}
 #settings .fp-controller-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:560px){#remotePad{padding:20px 7px 10px;gap:7px;border-radius:17px;min-height:160px}#remotePad .dpad,#remotePad .abpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,38px);gap:3px;padding:4px}#remotePad .dpad button,#remotePad .abpad button{font-size:15px;border-radius:10px}#remotePad .move-extra button,#remotePad .flight-pad button{padding:7px 8px;font-size:9px}#settings .fp-controller-settings{grid-template-columns:1fr}}
 
+
+/* FIT CONNECT, LIBRARY AND SETTINGS TO SHORT / LANDSCAPE SCREENS */
+@media (max-height: 820px) {
+ .app{min-height:100dvh;padding:9px;gap:10px}
+ .sidebar{padding:12px 9px;gap:12px}
+ .nav{gap:5px}
+ .nav button{padding:8px 10px;font-size:12px}
+ main{min-width:0}
+ .top{margin:0 0 10px}
+ #connect.page,#library.page,#settings.page{padding-bottom:10px}
+ #connect h1,#library h1,#settings h1{font-size:clamp(22px,2.5vw,30px);margin:3px 0 7px}
+ #connect .muted,#library .muted,#settings .muted{font-size:12px;line-height:1.35}
+ #connect .panel,#settings .panel{padding:11px;border-radius:15px}
+ #connect #deviceModePicker{gap:8px!important;margin:10px 0!important}
+ #connect #deviceModePicker .panel{padding:12px!important}
+ #connect #deviceModePicker .panel>div:first-child{font-size:27px!important}
+ #connect #deviceModePicker h2{font-size:15px}
+ #connect #deviceModePicker p{margin:5px 0}
+ #connect .row{gap:7px}
+ #connect .field{padding:8px 10px}
+ #connect .primary,#connect .btn{padding:8px 11px;font-size:12px}
+ #connect .controller-settings{margin-top:9px!important;padding:10px!important}
+ #connect #remotePad{margin:9px auto!important;min-height:125px;padding:12px 8px;gap:10px}
+ #connect #remotePad .dpad,#connect #remotePad .abpad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,35px);gap:3px;padding:4px}
+ #connect #remotePad button{font-size:12px}
+ #connect #friendRoomPanel{padding:11px!important;margin-top:10px!important}
+ #connect #friendRoomPanel h2{font-size:16px}
+ #connect #friendRoomPanel p{margin:6px 0}
+ #library .sectionhead{margin:12px 2px 8px}
+ #library .cards{gap:8px}
+ #library .cover{height:82px;font-size:34px}
+ #library .gameinfo{padding:8px}
+ #library .gameinfo b{font-size:13px}
+ #library .gameinfo small{font-size:10px}
+ #settings .setting{padding:9px 0;gap:9px}
+ #settings .setting .muted{font-size:11px}
+ #settings .fp-settings-pad{margin-top:10px}
+}
+@media (max-height:700px) and (orientation:landscape) {
+ .app{grid-template-columns:175px minmax(0,1fr);padding:7px;gap:8px}
+ .sidebar{height:calc(100dvh - 14px);position:sticky;top:7px;padding:9px 7px;gap:9px}
+ .brand{font-size:16px}.logo{width:30px;height:30px;font-size:18px}
+ .nav button{padding:7px 8px;font-size:11px}
+ .top{margin-bottom:7px}
+ #connect #deviceModePicker{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #connect #deviceModePicker .panel{padding:9px!important}
+ #connect #deviceModePicker p{font-size:10px}
+ #connect #remotePad{max-width:420px;min-height:105px}
+ #connect #remotePad .dpad,#connect #remotePad .abpad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,29px)}
+ #library .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #settings .fp-controller-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px) and (max-height:820px) {
+ .app{grid-template-columns:1fr}
+ .sidebar{height:auto;position:relative;top:auto}
+ main{min-height:0}
+}
+@media (max-width:560px) and (max-height:820px) {
+ #connect #deviceModePicker{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #connect #deviceModePicker h2{font-size:12px}
+ #connect #deviceModePicker .panel{padding:8px!important}
+ #connect #deviceModePicker .panel>div:first-child{font-size:23px!important}
+ #library .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #settings .setting{align-items:flex-start}
+}
+
 </style></head>
 <body>
 
