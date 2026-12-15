@@ -566,7 +566,17 @@ button:active,.game:active{transform:scale(.955);filter:brightness(1.25)}
 <div id="controllerPanel" style="display:none;margin-top:18px"><div class="spread"><b>🎮 Masofaviy joystick</b><span class="tag">PHONE MODE</span></div><p class="muted">Tugmalarni bosib ushlab turing. Oldinga-orqaga va uchish tugmalari o‘ng tomonda.</p>
 <div class="controller-settings glass"><div class="spread"><b>Joystick sozlamalari</b><span class="tag">MOSLASHTIRISH</span></div><div class="controller-settings-grid"><div style="grid-column:1/-1;display:grid;gap:10px;margin-top:10px"><label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><input type="checkbox" id="editIndividualButtons"> Har bir tugmani alohida joylashtirish</label><label>Tanlangan tugma<select id="individualButtonSelect" class="field"></select></label><label>Tugma o‘lchami <input id="individualButtonSize" type="range" min="60" max="160" value="100"></label><div class="row"><button class="btn" id="resetIndividualButton">Tanlanganini tiklash</button><button class="btn" id="resetAllIndividualButtons">Barchasini tiklash</button></div><small class="muted">Tahrirlashni yoqing, tugmani barmoq bilan sudrab joyini o‘zgartiring. Har bir tugmaning o‘lchami alohida sozlanadi.</small></div><label>Joylashuv<select id="padLayout" class="field"><option value="left">Chap qo‘l</option><option value="right">O‘ng qo‘l</option></select></label><label>O‘lcham <input id="padSize" type="range" min="80" max="120" value="100"></label><label>Shaffoflik <input id="padOpacity" type="range" min="45" max="100" value="90"></label></div></div>
 <div class="row" style="margin:10px 0"><button class="primary" id="fpOpenRemotePad">🎮 Tayyor PlayStation pultini ochish</button><button class="btn fpOpenPadEditor">⚙ Pultni sozlash</button></div><div class="remote-pad" id="remotePad"><div class="dpad"><button data-key="ArrowUp" aria-label="Yuqoriga">▲</button><button data-key="ArrowLeft" aria-label="Chapga">◀</button><button data-key="ArrowDown" aria-label="Pastga">▼</button><button data-key="ArrowRight" aria-label="O‘ngga">▶</button></div><div class="controller-right"><div class="move-extra"><button data-key="KeyW">▲ OLDINGA</button><button data-key="KeyS">▼ ORQAGA</button></div><div class="abpad"><button data-key="KeyY">Y</button><button data-key="KeyB">B</button><button data-key="KeyA">A</button><button data-key="KeyX">X</button></div><div class="flight-pad"><button data-keys="Space">⬆ UCHISH</button><button data-keys="ShiftLeft,KeyC,KeyX">⬇ PASTLASH</button></div></div></div>
-<div class="row controller-actions"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button><button class="btn rain-toggle" id="rainToggle" aria-pressed="false">🌧 YOMG‘IR: O‘CHIQ</button></div></div></div></section>
+<div class="row controller-actions"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button><button class="btn rain-toggle" id="rainToggle" aria-pressed="false">🌧 YOMG‘IR: O‘CHIQ</button></div></div></div>
+<div class="panel glass" id="friendRoomPanel" style="margin-top:18px">
+ <div class="eyebrow">FIVEPLAY FRIEND ROOMS</div><h2>👥 Do‘stlar bilan ulanish</h2>
+ <p class="muted">Taxallus orqali ochiq xonalarni qidiring yoki xona yarating. QR-kod orqali taklif yuborish ham mumkin.</p>
+ <div class="row" style="flex-wrap:wrap"><input id="friendNick" class="field" maxlength="18" placeholder="Taxallusingiz" style="flex:1;min-width:170px"><button class="primary" id="createFriendRoom">Xona yaratish</button></div>
+ <div class="row" style="flex-wrap:wrap;margin-top:10px"><input id="friendSearchName" class="field" maxlength="18" placeholder="Do‘st taxallusini qidiring" style="flex:1;min-width:170px"><button class="btn" id="searchFriendRooms">Qidirish</button></div>
+ <div id="friendResults" class="muted" style="margin-top:12px">Qidiruv hali bajarilmadi.</div>
+ <div id="friendInvite" style="display:none;margin-top:14px"><div class="row" style="align-items:center;flex-wrap:wrap"><div id="friendQr"></div><div><div class="eyebrow">XONA KODI</div><b id="friendRoomCode">—</b><p class="muted" id="friendRoomStatus">Xona tayyorlanmoqda…</p><button class="btn" id="copyFriendCode">Kodni nusxalash</button></div></div></div>
+ <p class="muted" style="font-size:12px;margin-top:12px">Eslatma: bu funksiya do‘stlarni ulash va xona taklifini almashish uchun. Birgalikda o‘ynash uchun o‘yinning o‘zi multiplayer rejimini qo‘llashi kerak.</p>
+</div>
+</section>
 <section id="systems" class="page"><div class="eyebrow">SUPPORTED SYSTEMS</div><h1>Platformalar</h1><p class="muted">Brauzer emulyatsiyasi qurilma kuchi va o‘yin formatiga bog‘liq.</p><div class="platforms" id="allPlatforms"></div><div class="panel glass" style="margin-top:15px"><b>Nega ayrim platformalar mavjud emas?</b><p class="muted">PS2, PS3, PS4, Xbox 360, Xbox One va 3DS kabi tizimlar uchun ushbu brauzer emulyatori mos emas yoki barqaror ishlash kafolati yo‘q. Ularni “qo‘llab-quvvatlaydi” deb ko‘rsatmaymiz. Keyinchalik alohida, ishonchli emulyator yoki PC streaming integratsiyasi kerak bo‘ladi.</p></div></section>
 <section id="settings" class="page"><div class="eyebrow">PREFERENCES</div><h1>Sozlamalar</h1><div class="panel glass"><div class="setting"><div><b>Interfeys ovozi</b><div class="muted">Tugma va bo‘lim tovushlari</div></div><input id="fp-volume" type="range" min="0" max="100" value="65" aria-label="Ovoz balandligi"></div><div class="setting"><div><b>Shaffoflik</b><div class="muted">Glass blur kuchi</div></div><select class="field" id="blur"><option value="14">Yengil</option><option value="24" selected>Yuqori</option><option value="36">Juda yuqori</option></select></div><div class="setting"><div><b>Emulyator ma’lumotlari</b><div class="muted">Tashqi EmulatorJS yadrolari talab qilinadi</div></div><span class="tag">ON-DEMAND</span></div><div class="setting"><div><b>O‘yin fayllari</b><div class="muted">Brauzer xotirasida saqlanadi</div></div><button class="btn" id="clearLibrary">Kutubxonani tozalash</button></div><div class="setting"><div><b>Reklama</b><div class="muted">Interfeysda reklama bloklari yo‘q</div></div><span class="tag">O‘CHIRILGAN</span></div></div>
 <div class="panel glass fp-settings-pad">
@@ -624,6 +634,8 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
+{id:'pg-neon-drift',name:'NEON DRIFT',platform:'Original · Arcade Racing',group:'Premium',emoji:'🏁',c1:'#087b9b',c2:'#311b63',size:'2D · ichki o‘yin',path:'games/neon-drift/index.html'},
+{id:'pg-gta-world',name:'CITY LEGENDS',platform:'Original · Open World',group:'Premium',emoji:'🌆',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'games/gta-world/index.html'},
 {id:'pg-mothlight',name:'MOTHLIGHT',platform:'Premium · Open World',group:'Premium',emoji:'🌌',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'mothlight/index.html'},
 {id:'pg-tidebell',name:'TIDEBELL',platform:'Premium · Adventure',group:'Premium',emoji:'🌊',c1:'#12665d',c2:'#102b49',size:'3D · ichki o‘yin',path:'tidebell/index.html'},
 {id:'pg-qingyun',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'}
@@ -720,7 +732,87 @@ function dispatchGameKey(d){if(!d||d.type!=='key')return;const type=d.action==='
 function acceptController(c){if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d)return;if(d.type==='rain'){setRainEffect(!!d.enabled);return}dispatchGameKey(d)});c.on('close',()=>{if(remoteConn===c)remoteConn=null;status('Telefon uzildi — qayta ulanish kutilmoqda')});c.on('error',peerError)}
 function startHost(){if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='host';showDeviceMode('tv');status('TV rejimi ochilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',id=>{const link=location.href.split('#')[0].split('?')[0]+'?controller='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('TV tayyor · telefonni ulang')});remotePeer.on('connection',acceptController);remotePeer.on('disconnected',()=>status('Server bilan aloqa uzildi — qayta urinilmoqda'));remotePeer.on('error',peerError)}
 function startPhone(id){id=String(id||'').trim();if(!id){toast('TV ulanish kodini kiriting');return}if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='phone';showDeviceMode('phone');$('controllerPanel').style.display='block';$('manualPeerId').value=id;status('TV kodi tekshirilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',()=>{status('TV ga ulanmoqda...');remoteConn=remotePeer.connect(id,{reliable:true,serialization:'json'});remoteConn.on('open',()=>status('TV ga ulandi ✓'));remoteConn.on('close',()=>status('TV bilan aloqa uzildi'));remoteConn.on('error',peerError)});remotePeer.on('disconnected',()=>status('Server aloqasi uzildi'));remotePeer.on('error',peerError)}
-function showDeviceMode(mode){$('deviceModePicker').style.display='none';$('tvModePanel').style.display=mode==='tv'?'block':'none';$('phoneModePanel').style.display=mode==='phone'?'block':'none';if(mode==='phone')$('manualPeerId').focus()}$('selectTvMode').onclick=()=>showDeviceMode('tv');$('selectPhoneMode').onclick=()=>showDeviceMode('phone');$('backToModesTv').onclick=()=>{$('tvModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('backToModesPhone').onclick=()=>{$('phoneModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('hostMode').onclick=startHost;$('manualConnect').onclick=()=>startPhone($('manualPeerId').value);$('manualPeerId').addEventListener('keydown',e=>{if(e.key==='Enter')startPhone(e.target.value)});setupPad();loadIndividualLayout();
+function showDeviceMode(mode){$('deviceModePicker').style.display='none';$('tvModePanel').style.display=mode==='tv'?'block':'none';$('phoneModePanel').style.display=mode==='phone'?'block':'none';if(mode==='phone')$('manualPeerId').focus()}$('selectTvMode').onclick=()=>showDeviceMode('tv');$('selectPhoneMode').onclick=()=>showDeviceMode('phone');$('backToModesTv').onclick=()=>{$('tvModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('backToModesPhone').onclick=()=>{$('phoneModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('hostMode').onclick=startHost;$('manualConnect').onclick=()=>startPhone($('manualPeerId').value);$('manualPeerId').addEventListener('keydown',e=>{if(e.key==='Enter')startPhone(e.target.value)});
+let friendPeer=null, friendConn=null, friendRoomId='';
+function friendSlug(value){
+ const raw=String(value||'').trim().toLowerCase();
+ return raw.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,14);
+}
+function closeFriendPeer(){
+ try{if(friendConn)friendConn.close()}catch(e){}
+ try{if(friendPeer)friendPeer.destroy()}catch(e){}
+ friendConn=null;friendPeer=null;
+}
+function createFriendRoom(){
+ const nickname=$('friendNick').value.trim(), slug=friendSlug(nickname);
+ if(!slug){toast('Avval taxallus kiriting');return}
+ if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}
+ closeFriendPeer();
+ const id='fp-'+slug+'-'+Math.random().toString(36).slice(2,6);
+ friendPeer=new Peer(id,{debug:1}); friendRoomId=id;
+ friendPeer.on('open',pid=>{
+  const invite=location.href.split('#')[0].split('?')[0]+'?friend='+encodeURIComponent(pid);
+  $('friendRoomCode').textContent=pid;
+  $('friendQr').innerHTML='<img alt="Do‘st taklif QR" style="width:132px;height:132px;background:white;padding:5px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(invite)+'">';
+  $('friendInvite').style.display='block';
+  $('friendRoomStatus').textContent=nickname+' xonasi ochiq · do‘st kutilmoqda';
+  $('friendResults').textContent='Xona yaratildi. Do‘stingiz taxallus orqali qidirishi yoki QR-kodni skanerlashi mumkin.';
+ });
+ friendPeer.on('connection',connection=>{
+  friendConn=connection;
+  connection.on('open',()=>{$('friendRoomStatus').textContent='Do‘st ulandi: '+(connection.metadata?.nickname||'mehmon')});
+  connection.on('close',()=>{$('friendRoomStatus').textContent='Do‘st uzildi'});
+ });
+ friendPeer.on('error',error=>{ $('friendRoomStatus').textContent='Ulanish xatosi: '+error.type; });
+}
+function searchFriendRooms(){
+ const slug=friendSlug($('friendSearchName').value);
+ if(!slug){toast('Qidirish uchun taxallus kiriting');return}
+ if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}
+ const temp=new Peer(undefined,{debug:0});
+ $('friendResults').textContent='Xonalar qidirilmoqda…';
+ temp.on('open',()=>{
+  temp.listAllPeers(ids=>{
+   const matches=(ids||[]).filter(id=>id.indexOf('fp-'+slug+'-')===0);
+   if(matches.length){
+    $('friendResults').innerHTML=matches.map(id=>'<div class="row" style="justify-content:space-between;margin:7px 0;padding:9px;border:1px solid #ffffff22;border-radius:10px"><span>'+id+'</span><button class="primary" data-friend-join="'+id+'">Ulanish</button></div>').join('');
+   }else{$('friendResults').textContent='Bu taxallus bo‘yicha ochiq xona topilmadi.'}
+   temp.destroy();
+  });
+ });
+ temp.on('error',()=>{ $('friendResults').textContent='Qidiruv serveri javob bermadi.'; try{temp.destroy()}catch(e){} });
+}
+function joinFriendRoom(id){
+ if(!window.Peer)return;
+ closeFriendPeer();
+ friendPeer=new Peer(undefined,{debug:1});
+ friendPeer.on('open',()=>{
+  friendConn=friendPeer.connect(id,{reliable:true,metadata:{nickname:$('friendNick').value.trim()||'Mehmon'}});
+  friendConn.on('open',()=>{$('friendResults').textContent='Xonaga ulandingiz. O‘yin egasi bilan bir xil o‘yinni oching.'});
+  friendConn.on('close',()=>{$('friendResults').textContent='Xona aloqasi uzildi.'});
+ });
+ friendPeer.on('error',()=>toast('Do‘st xonasiga ulanib bo‘lmadi'));
+}
+$('createFriendRoom').addEventListener('click',createFriendRoom);
+$('searchFriendRooms').addEventListener('click',searchFriendRooms);
+$('friendResults').addEventListener('click',event=>{
+ const button=event.target.closest('[data-friend-join]');
+ if(button)joinFriendRoom(button.dataset.friendJoin);
+});
+$('copyFriendCode').addEventListener('click',()=>{
+ if(friendRoomId&&navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(friendRoomId).then(()=>toast('Xona kodi nusxalandi')).catch(()=>toast('Kodni qo‘lda nusxalang'));
+ }
+});
+const friendInviteId=new URLSearchParams(location.search).get('friend');
+if(friendInviteId){
+ go('connect');
+ $('friendInvite').style.display='block';
+ $('friendRoomCode').textContent=friendInviteId;
+ $('friendRoomStatus').textContent='Taklif orqali keldingiz. Taxallusni kiriting va xonani qidiring.';
+}
+
+setupPad();loadIndividualLayout();
 /* PLAYSTATION GLASS CONTROLLER HANDLERS v1 */
 (function(){
  const byId=id=>document.getElementById(id);
