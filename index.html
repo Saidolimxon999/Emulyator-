@@ -870,12 +870,19 @@ $('copyFriendCode').addEventListener('click',()=>{
   navigator.clipboard.writeText(friendRoomId).then(()=>toast('Xona kodi nusxalandi')).catch(()=>toast('Kodni qo‘lda nusxalang'));
  }
 });
-const friendInviteId=new URLSearchParams(location.search).get('friend');
+const inviteParams=new URLSearchParams(location.search);
+const friendInviteId=inviteParams.get('friend');
+const controllerInviteId=inviteParams.get('controller');
 if(friendInviteId){
  go('connect');
  $('friendInvite').style.display='block';
  $('friendRoomCode').textContent=friendInviteId;
- $('friendRoomStatus').textContent='Taklif havolasi orqali xonaga ulanmoqda…';\n joinFriendRoom(friendInviteId);
+ $('friendRoomStatus').textContent='Taklif havolasi orqali xonaga ulanmoqda…';
+ joinFriendRoom(friendInviteId);
+}else if(controllerInviteId){
+ go('connect');
+ showDeviceMode('phone');
+ startPhone(controllerInviteId);
 }
 
 setupPad();loadIndividualLayout();
