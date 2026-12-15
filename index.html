@@ -133,6 +133,61 @@ body:has(#gameArea:fullscreen){overflow:hidden}
 #gameArea .fp-rain-overlay{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;background:repeating-linear-gradient(108deg,transparent 0 18px,rgba(170,225,255,.36) 19px,transparent 20px 39px);animation:fpRainFall .42s linear infinite;opacity:.7}
 @keyframes fpRainFall{from{background-position:0 0}to{background-position:-18px 65px}}
 @media(max-width:600px){.controller-settings-grid{grid-template-columns:1fr}.remote-pad{gap:8px;transform:scale(var(--pad-scale,.9));transform-origin:center top}.controller-right{gap:7px}.move-extra button,.flight-pad button{font-size:9px;padding:7px 6px;min-height:40px}.dpad,.abpad{grid-template-columns:repeat(3,47px);grid-template-rows:repeat(3,46px)}}
+
+/* PLAYSTATION GLASS / NEON GAMING — design transplant
+   Existing game, controller and TV-pairing markup/scripts remain intact. */
+:root{--bg:#04070f;--panel:rgba(14,26,52,.34);--line:rgba(160,210,255,.22);--txt:#eef5ff;--muted:#9aacc8;--a:#58d9ff;--b:#b56bff;--hot:#ff58c2;--blur:30px}
+body{background:radial-gradient(ellipse at 0 0,#12509c88 0,transparent 43%),radial-gradient(ellipse at 100% 100%,#3a176b88 0,transparent 44%),#04070f;color:var(--txt);font-family:'Exo 2',Inter,system-ui,sans-serif}
+body:before{opacity:.12;background-size:42px 42px}
+.app{grid-template-columns:minmax(0,1fr);gap:14px;max-width:1440px;padding:14px clamp(10px,2vw,24px)}
+.sidebar{position:relative;top:auto;height:auto;min-height:66px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 14px;border-radius:18px;background:rgba(7,14,29,.58);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);box-shadow:0 12px 40px #0005,inset 0 1px #ffffff26}
+.brand{font-family:'Chakra Petch',system-ui,sans-serif;letter-spacing:.14em;font-size:19px;white-space:nowrap}
+.logo{border-radius:12px;box-shadow:0 0 24px #58d9ff55}
+.nav{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.nav button{justify-content:center;text-align:center;white-space:nowrap;padding:9px 12px;border-radius:11px;font-size:13px;gap:7px}
+.nav button.active{box-shadow:inset 0 1px #ffffff35,0 0 22px #58d9ff22;text-shadow:0 0 10px #58d9ff66}
+.sidebottom{margin:0;padding:0;text-align:right;white-space:nowrap;font-size:10px}
+.online{box-shadow:0 0 12px #54e6b1}
+main{min-width:0;padding:0 2px}
+.top{padding:8px 2px 14px;border-bottom:1px solid #b7dfff22}
+.top>div:first-child b{font-family:'Chakra Petch',system-ui,sans-serif;letter-spacing:.04em}
+.eyebrow{font-family:'Chakra Petch',system-ui,sans-serif;letter-spacing:.2em;color:var(--a)}
+h1,h2,.gameinfo b{font-family:'Chakra Petch',system-ui,sans-serif}
+.glass,.panel.glass{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025));border:1px solid rgba(220,240,255,.24);backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 20px 60px #0006,inset 0 1px rgba(255,255,255,.2),inset 0 -1px rgba(150,205,255,.08)}
+.hero{min-height:clamp(260px,34vw,390px);border:1px solid #c7eaff55;border-radius:22px;box-shadow:0 20px 60px #0006,0 0 38px #58d9ff18;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(4,10,24,.78),rgba(12,22,45,.2)),radial-gradient(circle at 82% 22%,#b56bff66,transparent 36%);pointer-events:none}
+.hero:after{right:5%;opacity:.28;filter:drop-shadow(0 0 34px #58d9ff)}
+.hero-copy{max-width:700px}
+.primary{background:linear-gradient(105deg,#139bd7,#8050ed 70%,#b34ec7);border:1px solid #ffffff66;border-radius:12px;box-shadow:0 8px 28px #58d9ff35, inset 0 1px #ffffff55;transition:transform .2s,filter .2s,box-shadow .2s}
+.primary:hover{filter:brightness(1.15);box-shadow:0 10px 34px #58d9ff55}
+.btn,.tab,.nav button{transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:active,.tab:active,.primary:active,.nav button:active{transform:scale(.96)}
+.game{background:rgba(255,255,255,.045);border:1px solid #cceaff25;border-radius:15px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.game:hover{background:rgba(160,215,255,.12);border-color:#a9e6ffbb;box-shadow:0 15px 40px #58caff2b}
+.cover{position:relative;text-shadow:0 4px 20px #0009}
+.panel{border-radius:18px}
+.gamearea{border-color:#7edfff66;box-shadow:inset 0 0 35px #58d9ff0b,0 0 28px #0007}
+.remote-pad button{box-shadow:inset 0 1px #ffffff35,0 5px 18px #0005}
+#toast{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 40px #0008}
+.page.active{animation:psGlassIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes psGlassIn{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:900px){
+ .sidebar{grid-template-columns:1fr;gap:8px;padding:10px}
+ .brand{justify-content:center}
+ .nav{justify-content:flex-start;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto}
+ .sidebottom{display:none}
+}
+@media(max-width:480px){
+ .app{padding:8px}
+ .sidebar{border-radius:15px}
+ .nav{gap:4px}
+ .nav button{padding:8px 10px;font-size:11px}
+ .hero{min-height:230px;border-radius:17px}
+ .gamearea{min-height:320px}
+}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar glass"><div class="brand"><div class="logo">✦</div> FIVEPLAY</div>
