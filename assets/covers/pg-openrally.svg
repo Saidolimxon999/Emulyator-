@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b3552"/><stop offset=".55" stop-color="#10233b"/><stop offset="1" stop-color="#090d18"/></linearGradient><linearGradient id="car" x2="0" y2="1"><stop stop-color="#d9f4ff"/><stop offset="1" stop-color="#348bc4"/></linearGradient><radialGradient id="glow"><stop stop-color="#41c8ff" stop-opacity=".42"/><stop offset="1" stop-color="#41c8ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#bg)"/><circle cx="480" cy="120" r="230" fill="url(#glow)"/>
+<path d="M0 275 120 218 220 247 320 183 425 231 520 175 640 216V360H0Z" fill="#142b3c"/>
+<path d="M0 304 160 268 300 291 440 244 640 285V360H0Z" fill="#080f19"/>
+<path d="M70 313 215 280 340 290 515 252 640 269" fill="none" stroke="#5fd7ff" stroke-opacity=".55" stroke-width="4"/>
+<g transform="translate(175 165)"><path d="M25 93 50 54 116 34 214 37 273 71 302 92 296 117H12Z" fill="url(#car)" stroke="#e6f7ff" stroke-width="3"/><path d="m93 48 34-29h76l39 29Z" fill="#152e45" stroke="#a8e5ff" stroke-width="3"/><path d="M133 23v28m77-28 12 28" stroke="#6bbfe9" stroke-width="3"/><path d="M20 91h276" stroke="#132a3d" stroke-width="7"/><circle cx="69" cy="115" r="23" fill="#070b12" stroke="#94dfff" stroke-width="6"/><circle cx="249" cy="115" r="23" fill="#070b12" stroke="#94dfff" stroke-width="6"/><path d="M15 83 0 96m303-15 14 15" stroke="#f6fbff" stroke-width="5"/></g>
+<text x="34" y="52" fill="#8be0ff" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="6">FIVEPLAY · 3D RALLY</text>
+<text x="34" y="330" fill="#f2f8ff" font-family="Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="4">OPENRALLY</text>
+</svg>
