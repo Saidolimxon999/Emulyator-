@@ -133,31 +133,247 @@ body:has(#gameArea:fullscreen){overflow:hidden}
 #gameArea .fp-rain-overlay{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;background:repeating-linear-gradient(108deg,transparent 0 18px,rgba(170,225,255,.36) 19px,transparent 20px 39px);animation:fpRainFall .42s linear infinite;opacity:.7}
 @keyframes fpRainFall{from{background-position:0 0}to{background-position:-18px 65px}}
 @media(max-width:600px){.controller-settings-grid{grid-template-columns:1fr}.remote-pad{gap:8px;transform:scale(var(--pad-scale,.9));transform-origin:center top}.controller-right{gap:7px}.move-extra button,.flight-pad button{font-size:9px;padding:7px 6px;min-height:40px}.dpad,.abpad{grid-template-columns:repeat(3,47px);grid-template-rows:repeat(3,46px)}}
+
+/* PLAYSTATION GLASS / NEON GAMING — design transplant
+   Existing game, controller and TV-pairing markup/scripts remain intact. */
+:root{--bg:#04070f;--panel:rgba(14,26,52,.34);--line:rgba(160,210,255,.22);--txt:#eef5ff;--muted:#9aacc8;--a:#58d9ff;--b:#b56bff;--hot:#ff58c2;--blur:30px}
+body{background:radial-gradient(ellipse at 0 0,#12509c88 0,transparent 43%),radial-gradient(ellipse at 100% 100%,#3a176b88 0,transparent 44%),#04070f;color:var(--txt);font-family:'Exo 2',Inter,system-ui,sans-serif}
+body:before{opacity:.12;background-size:42px 42px}
+.app{grid-template-columns:minmax(0,1fr);gap:14px;max-width:1440px;padding:14px clamp(10px,2vw,24px)}
+.sidebar{position:relative;top:auto;height:auto;min-height:66px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 14px;border-radius:18px;background:rgba(7,14,29,.58);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);box-shadow:0 12px 40px #0005,inset 0 1px #ffffff26}
+.brand{font-family:'Chakra Petch',system-ui,sans-serif;letter-spacing:.14em;font-size:19px;white-space:nowrap}
+.logo{border-radius:12px;box-shadow:0 0 24px #58d9ff55}
+.nav{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.nav button{justify-content:center;text-align:center;white-space:nowrap;padding:9px 12px;border-radius:11px;font-size:13px;gap:7px}
+.nav button.active{box-shadow:inset 0 1px #ffffff35,0 0 22px #58d9ff22;text-shadow:0 0 10px #58d9ff66}
+.sidebottom{margin:0;padding:0;text-align:right;white-space:nowrap;font-size:10px}
+.online{box-shadow:0 0 12px #54e6b1}
+main{min-width:0;padding:0 2px}
+.top{padding:8px 2px 14px;border-bottom:1px solid #b7dfff22}
+.top>div:first-child b{font-family:'Chakra Petch',system-ui,sans-serif;letter-spacing:.04em}
+.eyebrow{font-family:'Chakra Petch',system-ui,sans-serif;letter-spacing:.2em;color:var(--a)}
+h1,h2,.gameinfo b{font-family:'Chakra Petch',system-ui,sans-serif}
+.glass,.panel.glass{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025));border:1px solid rgba(220,240,255,.24);backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 20px 60px #0006,inset 0 1px rgba(255,255,255,.2),inset 0 -1px rgba(150,205,255,.08)}
+.hero{min-height:clamp(260px,34vw,390px);border:1px solid #c7eaff55;border-radius:22px;box-shadow:0 20px 60px #0006,0 0 38px #58d9ff18;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(4,10,24,.78),rgba(12,22,45,.2)),radial-gradient(circle at 82% 22%,#b56bff66,transparent 36%);pointer-events:none}
+.hero:after{right:5%;opacity:.28;filter:drop-shadow(0 0 34px #58d9ff)}
+.hero-copy{max-width:700px}
+.primary{background:linear-gradient(105deg,#139bd7,#8050ed 70%,#b34ec7);border:1px solid #ffffff66;border-radius:12px;box-shadow:0 8px 28px #58d9ff35, inset 0 1px #ffffff55;transition:transform .2s,filter .2s,box-shadow .2s}
+.primary:hover{filter:brightness(1.15);box-shadow:0 10px 34px #58d9ff55}
+.btn,.tab,.nav button{transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:active,.tab:active,.primary:active,.nav button:active{transform:scale(.96)}
+.game{background:rgba(255,255,255,.045);border:1px solid #cceaff25;border-radius:15px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.game:hover{background:rgba(160,215,255,.12);border-color:#a9e6ffbb;box-shadow:0 15px 40px #58caff2b}
+.cover{position:relative;text-shadow:0 4px 20px #0009}
+.panel{border-radius:18px}
+.gamearea{border-color:#7edfff66;box-shadow:inset 0 0 35px #58d9ff0b,0 0 28px #0007}
+.remote-pad button{box-shadow:inset 0 1px #ffffff35,0 5px 18px #0005}
+#toast{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 40px #0008}
+.page.active{animation:psGlassIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes psGlassIn{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:900px){
+ .sidebar{grid-template-columns:1fr;gap:8px;padding:10px}
+ .brand{justify-content:center}
+ .nav{justify-content:flex-start;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto}
+ .sidebottom{display:none}
+}
+@media(max-width:480px){
+ .app{padding:8px}
+ .sidebar{border-radius:15px}
+ .nav{gap:4px}
+ .nav button{padding:8px 10px;font-size:11px}
+ .hero{min-height:230px;border-radius:17px}
+ .gamearea{min-height:320px}
+}
+
+
+/* PLAYSTATION GLASS — transplanted layout */
+
+:root{--bg:#04070f;--txt:#eef5ff;--muted:#8fa3c4;--a:#58d9ff;--b:#b56bff;--hot:#ff58c2;--line:rgba(120,190,255,.2);--panel:rgba(14,26,52,.55);--blur:24px;color-scheme:dark;--d:'Chakra Petch',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(ellipse at 0 0,#12509c 0,transparent 45%),radial-gradient(ellipse at 100% 100%,#3a176b 0,transparent 45%),var(--bg);background-attachment:fixed;color:var(--txt);font:15px/1.45 'Exo 2',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.app{position:relative;z-index:1;max-width:1280px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;min-height:100vh}
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px var(--d);letter-spacing:.18em}
+.logo{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 10px var(--a))}
+.nav{display:flex;align-items:center;gap:4px}
+.nav button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 12px;color:var(--muted);display:grid;justify-items:center;gap:2px;font-size:10px;transition:.2s}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button.active{color:#fff;border-color:var(--a);background:linear-gradient(transparent,#58d9ff2e);text-shadow:0 0 10px var(--a)}.nav button.active svg{filter:drop-shadow(0 0 7px var(--a))}
+.nav .bump{font:700 11px var(--d);border:1px solid var(--line);border-radius:6px;padding:3px 12px;margin:0 10px;color:var(--a);display:block}
+.clock{justify-self:end;text-align:right;font:600 16px var(--d);font-variant-numeric:tabular-nums}.clock small{display:block;font:600 10px var(--d);color:var(--a);letter-spacing:.14em}
+main{flex:1;min-width:0;padding-top:18px}
+.page{display:none}.page.active{display:block;animation:in .4s ease backwards}@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h1{font:700 clamp(24px,4vw,34px)/1.15 var(--d);margin:4px 0 8px}h2{font-size:18px;margin:0}.muted{color:var(--muted)}
+.eyebrow{font:700 11px var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--a)}
+.dash{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-areas:"feat lib" "feat deck";gap:18px 28px;align-items:start}
+.feature{grid-area:feat;text-align:center;perspective:900px}
+.poster{position:relative;aspect-ratio:4/5;width:100%;border-radius:18px;border:2px solid #e7a8ff;overflow:hidden;box-shadow:0 0 34px #b56bff77,0 0 90px #58d9ff33;background:#101a33;transition:transform .15s}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster.swap{animation:swap .5s cubic-bezier(.2,.9,.3,1.2)}@keyframes swap{from{transform:rotateY(-70deg) scale(.85);opacity:0}}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff45 50%,transparent 60%) 200% 0/250% 100%;animation:shine 4.5s ease-in-out infinite}@keyframes shine{0%,55%{background-position:150% 0}100%{background-position:-80% 0}}
+.ph{display:grid;place-items:center;height:100%;font-size:84px;background:linear-gradient(140deg,var(--c1),var(--c2))}
+.launch{margin-top:14px;background:linear-gradient(100deg,#1ca9e8,#8c4dff);border:1px solid #ffffff66;border-radius:40px;padding:12px 38px;font:700 15px var(--d);letter-spacing:.22em;animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #58d9ff88}100%{box-shadow:0 0 0 16px #58d9ff00}}
+.libwrap{grid-area:lib;min-width:0}
+.rule{display:flex;align-items:center;gap:12px;margin-bottom:8px}.rule:after{content:"";height:1px;flex:1;background:var(--line)}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6px 14px}
+.shelf .game{flex:0 0 clamp(130px,17vw,170px);scroll-snap-align:start}.shelf .gameinfo{display:none}.shelf .cover{aspect-ratio:4/5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.game{cursor:pointer;border:2px solid transparent;border-radius:14px;overflow:hidden;background:var(--panel);transition:transform .22s,border-color .22s,box-shadow .22s;min-width:0}
+.game:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 14px 34px #14a0ff55}.game.sel{border-color:var(--a);box-shadow:0 0 22px #58d9ff88;transform:translateY(-6px)}
+.cover{display:grid;place-items:center;font-size:48px;background:linear-gradient(140deg,var(--c1),var(--c2));aspect-ratio:1;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
+.gameinfo{padding:10px}.gameinfo b{display:block;font-family:var(--d);overflow-wrap:anywhere}.gameinfo small{color:var(--muted)}
+.deck{grid-area:deck;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:16px}
+.deck h1{margin:2px 0}.stats{display:flex;gap:28px;border-left:1px solid var(--line);padding-left:20px}.stats b{display:block;font:600 20px var(--d);font-variant-numeric:tabular-nums}
+.ticker{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--muted);font-size:13px}.ticker svg{width:34px;flex:none;color:var(--a);filter:drop-shadow(0 0 6px var(--a))}.ticker span{min-width:0;transition:opacity .4s}
+.glass,.panel.glass{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}.panel{padding:18px}
+.btn,.tab{border:1px solid var(--line);background:#ffffff0b;border-radius:10px;padding:9px 13px;color:var(--muted)}.tab.active{color:#fff;border-color:var(--a);background:#58d9ff26}
+.primary{background:linear-gradient(100deg,#1ca9e8,#8c4dff);border:1px solid #ffffff55;border-radius:10px;font-weight:800;padding:11px 16px}
+.row,.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+.search{display:flex;gap:8px;align-items:center;padding:10px 14px;margin-bottom:14px}.search input{background:none;border:0;outline:0;width:100%}
+.tag,.chip{padding:4px 9px;border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--muted)}
+.field{background:#0b1430;border:1px solid var(--line);border-radius:10px;padding:10px}
+.gamearea{width:100%;height:68vh;min-height:360px;background:#02050c;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}.gamearea iframe{width:100%;height:100%;border:0;display:block}
+.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px}.empty a{color:var(--a)}
+.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.platform{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.platform b,.platform small{display:block}.platform small{color:var(--muted)}.status-ok{color:#65e5b0}.status-no{color:#ffbd7a}
+.setting{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:center}.setting:last-child{border:0}
+.remote-pad{display:flex;justify-content:space-around;gap:10px;max-width:520px;margin:16px auto}.dpad,.abpad{display:grid;grid-template-columns:repeat(3,47px);grid-template-rows:repeat(3,46px);gap:4px}.dpad button,.abpad button{border:1px solid #a9e5ff77;border-radius:14px;background:#58d9ff33;font-weight:900;touch-action:none;user-select:none;padding:0}
+.dpad button:nth-child(1){grid-column:2}.dpad button:nth-child(2){grid-column:1;grid-row:2}.dpad button:nth-child(3){grid-column:2;grid-row:2}.dpad button:nth-child(4){grid-column:3;grid-row:2}.abpad button:nth-child(1){grid-column:2;grid-row:1}.abpad button:nth-child(2){grid-column:3;grid-row:2}.abpad button:nth-child(3){grid-column:2;grid-row:3}.abpad button:nth-child(4){grid-column:1;grid-row:2}
+footer{color:var(--muted);text-align:center;padding-top:20px;font-size:11px}
+#toast{position:fixed;bottom:20px;left:50%;width:max-content;max-width:90vw;transform:translate(-50%,20px);opacity:0;background:#14264a;border:1px solid var(--line);border-radius:12px;padding:11px 16px;z-index:50;transition:.2s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+.ticker svg{fill:none;stroke:currentColor;stroke-width:1.8}
+.cover,.poster{position:relative}.cover img+span,.poster img+span{position:absolute;left:0;right:0;bottom:0;padding:34px 8px 10px;background:linear-gradient(transparent,#02040af2);font:700 14px var(--d);letter-spacing:.14em;text-align:center}.poster img+span{font-size:24px;padding-bottom:18px}
+/* intro */
+#intro,#boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;overflow:hidden;text-align:center}
+#intro{background:radial-gradient(circle,#10285c,#02040a 70%);cursor:pointer;transition:opacity .6s,transform .6s,visibility .6s}
+#intro.done{opacity:0;transform:scale(1.25);visibility:hidden}
+#introfx{position:absolute;inset:0;width:100%;height:100%}
+#intro>*:not(canvas){position:relative}
+.emblem{width:120px;height:120px}.emblem path{fill:none;stroke:var(--a);stroke-width:3;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.3s ease forwards;filter:drop-shadow(0 0 8px var(--a))}.emblem path+path{stroke:var(--hot);animation-delay:.5s;filter:drop-shadow(0 0 8px var(--hot))}@keyframes draw{to{stroke-dashoffset:0}}
+.word{display:flex;font:700 clamp(36px,11vw,76px) var(--d);letter-spacing:.08em}.word i{font-style:normal;text-shadow:0 0 22px var(--a);animation:letter .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.8s + var(--i)*.09s)}@keyframes letter{from{opacity:0;transform:translateY(-90px) rotate(-40deg) scale(2.4);filter:blur(10px)}}
+.bar{width:min(280px,70vw);height:4px;background:#ffffff1c;border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--hot));transform-origin:left;animation:load 2.6s .5s both}@keyframes load{from{transform:scaleX(0)}}
+#intro small{color:var(--muted);letter-spacing:.14em}
+.shape{position:absolute!important;width:46px;height:46px;border:3px solid var(--a);box-shadow:0 0 16px var(--a);opacity:.7;animation:float 3.2s ease-out both}@keyframes float{from{transform:translate(0,60vh) rotate(0);opacity:0}30%{opacity:.8}to{transform:translate(0,-20px) rotate(300deg);opacity:.35}}
+/* stagger */
+.ready .topbar{animation:drop .6s both}.ready .feature{animation:left .7s .15s both}.ready .shelf .game{animation:right .6s calc(.3s + var(--i)*.11s) backwards}.ready .deck{animation:up .6s .55s both}.ready .ticker{animation:up .6s .75s both}
+@keyframes drop{from{opacity:0;transform:translateY(-40px)}}@keyframes left{from{opacity:0;transform:translateX(-60px) rotateY(40deg)}}@keyframes right{from{opacity:0;transform:translateX(90px) scale(.7)}}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+#boot{background:#02040af2;visibility:hidden;opacity:0;transition:.25s}#boot.on{visibility:visible;opacity:1}#boot .art{width:180px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;box-shadow:0 0 60px var(--b)}#boot .art img{width:100%;height:100%;object-fit:cover}#boot.on .art{animation:zoom 1.3s ease both}@keyframes zoom{0%{transform:scale(.4) rotateY(90deg)}45%{transform:scale(1) rotateY(0)}100%{transform:scale(1.35)}}#boot.on .bar b{animation:load 1.2s both}
+@media(max-width:760px){.topbar{grid-template-columns:1fr auto}.nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:0}.nav button{padding:6px 3px;min-width:0}.nav button span{display:none}.nav .bump{margin:0;padding:3px 7px}
+.dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"feat" "lib" "deck"}.feature{width:min(250px,75%);justify-self:center}.deck{grid-template-columns:minmax(0,1fr)}.stats{border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.emblem path{stroke-dashoffset:0}}
+
+.remote-pad button{--btn-x:0px;--btn-y:0px;--btn-size:1;position:relative;transform:translate(var(--btn-x),var(--btn-y)) scale(var(--btn-size));touch-action:none}.remote-pad button:active,.remote-pad button.pressed{filter:brightness(1.5);transform:translate(var(--btn-x),var(--btn-y)) scale(calc(var(--btn-size)*.94))}.remote-pad.editing button{outline:1px dashed #65eaff;cursor:move;touch-action:none}.remote-pad.editing button:active{filter:none}.remote-pad button.layout-selected{outline:2px solid #fff;box-shadow:0 0 0 3px #58eaff88}
+/* FULLSCREEN GAME CANVAS */
+#gameArea{position:relative;min-height:68vh;height:min(78vh,850px);overflow:hidden;padding:0!important;border-radius:16px;background:#02050b}
+#gameArea:fullscreen,#gameArea.game-immersive{width:100vw;height:100dvh;min-height:100dvh;max-height:none;margin:0;border:0;border-radius:0;background:#02050b;z-index:9999}
+#gameArea:fullscreen iframe,#gameArea.game-immersive iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;border:0!important}
+body:has(#gameArea:fullscreen){overflow:hidden}
+@media(max-width:600px){#gameArea{height:72vh;min-height:65vh}#gameArea:fullscreen,#gameArea.game-immersive{height:100dvh;min-height:100dvh}}
+
+
+/* Remote controller layout, flight and rain controls */
+.controller-settings{padding:13px;margin:14px 0;background:rgba(255,255,255,.045)}
+.controller-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.controller-settings-grid label{display:grid;gap:7px;font-size:12px;color:var(--muted)}
+.controller-settings-grid select,.controller-settings-grid input{width:100%;min-width:0}
+.remote-pad{display:flex;justify-content:space-between;align-items:center;gap:18px;max-width:620px;margin:18px auto;transform:scale(var(--pad-scale,1));transform-origin:center top;opacity:var(--pad-opacity,.9)}
+.remote-pad.layout-reversed{flex-direction:row-reverse}
+.controller-right{display:grid;grid-template-columns:auto auto;align-items:center;gap:10px}
+.move-extra,.flight-pad{display:grid;gap:8px}
+.move-extra button,.flight-pad button{min-height:44px;padding:8px 10px;border:1px solid #a9e5ff77;border-radius:13px;background:linear-gradient(145deg,#71d7ff55,#a88cff55);color:#f5fbff;font-size:11px;font-weight:850;touch-action:none;user-select:none;white-space:nowrap}
+.flight-pad{grid-column:1/-1;grid-template-columns:1fr 1fr}
+.controller-actions{justify-content:center;flex-wrap:wrap}
+.rain-toggle[aria-pressed="true"]{border-color:#6de7ff;background:linear-gradient(110deg,#167da9,#6250a0);box-shadow:0 0 18px #50dfff55}
+.remote-pad button{touch-action:none;-webkit-user-select:none;user-select:none}
+#gameArea .fp-rain-overlay{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;background:repeating-linear-gradient(108deg,transparent 0 18px,rgba(170,225,255,.36) 19px,transparent 20px 39px);animation:fpRainFall .42s linear infinite;opacity:.7}
+@keyframes fpRainFall{from{background-position:0 0}to{background-position:-18px 65px}}
+@media(max-width:600px){.controller-settings-grid{grid-template-columns:1fr}.remote-pad{gap:8px;transform:scale(var(--pad-scale,.9));transform-origin:center top}.controller-right{gap:7px}.move-extra button,.flight-pad button{font-size:9px;padding:7px 6px;min-height:40px}.dpad,.abpad{grid-template-columns:repeat(3,47px);grid-template-rows:repeat(3,46px)}}
+
+.panel:has(.game-immersive){backdrop-filter:none;-webkit-backdrop-filter:none}.grid{display:grid}
+@media(max-width:480px){.remote-pad{gap:4px}.dpad,.abpad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,44px);gap:2px}.controller-right{gap:4px}.move-extra button,.flight-pad button{padding:6px 3px;font-size:8px}.panel{padding:12px}}
+@media(prefers-reduced-motion:reduce){#gameArea .fp-rain-overlay{display:none}}
+
+/* ===== console stage ===== */
+#stage{display:none;position:fixed;left:50%;top:50%;width:944px;height:530px;z-index:5;transform-origin:0 0;overflow:hidden;background:radial-gradient(ellipse at 0 0,#0d4a8f 0,#0a2344 18%,transparent 45%),#0b0d12;font-family:'Exo 2',system-ui,sans-serif}
+body.stage-on{overflow:hidden;background:#0b0d12}body.stage-on #stage{display:block}body.stage-on .app{visibility:hidden}
+#stage>*,.s-top>*{position:absolute}#stage button{background:none;border:0;padding:0}
+.s-top{left:0;right:0;top:0;height:48px;border-bottom:1px solid #1d6fd040;background:#0c1a3055}
+.s-logo{left:14px;top:11px;width:27px;height:27px;fill:none;stroke:#fff;stroke-width:9}
+#stage .s-bump{top:11px;width:54px;height:20px;border-radius:4px;background:#11284a;color:#5aa9ff;font:700 10px var(--d);box-shadow:0 12px 0 -9px #1d6fd0}
+#stage .s-nav{top:5px;width:40px;height:43px;display:grid;place-items:center;color:#7f91ad;border-bottom:2px solid transparent}
+.s-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.s-nav:first-of-type svg{fill:currentColor}
+#stage .s-nav.active{color:#fff;border-color:#2b8cff;background:linear-gradient(transparent,#1d6fd055)}.s-nav em{position:absolute;top:6px;right:5px;font:700 9px var(--d);color:#4fb0ff}
+.s-user{right:55px;top:17px;font:600 10px var(--d);letter-spacing:.14em}
+#stage .s-ava{right:18px;top:13px;width:23px;height:23px;border-radius:50%;background:linear-gradient(135deg,#ff58c2,#58d9ff);font:700 11px var(--d)}.s-ava i{position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#1d8cff}
+.s-clock{right:59px;top:76px;text-align:right}.s-clock b{display:block;font:600 14px var(--d)}.s-clock small{display:block;font:700 6.5px var(--d);letter-spacing:.14em;color:#2b8cff}
+.s-line{height:1px;background:#1d6fd050}.s-vline{left:602px;top:378px;width:1px;height:58px;background:#ffffff2a}
+.s-feat{left:82px;top:127px;width:204px;height:263px}
+.s-feat .frame{position:absolute;inset:0;border-radius:8px;border:1.5px solid #ffc4f4;box-shadow:0 0 18px #c850ff99,0 0 55px #7a2cff66,inset 0 0 20px #ff58c255;overflow:hidden}
+.s-feat img{width:100%;height:100%;object-fit:cover}.s-feat .frame .ph{font-size:70px}
+.s-feat .neon{position:absolute;left:-48px;right:-48px;top:138px;text-align:center;transform:rotate(-5deg);font:400 34px/1 'Permanent Marker',var(--d);color:#ffd9f4;text-shadow:0 0 4px #fff,0 0 10px #ff4fc3,0 0 24px #ff2bb5;animation:flick 4s infinite;overflow-wrap:anywhere}
+.s-feat .sub{position:absolute;left:0;right:0;top:188px;text-align:center;font:700 10px var(--d);letter-spacing:.7em;text-indent:.7em;text-shadow:0 0 8px #58d9ff}
+@keyframes flick{0%,92%,96%,100%{opacity:1}94%{opacity:.45}}
+.s-feat.swap{animation:swap .5s cubic-bezier(.2,.9,.3,1.2)}
+#stage .s-launch{left:144px;top:381px;width:80px;text-align:center}.s-launch i{display:grid;place-items:center;margin:auto;width:17px;height:17px;border-radius:50%;background:#fff;color:#0b0d12;font:900 10px var(--d);font-style:normal;animation:pulse 2s infinite}.s-launch span{display:block;margin-top:5px;font:700 7px var(--d);letter-spacing:.22em}
+.s-label{font:700 9px var(--d);letter-spacing:.14em;color:#2b8cff;white-space:nowrap}.s-sm{font-size:6.5px}
+.s-shelf{left:332px;top:144px;right:0;height:182px;padding-top:6px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#stage .sc{position:relative;flex:0 0 132px;height:170px;border-radius:6px;overflow:hidden;border:1.5px solid transparent;cursor:pointer;background:linear-gradient(160deg,var(--c1,#14233f),var(--c2,#0c101c));transition:transform .2s,box-shadow .2s;display:grid;place-items:center;font-size:44px}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sc span{position:absolute;left:4px;right:4px;top:14px;font:700 13px var(--d);letter-spacing:.14em;text-shadow:0 2px 8px #000,0 0 6px #000;text-align:center;overflow-wrap:anywhere}
+#stage .sc.sel{border-color:#58d9ff;box-shadow:0 0 14px #58d9ffaa;transform:translateY(-4px)}#stage .sc.add{border:1px dashed #1d6fd088;background:#0f1726;color:#5aa9ff;font:700 10px var(--d);letter-spacing:.14em;text-align:center}.sc.add b{display:block;font-size:30px}
+.s-name{left:347px;top:382px;width:245px;font:400 21px 'Exo 2',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-val{font:400 13px 'Exo 2',system-ui,sans-serif;white-space:nowrap}.s-bar{left:785px;top:446px;width:100px;height:3px;background:#1d6fd040}.s-bar b{display:block;height:100%;width:0;background:#2b8cff;transition:width .6s}
+#stage .s-ctl{top:484px;width:36px;text-align:center;color:#1d8cff}.s-ctl svg{width:34px;height:26px;fill:currentColor;filter:drop-shadow(0 0 6px #1d8cff)}.s-ctl small{position:absolute;top:-6px;left:0;right:0;font:700 7px var(--d)}#stage .s-ctl.two{color:#52658a}
+.s-news{left:234px;top:499px;font-size:11px;color:#b7c3da;white-space:nowrap;transition:opacity .4s}
+.ready #stage .s-top{animation:drop .6s backwards}.ready #stage .s-feat{animation:left .8s .15s backwards}.ready #stage .sc{animation:right .6s calc(.3s + var(--i)*.1s) backwards}.ready #stage .s-name,.ready #stage .s-val,.ready #stage .s-label,.ready #stage .s-news{animation:up .6s .6s backwards}
+@media(orientation:portrait){#stage{display:none!important}}
+@media(orientation:landscape){#home .rotateBtn{display:none}}
+@media(orientation:landscape) and (max-height:540px){.app{max-width:none}.topbar{display:flex;justify-content:space-between;padding:6px 0}.brand{font-size:0}.nav button span{display:none}.nav button{padding:5px 9px}.clock{font-size:13px}.clock small{display:none}main{padding-top:10px}footer{display:none}.gamearea,#gameArea{height:74vh;min-height:240px}}
+/* intro gate */
+#intro:not(.go) .word,#intro:not(.go) .bar,#intro:not(.go) .shape{visibility:hidden}#intro:not(.go) *{animation:none}#intro:not(.go) .emblem path{stroke-dashoffset:0}#intro:not(.go) .tapin{animation:blink 1.4s infinite;color:#fff;font:700 15px var(--d)}#intro.go .tapin{visibility:hidden}@keyframes blink{50%{opacity:.25}}
+@media(max-height:500px){#intro{gap:8px}.emblem{width:84px;height:84px}.word{font-size:44px}}
+/* ===== gamepad ===== */
+#pad{position:absolute;inset:0;z-index:8;pointer-events:none;--op:.85;--u:52px;font-family:var(--d);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body>#pad{position:fixed;z-index:40;background:radial-gradient(ellipse at 50% 30%,#12264a,#05070d);pointer-events:auto}
+#pad .g{position:absolute;pointer-events:none;opacity:var(--op);--s:1}
+#pad [data-b]{--i:1;pointer-events:auto;touch-action:none;position:relative;translate:var(--x,0) var(--y,0);padding:0;color:#e8eeff;font-weight:700;background:radial-gradient(circle at 35% 30%,#4a536e,#161b2b 70%);border:1.5px solid #ffffff40;box-shadow:0 4px 10px #0009,inset 0 1px #ffffff30;-webkit-tap-highlight-color:transparent}
+#pad [data-b].on{filter:brightness(1.9);box-shadow:0 0 18px #58d9ff;scale:.93}
+.g-d,.g-f{display:grid;grid-template-columns:repeat(3,calc(var(--u)*var(--s)));grid-template-rows:repeat(3,calc(var(--u)*var(--s)));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.g-d{left:calc(14px + env(safe-area-inset-left,0px))}.g-f{right:calc(14px + env(safe-area-inset-right,0px))}
+.g-d button,.g-f button{width:calc(var(--u)*var(--s)*var(--i));height:calc(var(--u)*var(--s)*var(--i));place-self:center;font-size:calc(18px*var(--s)*var(--i))}
+#pad [data-b=up],#pad [data-b=triangle]{grid-area:1/2}#pad [data-b=left],#pad [data-b=square]{grid-area:2/1}#pad [data-b=right],#pad [data-b=circle]{grid-area:2/3}#pad [data-b=down],#pad [data-b=cross]{grid-area:3/2}
+.g-d button{border-radius:10px}.g-f button{border-radius:50%;font-size:calc(26px*var(--s)*var(--i))!important}
+#pad [data-b=triangle]{color:#4fe3b5}#pad [data-b=circle]{color:#ff6b72}#pad [data-b=cross]{color:#79a8ff}#pad [data-b=square]{color:#ee8fd6}
+.g-l,.g-r{display:flex;gap:8px;top:10px}.g-l{left:calc(14px + env(safe-area-inset-left,0px))}.g-r{right:calc(14px + env(safe-area-inset-right,0px))}
+.g-l button,.g-r button{width:calc(64px*var(--s)*var(--i));height:calc(36px*var(--s)*var(--i));border-radius:10px;font-size:calc(14px*var(--s)*var(--i))}
+.g-c{left:50%;translate:-50% 0;bottom:14px;display:flex;gap:10px}.g-c button{width:calc(62px*var(--s)*var(--i));height:calc(24px*var(--s)*var(--i));border-radius:20px;font-size:calc(9px*var(--s)*var(--i));letter-spacing:.1em}
+.g-sys{position:absolute;left:50%;top:8px;translate:-50% 0;display:flex;gap:8px}.g-sys button{pointer-events:auto;width:32px;height:32px;border-radius:50%;background:#0b1020bb;border:1px solid #ffffff35}
+@media(orientation:portrait){#pad{--u:44px}.g-c{bottom:calc(14px + 44px*3 + 12px)}.g-l,.g-r{top:auto;bottom:calc(44px*3 + 52px);flex-direction:column}.g-r{flex-direction:column-reverse}}
+.p-panel{display:none;position:absolute;left:50%;translate:-50% 0;top:48px;width:min(310px,42vw);max-height:calc(100% - 100px);overflow:auto;pointer-events:auto;background:#0b1226f2;border:1px solid #58d9ff66;border-radius:14px;padding:12px;gap:8px;font:13px 'Exo 2',system-ui,sans-serif;touch-action:pan-y;z-index:2}
+.p-panel label{display:grid;grid-template-columns:1fr auto}.p-panel input{grid-column:1/-1;width:100%;margin:2px 0}.p-panel small{color:var(--muted)}
+#pad.editing .p-panel{display:grid}#pad.editing [data-b]{outline:1px dashed #58d9ff}#pad.editing [data-b].picked{outline:3px solid #fff}#pad.editing .g-sys{display:none}
+@media(orientation:landscape){.p-panel{top:6px;width:min(430px,52vw);max-height:calc(100% - 54px);grid-template-columns:1fr 1fr;column-gap:14px;gap:4px 14px;padding:10px;font-size:12px;align-content:start}.p-panel>b,.p-panel>small,.p-panel>.row{grid-column:1/-1}.p-panel .btn,.p-panel .primary{padding:6px 14px}}
+@media(orientation:portrait){.p-panel{width:min(340px,92vw);max-height:calc(100% - 340px);top:10px}}
+
+/* Compatibility for existing emulator pages and controller */
+.sidebar{display:none!important}.app{display:flex!important;flex-direction:column!important;max-width:1280px!important;min-height:100vh!important}.app>main{width:100%;min-width:0}.topbar{position:relative;z-index:5}.topbar .nav{display:flex;align-items:center;justify-content:center;gap:5px}.topbar .nav button{display:flex;align-items:center;gap:7px}.topbar .nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.page{min-width:0}.page:not(#home){padding-top:20px}.dash,.feature,.libwrap,.deck,.ticker{min-width:0}.poster{min-height:260px}#homePlatforms{display:none!important}
+
+.poster{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 25%,rgba(181,107,255,.45),transparent 36%),radial-gradient(ellipse at 25% 80%,rgba(88,217,255,.32),transparent 42%),linear-gradient(145deg,#111b3b,#050914 72%)}.poster:before,.poster:after{content:"";position:absolute;border:1px solid rgba(88,217,255,.38);border-radius:50%;width:270px;height:270px;right:-45px;top:12%;box-shadow:0 0 35px rgba(88,217,255,.18),inset 0 0 35px rgba(181,107,255,.12)}.poster:after{width:190px;height:190px;right:-5px;top:24%;border-color:rgba(181,107,255,.5)}.poster-art{position:absolute;z-index:1;left:7%;bottom:12%;display:flex;flex-direction:column;gap:8px;text-shadow:0 3px 20px #000}.poster-art strong{font:700 clamp(34px,6vw,64px)/1 'Chakra Petch',system-ui;letter-spacing:.08em;color:#eef7ff}.poster-art small{letter-spacing:.35em;color:#58d9ff}
 </style></head>
 <body><div class="app">
-<aside class="sidebar glass"><div class="brand"><div class="logo">✦</div> FIVEPLAY</div>
-<nav class="nav"><button class="active" data-page="home">⌂ <span>Asosiy</span></button><button data-page="library">▦ <span>Kutubxona</span></button><button data-page="player">▶ <span>Emulyator</span></button><button data-page="connect">⌁ <span>Joystick</span></button><button data-page="systems">◈ <span>Platformalar</span></button><button data-page="settings">⚙ <span>Sozlamalar</span></button></nav>
-<div class="sidebottom"><span class="online"></span>Universal Game Hub<br>FivePlay · v6.0</div></aside>
-<main><header class="top"><div><div class="eyebrow">NEXT LEVEL PLAY</div><b style="font-size:18px">Universal Game Hub</b></div><label class="search glass">⌕ <input id="search" placeholder="O‘yin qidirish..."></label><span class="chip hideMobile">Reklamasiz interfeys</span></header>
-<section id="home" class="page active">
-<div class="console-nav"><div class="console-brand"><span class="console-mark">✦</span><b>FIVEPLAY</b></div><div class="console-icons"><button class="selected" data-page="home" aria-label="Home">⌂</button><button data-page="library" aria-label="Library">▤</button><button data-page="connect" aria-label="Connect">♧</button><button data-page="systems" aria-label="Systems">◈</button><button data-page="settings" aria-label="Settings">⚙</button></div><div class="console-user">PLAYER <span>●</span></div></div><div class="neon-dashboard">
-  <div class="dash-topline"><div><div class="eyebrow">PLAYSTATION GLASS EXPERIENCE</div><h1>GAME CENTER</h1><p class="muted">Barcha o‘yinlaringiz — bitta markazda.</p></div><div class="dash-live"><i></i> SYSTEM ONLINE</div></div>
-  <div class="dash-main">
-    <article class="featured-game" data-rom="pg-mothlight">
-      <div class="featured-art art-moth"><span class="art-orbit"></span><span class="art-symbol">✦</span><span class="art-kicker">FEATURED GAME</span><span class="art-word">MOTHLIGHT</span></div>
-      <div class="featured-info"><div><span class="eyebrow">PREMIUM · OPEN WORLD</span><h2>MOTHLIGHT</h2><p>Yangi sarguzashtni boshlang. O‘yin emulyator ichida ochiladi.</p></div><button class="primary" data-rom="pg-mothlight">▶ O‘YINNI BOSHLASH</button></div>
-    </article>
-    <div class="dash-side">
-      <div class="shelf-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>O‘yinlar</h2></div><button class="btn" data-go="library">Barchasi ↗</button></div>
-      <div class="game-shelf" id="recentCards"></div>
-      <div class="quick-stats"><div><span>03</span><small>PREMIUM O‘YIN</small></div><div><span>4K</span><small>RESPONSIVE UI</small></div><div><span>TV</span><small>JOYSTICK MODE</small></div></div>
-      <div class="dash-connect"><div class="connect-icon">⌁</div><div><b>Telefonni joystick qiling</b><small>TV rejimiga ulaning va boshqaring</small></div><button class="icon-go" data-go="connect">→</button></div>
-    </div>
-  </div>
-  <div class="dash-bottom"><div class="shelf-heading"><div><span class="eyebrow">SUPPORTED SYSTEMS</span><h2>Platformalar</h2></div><button class="btn" data-go="systems">Ko‘rish →</button></div><div class="platforms" id="homePlatforms"></div></div>
-</div>
-</section>
-<section id="library" class="page"><div class="spread"><div><div class="eyebrow">YOUR GAME COLLECTION</div><h1>Kutubxona</h1><p class="muted">O‘yin faylini o‘zingizning qurilmangizdan qo‘shing.</p></div><button class="primary" id="addGame">＋ Fayl qo‘shish</button></div><input id="romInput" type="file" hidden><div class="sectionhead"><div class="tabs" id="filters"><button class="tab active" data-filter="all">Barchasi</button><button class="tab" data-filter="Premium">Premium</button></div><span class="muted" id="gameCount">0 ta o‘yin</span></div><div class="cards" id="libraryCards"></div><p class="muted" style="font-size:12px;margin-top:15px">Eslatma: bu yerga faqat o‘zingizga tegishli qonuniy nusxalar yoki bepul tarqatishga ruxsat berilgan homebrew o‘yinlarini qo‘shing. Sayt ROM fayllarini tarqatmaydi.</p></section>
+
+<main><header class="topbar"><div class="brand"><svg class="logo" viewBox="0 0 120 120" fill="none" stroke="#58d9ff" stroke-width="8"><path d="M60 8l45 26v52l-45 26-45-26V34z"/><path d="M47 38l37 22-37 22z"/></svg>FIVEPLAY</div>
+<nav class="nav"><button class="bump" data-bump="-1" aria-label="Oldingi bo‘lim">L1</button><button data-page="home" aria-label="Asosiy" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Asosiy</span></button><button data-page="library" aria-label="Kutubxona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v7H4zM14 4h6v7h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg><span>Kutubxona</span></button><button data-page="player" aria-label="Emulyator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Emulyator</span></button><button data-page="connect" aria-label="Joystick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 014 8c-1 4-4 3-6 0H9c-2 3-5 4-6 0a5 5 0 014-8zM7 10v4M5 12h4M16 11h.01M18 13h.01"/></svg><span>Joystick</span></button><button data-page="systems" aria-label="Platforma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Platforma</span></button><button data-page="settings" aria-label="Sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Sozlama</span></button><button class="bump" data-bump="1" aria-label="Keyingi bo‘lim">R1</button></nav><div class="clock"><span id="time"></span><small id="date"></small></div></header>
+<section id="home" class="page active"><div class="dash">
+<div class="feature"><div class="poster" id="poster"><div class="poster-art"><span class="eyebrow">FEATURED GAME · FIVEPLAY</span><strong>MOTHLIGHT</strong><small>NEON ADVENTURE</small></div></div><button class="launch" id="launchBtn" data-rom="pg-mothlight">▶ BOSHLASH</button></div>
+<button class="btn rotateBtn" style="justify-self:center;grid-column:1/-1">⤾ Yonbosh ko‘rinish (1:1)</button><div class="libwrap"><div class="rule eyebrow">O‘yinlar kutubxonasi</div><div class="shelf" id="recentCards"></div></div>
+<div class="deck"><div><div class="eyebrow">Tanlangan</div><h1 id="deckName">MOTHLIGHT</h1><div class="muted" id="deckMeta">Tanlangan o‘yin · FivePlay ichki emulyator</div></div><div class="stats"><div><div class="eyebrow">Ochilgan</div><b id="deckRuns">03</b></div><div><div class="eyebrow">O‘ynalgan vaqt</div><b id="deckTime">READY</b></div></div></div></div>
+<div id="homePlatforms" hidden></div><div class="ticker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 014 8c-1 4-4 3-6 0H9c-2 3-5 4-6 0a5 5 0 014-8zM7 10v4M5 12h4M16 11h.01M18 13h.01"/></svg><span id="tickText">Kartani bosib tanlang, yana bir marta bosib o‘yinni boshlang.</span></div></section>
+<section id="library" class="page"><div class="spread"><div><div class="eyebrow">YOUR GAME COLLECTION</div><h1>Kutubxona</h1><p class="muted">O‘yin faylini o‘zingizning qurilmangizdan qo‘shing.</p></div><button class="primary" id="addGame">＋ Fayl qo‘shish</button></div><input id="romInput" type="file" hidden><label class="search glass">⌕ <input id="search" placeholder="O‘yin qidirish..." aria-label="O‘yin qidirish"></label><div class="sectionhead"><div class="tabs" id="filters"><button class="tab active" data-filter="all">Barchasi</button><button class="tab" data-filter="Premium">Premium</button></div><span class="muted" id="gameCount">0 ta o‘yin</span></div><div class="cards" id="libraryCards"></div><p class="muted" style="font-size:12px;margin-top:15px">Eslatma: bu yerga faqat o‘zingizga tegishli qonuniy nusxalar yoki bepul tarqatishga ruxsat berilgan homebrew o‘yinlarini qo‘shing. Sayt ROM fayllarini tarqatmaydi.</p></section>
 <section id="player" class="page"><div class="spread"><div><div class="eyebrow">EMULATION SESSION</div><h1>Emulyator oynasi</h1><p class="muted" id="playingTitle">O‘yin tanlanmagan</p></div><div class="row"><button class="btn" id="fullscreen">⛶ To‘liq ekran</button><button class="btn" data-go="library">← Kutubxona</button></div></div><div class="panel glass"><div class="spread" style="margin-bottom:10px"><b id="coreLabel">FivePlay Emulator</b><span class="tag" id="runStatus">Kutilmoqda</span></div><div class="gamearea" id="gameArea"><div class="empty"><div><div style="font-size:52px">🎮</div><h2>O‘yin tanlang</h2><p>Kutubxonadan o‘yin tanlang yoki fayl qo‘shing.</p></div></div></div><div class="row" style="margin-top:12px"><button class="btn" id="stopGame">■ To‘xtatish</button><span class="muted" id="playerHint" style="font-size:12px">Mos platforma yadrosi avtomatik tanlanadi.</span></div></div></section>
 <section id="connect" class="page"><div class="eyebrow">SECOND SCREEN CONTROL</div><h1>Qurilmani tanlang</h1><p class="muted">O‘yin qayerda ko‘rinishini va qaysi qurilma boshqarishini tanlang.</p>
 <div id="deviceModePicker" class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0">
@@ -172,7 +388,7 @@ body:has(#gameArea:fullscreen){overflow:hidden}
 <div class="row controller-actions"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button><button class="btn rain-toggle" id="rainToggle" aria-pressed="false">🌧 YOMG‘IR: O‘CHIQ</button></div></div></div></section>
 <section id="systems" class="page"><div class="eyebrow">SUPPORTED SYSTEMS</div><h1>Platformalar</h1><p class="muted">Brauzer emulyatsiyasi qurilma kuchi va o‘yin formatiga bog‘liq.</p><div class="platforms" id="allPlatforms"></div><div class="panel glass" style="margin-top:15px"><b>Nega ayrim platformalar mavjud emas?</b><p class="muted">PS2, PS3, PS4, Xbox 360, Xbox One va 3DS kabi tizimlar uchun ushbu brauzer emulyatori mos emas yoki barqaror ishlash kafolati yo‘q. Ularni “qo‘llab-quvvatlaydi” deb ko‘rsatmaymiz. Keyinchalik alohida, ishonchli emulyator yoki PC streaming integratsiyasi kerak bo‘ladi.</p></div></section>
 <section id="settings" class="page"><div class="eyebrow">PREFERENCES</div><h1>Sozlamalar</h1><div class="panel glass"><div class="setting"><div><b>Shaffoflik</b><div class="muted">Glass blur kuchi</div></div><select class="field" id="blur"><option value="14">Yengil</option><option value="24" selected>Yuqori</option><option value="36">Juda yuqori</option></select></div><div class="setting"><div><b>Emulyator ma’lumotlari</b><div class="muted">Tashqi EmulatorJS yadrolari talab qilinadi</div></div><span class="tag">ON-DEMAND</span></div><div class="setting"><div><b>O‘yin fayllari</b><div class="muted">Brauzer xotirasida saqlanadi</div></div><button class="btn" id="clearLibrary">Kutubxonani tozalash</button></div><div class="setting"><div><b>Reklama</b><div class="muted">Interfeysda reklama bloklari yo‘q</div></div><span class="tag">O‘CHIRILGAN</span></div></div></section>
-<footer>FivePlay Universal Game Hub v6.0 · ROM fayllari foydalanuvchi tomonidan taqdim etiladi</footer></main></div><div id="toast" role="status"></div>
+<footer>FivePlay Universal Game Hub v7.0 · ROM fayllari foydalanuvchi tomonidan taqdim etiladi</footer></main></div><div id="toast" role="status"></div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 'use strict';
