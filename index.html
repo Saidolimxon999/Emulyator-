@@ -538,7 +538,7 @@ addEventListener('resize',fpStageLayout);
 document.addEventListener('click',e=>{
  const add=e.target.closest('#sShelf [data-add]');if(add){$('romInput').click();return}
  const card=e.target.closest('#sShelf [data-rom]');if(card){e.preventDefault();e.stopImmediatePropagation();fpStageSelected=card.dataset.rom;fpStageSelect();return}
- const launch=e.target.closest('#sLaunch');if(launch){const x=fpAllGames().find(g=>g.id===fpStageSelected);if(x)launchGame(x);return}
+ const launch=e.target.closest('#sLaunch');if(launch){const x=fpAllGames().find(g=>g.id===fpStageSelected);if(x){if(x.path)launchLocal(x);else launch(x)}return}
 },true);
 const fpOriginalRenderLibrary=renderLibrary;
 renderLibrary=function(){fpOriginalRenderLibrary();fpStageRender();};
