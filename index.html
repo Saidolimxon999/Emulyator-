@@ -788,7 +788,7 @@ function joinFriendRoom(id){
  friendPeer=new Peer(undefined,{debug:1});
  friendPeer.on('open',()=>{
   friendConn=friendPeer.connect(id,{reliable:true,metadata:{nickname:$('friendNick').value.trim()||'Mehmon'}});
-  friendConn.on('open',()=>{$('friendResults').textContent='Xonaga ulandingiz. O‘yin egasi bilan bir xil o‘yinni oching.'});
+  friendConn.on('open',()=>{showDeviceMode('phone');$('controllerPanel').style.display='block';$('friendResults').textContent='Xonaga ulandingiz. Masofaviy pult orqali mezbon ekranidagi o‘yinni boshqarishingiz mumkin.'});
   friendConn.on('close',()=>{$('friendResults').textContent='Xona aloqasi uzildi.'});
  });
  friendPeer.on('error',()=>toast('Do‘st xonasiga ulanib bo‘lmadi'));
@@ -809,7 +809,7 @@ if(friendInviteId){
  go('connect');
  $('friendInvite').style.display='block';
  $('friendRoomCode').textContent=friendInviteId;
- $('friendRoomStatus').textContent='Taklif orqali keldingiz. Taxallusni kiriting va xonani qidiring.';
+ $('friendRoomStatus').textContent='Taklif havolasi orqali xonaga ulanmoqda…';\n joinFriendRoom(friendInviteId);
 }
 
 setupPad();loadIndividualLayout();
