@@ -105,6 +105,26 @@ button:focus-visible,.game:focus-visible,input:focus-visible{outline:2px solid v
  body>.app{transform:none}
 }
 
+
+/* Every FivePlay menu/page stays landscape on narrow portrait phones */
+@media screen and (orientation:portrait) and (max-width:900px){
+ html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+ body>.app{position:fixed;top:0;left:0;width:100vh;height:100vw;min-height:0;overflow-y:auto;overflow-x:hidden;transform-origin:top left;transform:rotate(90deg) translateY(-100%);grid-template-columns:210px minmax(0,1fr);padding:10px;gap:12px}
+ body>.app>.sidebar{position:sticky;top:10px;height:calc(100vw - 20px);min-width:0;flex-direction:column;align-items:stretch;overflow:visible;padding:12px 9px;gap:14px}
+ body>.app>.sidebar .brand{flex-shrink:0}
+ body>.app>.sidebar .nav{display:grid;grid-template-columns:1fr;gap:6px}
+ body>.app>.sidebar .nav button{white-space:normal;font-size:12px;padding:8px 9px}
+ body>.app>.sidebar .sidebottom{display:block;margin-top:auto}
+ body>.app>main{min-width:0;min-height:0;overflow:visible}
+ body>.app>main .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ body>.app>main .platforms{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body>.app>main .cover{height:112px}
+ body>.app>main .hero{min-height:180px}
+}
+@media screen and (orientation:landscape) and (max-width:900px){body>.app{transform:none}}
+.cover img{z-index:0;object-fit:cover}
+.cover-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,var(--c1,#173b58),var(--c2,#39204f))}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar glass"><div class="brand"><div class="logo">✦</div> FIVEPLAY</div>
@@ -163,13 +183,13 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
-{id:'pg-mothlight',name:'MOTHLIGHT',platform:'Premium · Open World',group:'Premium',emoji:'🌌',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'mothlight/index.html'},
-{id:'pg-tidebell',name:'TIDEBELL',platform:'Premium · Adventure',group:'Premium',emoji:'🌊',c1:'#12665d',c2:'#102b49',size:'3D · ichki o‘yin',path:'tidebell/index.html'},
-{id:'pg-qingyun',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'},
-{id:'pg-neon-zenith',name:'NEON ZENITH',platform:'Premium · Cyberpunk Flight',group:'Premium',emoji:'🌃',c1:'#073d5b',c2:'#5a176e',size:'3D · WebGL / WebGPU',url:'https://zenith.billpwchan.art/'},
-{id:'pg-grand-v',name:'GRAND-V',platform:'Premium · Open World',group:'Premium',emoji:'🏙️',c1:'#3c3154',c2:'#172c43',size:'Manba integratsiyasi kutilmoqda',comingSoon:true},
-{id:'pg-blur',name:'BLUR',platform:'Premium · Racing',group:'Premium',emoji:'🏎️',c1:'#0b5265',c2:'#24335e',size:'Manba integratsiyasi kutilmoqda',comingSoon:true},
-{id:'pg-mortal-kombat',name:'MORTAL KOMBAT',platform:'Premium · Fighting',group:'Premium',emoji:'🥋',c1:'#5a202d',c2:'#24152d',size:'Manba integratsiyasi kutilmoqda',comingSoon:true}
+{id:'pg-mothlight',cover:'assets/covers/pg-mothlight.svg',name:'MOTHLIGHT',platform:'Premium · Open World',group:'Premium',emoji:'🌌',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'mothlight/index.html'},
+{id:'pg-tidebell',cover:'assets/covers/pg-tidebell.svg',name:'TIDEBELL',platform:'Premium · Adventure',group:'Premium',emoji:'🌊',c1:'#12665d',c2:'#102b49',size:'3D · ichki o‘yin',path:'tidebell/index.html'},
+{id:'pg-qingyun',cover:'assets/covers/pg-qingyun.svg',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'},
+{id:'pg-neon-zenith',cover:'assets/covers/pg-neon-zenith.svg',name:'NEON ZENITH',platform:'Premium · Cyberpunk Flight',group:'Premium',emoji:'🌃',c1:'#073d5b',c2:'#5a176e',size:'3D · WebGL / WebGPU',url:'https://zenith.billpwchan.art/'},
+{id:'pg-grand-v',cover:'assets/covers/pg-grand-v.svg',name:'GRAND-V',platform:'Premium · Open World',group:'Premium',emoji:'🏙️',c1:'#3c3154',c2:'#172c43',size:'Manba integratsiyasi kutilmoqda',comingSoon:true},
+{id:'pg-blur',cover:'assets/covers/pg-blur.svg',name:'BLUR',platform:'Premium · Racing',group:'Premium',emoji:'🏎️',c1:'#0b5265',c2:'#24335e',size:'Manba integratsiyasi kutilmoqda',comingSoon:true},
+{id:'pg-mortal-kombat',cover:'assets/covers/pg-mortal-kombat.svg',name:'MORTAL KOMBAT',platform:'Premium · Fighting',group:'Premium',emoji:'🥋',c1:'#5a202d',c2:'#24152d',size:'Manba integratsiyasi kutilmoqda',comingSoon:true}
 ];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
@@ -178,7 +198,15 @@ function platformCard(s){return '<div class="platform"><div style="font-size:26p
 $('homePlatforms').innerHTML=systems.filter(s=>s.ok).slice(0,8).map(platformCard).join('');
 $('allPlatforms').innerHTML=systems.map(platformCard).join('');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderLibrary(){const q=$('search').value.toLowerCase();const list=premiumGames.filter(x=>(activeFilter==='all'||x.group===activeFilter)&&x.name.toLowerCase().includes(q));$('gameCount').textContent=list.length+' ta o‘yin';$('libraryCards').innerHTML=list.map(x=>'<article class="game glass" data-rom="'+x.id+'"><div class="cover" style="background:radial-gradient(circle at 75% 20%,#ffffff35,transparent 32%),linear-gradient(135deg,'+x.c1+','+x.c2+')">'+(x.cover?'<img src="'+esc(x.cover)+'" alt="'+esc(x.name)+'" loading="lazy">':'<span style="font-size:54px;text-shadow:0 8px 28px #0008">'+esc(x.emoji||'🎮')+'</span>')+'<span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+' · '+esc(x.size)+'</small><div style="margin-top:8px"><span class="tag">'+(x.comingSoon?'Integratsiya kutilmoqda':'Ichida ochish →')+'</span></div></div></article>').join('')||'<div class="panel glass muted" style="grid-column:1/-1">Hali o‘yin qo‘shilmagan. “Fayl qo‘shish” tugmasini bosing.</div>';const recent=premiumGames;$('recentCards').innerHTML=recent.map(x=>'<article class="game glass" data-rom="'+x.id+'"><div class="cover"><img src="assets/covers/'+x.id+'.svg" alt="'+esc(x.name)+' game artwork" loading="lazy"><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+'</small></div></article>').join('')||'<div class="panel glass muted" style="grid-column:1/-1">O‘yinlaringiz shu yerda ko‘rinadi.</div>'}
+function renderLibrary(){
+ const q=$('search').value.toLowerCase();
+ const list=premiumGames.filter(x=>(activeFilter==='all'||x.group===activeFilter)&&x.name.toLowerCase().includes(q));
+ $('gameCount').textContent=list.length+' ta o‘yin';
+ const cover=(x)=>x.cover||'assets/covers/'+x.id+'.svg';
+ const card=(x,compact=false)=>'<article class="game glass" data-rom="'+esc(x.id)+'"><div class="cover" style="background:radial-gradient(circle at 75% 20%,#ffffff35,transparent 32%),linear-gradient(135deg,'+x.c1+','+x.c2+')"><img src="'+esc(cover(x))+'" alt="'+esc(x.name)+' cover" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cover-fallback" hidden>'+esc(x.emoji||'🎮')+'</span><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+(compact?'':' · '+esc(x.size))+'</small>'+(compact?'':'<div style="margin-top:8px"><span class="tag">'+(x.comingSoon?'Integratsiya kutilmoqda':'Ichida ochish →')+'</span></div>')+'</div></article>';
+ $('libraryCards').innerHTML=list.map(x=>card(x)).join('')||'<div class="panel glass muted" style="grid-column:1/-1">Hali o‘yin qo‘shilmagan. “Fayl qo‘shish” tugmasini bosing.</div>';
+ $('recentCards').innerHTML=premiumGames.map(x=>card(x,true)).join('')||'<div class="panel glass muted" style="grid-column:1/-1">O‘yinlaringiz shu yerda ko‘rinadi.</div>';
+}
 function detect(file){const ext='.'+(file.name.split('.').pop()||'').toLowerCase();return systems.find(s=>s.ok&&s.ext&&s.ext.includes(ext))||null}
 $('addGame').onclick=()=>$('romInput').click();
 $('romInput').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const sys=detect(file);if(!sys){toast('Bu format qo‘llab-quvvatlanmaydi yoki mos yadro yo‘q');e.target.value='';return}if(file.size>1024*1024*1024){toast('Fayl 1 GB dan katta — brauzer xotirasi yetmasligi mumkin');return}const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:file.name.replace(/\.[^.]+$/,''),platform:sys.short,core:sys.core,group:sys.group,emoji:sys.emoji,c1:sys.c1,c2:sys.c2,size:(file.size/1048576).toFixed(1)+' MB',blob:file};library.push(item);try{await saveDB(item)}catch(err){toast('Brauzer xotirasiga saqlanmadi; sahifani yopmang')}renderLibrary();e.target.value='';toast(sys.short+' o‘yini kutubxonaga qo‘shildi');launch(item)});
