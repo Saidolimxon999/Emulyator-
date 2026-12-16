@@ -705,10 +705,6 @@ const premiumGames=[
 {id:'pg-mothlight',name:'MOTHLIGHT',platform:'Premium · Open World',group:'Premium',emoji:'🌌',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'mothlight/index.html'},
 {id:'pg-tidebell',name:'TIDEBELL',platform:'Premium · Adventure',group:'Premium',emoji:'🌊',c1:'#12665d',c2:'#102b49',size:'3D · ichki o‘yin',path:'tidebell/index.html'},
 {id:'pg-qingyun',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'},
-{id:'pg-neon-zenith',name:'NEON ZENITH',platform:'3D Cyberpunk · Flying city',group:'Premium',emoji:'🌃',c1:'#174c72',c2:'#51245f',size:'Brauzer o‘yini · tashqi server',url:'https://zenith.billpwchan.art/'},
-{id:'pg-gta-v',name:'GRAND THEFT AUTO V',platform:'Open-world · Rockstar Games',group:'Premium',emoji:'🚘',c1:'#315b38',c2:'#172d24',size:'Rasmiy nusxa talab qilinadi',infoUrl:'https://www.rockstargames.com/gta-v'},
-{id:'pg-blur',name:'BLUR',platform:'Arcade racing · Activision',group:'Premium',emoji:'🏁',c1:'#145b88',c2:'#192b4b',size:'Litsenziyalangan nusxa talab qilinadi',infoUrl:'https://en.wikipedia.org/wiki/Blur_(video_game)'},
-{id:'pg-mortal-kombat',name:'MORTAL KOMBAT',platform:'Fighting · Warner Bros. Games',group:'Premium',emoji:'🥋',c1:'#6d252b',c2:'#21151e',size:'Rasmiy o‘yin sahifasi',infoUrl:'https://www.mortalkombat.com/'}
 ];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
