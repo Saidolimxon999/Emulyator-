@@ -906,7 +906,7 @@ function dispatchGameKey(d){
  document.dispatchEvent(new KeyboardEvent(type,init));
 }
 function acceptController(c){if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d)return;if(d.type==='rain'){setRainEffect(!!d.enabled);return}if(d.type==='fps'){applyFPSPreference(d.fps,false);return}dispatchGameKey(d)});c.on('close',()=>{if(remoteConn===c)remoteConn=null;status('Telefon uzildi — qayta ulanish kutilmoqda')});c.on('error',peerError)}
-function startHost(){if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='host';showDeviceMode('tv');status('TV rejimi ochilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',id=>{const link=location.href.split('#')[0].split('?')[0]+'?controller='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('TV tayyor · telefonni ulang')});remotePeer.on('connection',acceptController);remotePeer.on('disconnected',()=>status('Server bilan aloqa uzildi — qayta urinilmoqda'));remotePeer.on('error',peerError)}
+function startHost(){if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='host';showDeviceMode('tv');status('TV rejimi ochilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',id=>{const link=location.href.split('#')[0].split('?')[0]+'?fiveplay-pad='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('TV tayyor · telefonni ulang')});remotePeer.on('connection',acceptController);remotePeer.on('disconnected',()=>status('Server bilan aloqa uzildi — qayta urinilmoqda'));remotePeer.on('error',peerError)}
 function startPhone(id){id=String(id||'').trim();if(!id){toast('TV ulanish kodini kiriting');return}if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='phone';showDeviceMode('phone');$('controllerPanel').style.display='block';$('manualPeerId').value=id;status('TV kodi tekshirilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',()=>{status('TV ga ulanmoqda...');remoteConn=remotePeer.connect(id,{reliable:true,serialization:'json'});remoteConn.on('open',()=>status('TV ga ulandi ✓'));remoteConn.on('close',()=>status('TV bilan aloqa uzildi'));remoteConn.on('error',peerError)});remotePeer.on('disconnected',()=>status('Server aloqasi uzildi'));remotePeer.on('error',peerError)}
 function showDeviceMode(mode){$('deviceModePicker').style.display='none';$('tvModePanel').style.display=mode==='tv'?'block':'none';$('phoneModePanel').style.display=mode==='phone'?'block':'none';if(mode==='phone')$('manualPeerId').focus()}$('selectTvMode').onclick=()=>showDeviceMode('tv');$('selectPhoneMode').onclick=()=>showDeviceMode('phone');$('backToModesTv').onclick=()=>{$('tvModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('backToModesPhone').onclick=()=>{$('phoneModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('hostMode').onclick=startHost;$('manualConnect').onclick=()=>startPhone($('manualPeerId').value);$('manualPeerId').addEventListener('keydown',e=>{if(e.key==='Enter')startPhone(e.target.value)});
 let friendPeer=null, friendConn=null, friendRoomId='';
@@ -981,8 +981,8 @@ $('copyFriendCode').addEventListener('click',()=>{
  }
 });
 const inviteParams=new URLSearchParams(location.search);
-const friendInviteId=inviteParams.get('friend');
-const controllerInviteId=inviteParams.get('controller');
+const friendInviteId=inviteParams.get('fiveplay-friend');
+const controllerInviteId=inviteParams.get('fiveplay-pad');
 if(friendInviteId){
  go('connect');
  $('friendInvite').style.display='block';
@@ -996,6 +996,11 @@ if(friendInviteId){
 }
 
 setupPad();loadIndividualLayout();
+// Ordinary visits always open Home; only explicit new QR parameters enter pairing.
+if(!controllerInviteId && !friendInviteId){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='home'));
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='home'));
+}
 /* FivePlay shared FPS target + TV controller sync */
 (function(){
  const allowed=[20,30,40,60,70,90,120,190];
