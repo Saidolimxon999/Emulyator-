@@ -73,6 +73,38 @@ button:focus-visible,.game:focus-visible,input:focus-visible{outline:2px solid v
 .cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(3,8,18,.56));pointer-events:none}
 .cover .cover-label{position:absolute;z-index:1;left:12px;bottom:10px;font-size:10px;letter-spacing:.18em;color:#f2fbff;text-shadow:0 2px 8px #000;font-weight:800}
 @media(max-width:480px){.cover{height:126px}}
+
+/* FIVEPLAY_LANDSCAPE_HOME_FIX_V1: portrait phones render the whole hub sideways */
+@media screen and (orientation:portrait) and (max-width:900px){
+ html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+ body>.app{
+  position:fixed;top:0;left:0;
+  width:100vh;height:100vw;min-height:0;
+  overflow-y:auto;overflow-x:hidden;
+  transform-origin:top left;
+  transform:rotate(90deg) translateY(-100%);
+  grid-template-columns:210px minmax(0,1fr);
+  padding:10px;gap:12px;
+ }
+ body>.app>.sidebar{
+  position:sticky;top:10px;height:calc(100vw - 20px);
+  min-width:0;flex-direction:column;align-items:stretch;
+  overflow:visible;padding:12px 9px;gap:14px;
+ }
+ body>.app>.sidebar .brand{flex-shrink:0}
+ body>.app>.sidebar .nav{display:grid;grid-template-columns:1fr;gap:6px}
+ body>.app>.sidebar .nav button{white-space:normal;font-size:12px;padding:8px 9px}
+ body>.app>.sidebar .sidebottom{display:block;margin-top:auto}
+ body>.app>main{min-width:0;min-height:0;overflow:visible}
+ body>.app>main .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ body>.app>main .platforms{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body>.app>main .cover{height:112px}
+ body>.app>main .hero{min-height:180px}
+}
+@media screen and (orientation:landscape) and (max-width:900px){
+ body>.app{transform:none}
+}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar glass"><div class="brand"><div class="logo">✦</div> FIVEPLAY</div>
@@ -186,6 +218,16 @@ function status(s){$('connectionStatus').textContent=s}
 function startHost(){if(!window.Peer){toast('Joystick kutubxonasi yuklanmadi');return}if(remotePeer)remotePeer.destroy();remotePeer=new Peer();status('TV rejimi ochilmoqda...');remotePeer.on('open',id=>{const link=location.href.split('#')[0]+'?controller='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('Telefon kutilmoqda')});remotePeer.on('connection',c=>{remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d||d.type!=='key')return;const type=d.action==='down'?'keydown':'keyup';const target=$('gameArea');const code=d.key;const key=code.startsWith('Arrow')?code:code==='Enter'?'Enter':code==='Escape'?'Escape':code;[window,document].forEach(t=>t.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true})));const frame=target.querySelector('iframe');if(frame)try{const w=frame.contentWindow;w.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true}));w.document.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true}));const active=w.document.activeElement;if(active&&active!==w.document.body)active.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,cancelable:true}))}catch(e){}});c.on('close',()=>status('Telefon uzildi'))});remotePeer.on('error',e=>{status('Ulanish xatosi');toast('Ulanish xatosi: '+e.type)})}
 function startPhone(id){if(!window.Peer){toast('Joystick kutubxonasi yuklanmadi');return}$('hostPanel').style.display='none';$('controllerPanel').style.display='block';remotePeer=new Peer();status('TV ga ulanmoqda...');remotePeer.on('open',()=>{remoteConn=remotePeer.connect(id,{reliable:true});remoteConn.on('open',()=>status('TV ga ulandi ✓'));remoteConn.on('close',()=>status('TV bilan aloqa uzildi'))});remotePeer.on('error',e=>{status('Ulanish xatosi');toast('Ulanish xatosi: '+e.type)})}
 $('hostMode').onclick=startHost;setupPad();const controllerId=new URLSearchParams(location.search).get('controller');if(controllerId){go('connect');startPhone(controllerId)}
+// Always start regular visits on the Home page. A controller QR link is the
+// only intentional exception, so phone-to-TV pairing continues to work.
+function fivePlayEnsureHome(){
+ if(controllerId)return;
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='home'));
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='home'));
+}
+fivePlayEnsureHome();
+window.addEventListener('pageshow',fivePlayEnsureHome);
+
 
 /* Persistent controller layout and button settings */
 (function(){
