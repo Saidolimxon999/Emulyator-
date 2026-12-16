@@ -631,7 +631,7 @@ button:active,.game:active{transform:scale(.955);filter:brightness(1.25)}
 <div class="panel glass" id="tvModePanel" style="display:none"><div class="spread"><div><div class="eyebrow">DISPLAY DEVICE</div><h2>📺 Televizor rejimi</h2></div><button class="btn" id="backToModesTv">← Rejimlar</button></div><p class="muted">Televizorda shu sahifani oching va ulanish kodini yarating. O‘yinni tanlab ishga tushiring.</p><div class="row"><button class="primary" id="hostMode">📺 TV ulanish kodini yaratish</button><span class="chip" id="connectionStatus">Ulanmagan</span></div><div id="hostPanel" style="display:none;margin-top:18px"><b>Telefon bilan ulanish</b><p class="muted">Telefonda QR-kodni skanerlang yoki kodni qo‘lda kiriting.</p><div class="row"><div id="qrholder"></div><div><div class="eyebrow">ULANISH ID</div><strong id="paircode">—</strong></div></div></div></div>
 <div class="panel glass" id="phoneModePanel" style="display:none"><div class="spread"><div><div class="eyebrow">CONTROLLER DEVICE</div><h2>📱 Telefon rejimi</h2></div><button class="btn" id="backToModesPhone">← Rejimlar</button></div><p class="muted">Televizor ekranida ko‘rsatilgan ulanish kodini kiriting.</p><div class="row" style="margin:12px 0"><input class="field" id="manualPeerId" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TV ulanish kodini kiriting" style="flex:1;min-width:180px"><button class="primary" id="manualConnect">ULANISH</button></div>
 <div id="controllerPanel" style="display:none;margin-top:18px"><div class="spread"><b>🎮 Masofaviy joystick</b><span class="tag">PHONE MODE</span></div><p class="muted">Tugmalarni bosib ushlab turing. Oldinga-orqaga va uchish tugmalari o‘ng tomonda.</p>
-<div class="controller-settings glass"><div class="spread"><b>Joystick sozlamalari</b><span class="tag">MOSLASHTIRISH</span></div><div class="controller-settings-grid"><div style="grid-column:1/-1;display:grid;gap:10px;margin-top:10px"><label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><input type="checkbox" id="editIndividualButtons"> Har bir tugmani alohida joylashtirish</label><label>Tanlangan tugma<select id="individualButtonSelect" class="field"></select></label><label>Tugma o‘lchami <input id="individualButtonSize" type="range" min="60" max="160" value="100"></label><div class="row"><button class="btn" id="resetIndividualButton">Tanlanganini tiklash</button><button class="btn" id="resetAllIndividualButtons">Barchasini tiklash</button></div><small class="muted">Tahrirlashni yoqing, tugmani barmoq bilan sudrab joyini o‘zgartiring. Har bir tugmaning o‘lchami alohida sozlanadi.</small></div><label>Joylashuv<select id="padLayout" class="field"><option value="left">Chap qo‘l</option><option value="right">O‘ng qo‘l</option></select></label><label>O‘lcham <input id="padSize" type="range" min="80" max="120" value="100"></label><label>Shaffoflik <input id="padOpacity" type="range" min="45" max="100" value="90"></label></div></div>
+<div class="controller-settings glass"><div class="spread"><b>Joystick sozlamalari</b><span class="tag">MOSLASHTIRISH</span></div><label style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px">TV FPS maqsadi<select id="remoteFpsSelect" class="field" style="max-width:120px"><option>20</option><option>30</option><option>40</option><option value="60" selected>60</option><option>70</option><option>90</option><option>120</option><option>190</option></select></label><small class="muted">Tanlov TV sahifasiga yuboriladi. O‘yin qo‘llasa, tezlikka ta’sir qiladi.</small><div class="controller-settings-grid"><div style="grid-column:1/-1;display:grid;gap:10px;margin-top:10px"><label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><input type="checkbox" id="editIndividualButtons"> Har bir tugmani alohida joylashtirish</label><label>Tanlangan tugma<select id="individualButtonSelect" class="field"></select></label><label>Tugma o‘lchami <input id="individualButtonSize" type="range" min="60" max="160" value="100"></label><div class="row"><button class="btn" id="resetIndividualButton">Tanlanganini tiklash</button><button class="btn" id="resetAllIndividualButtons">Barchasini tiklash</button></div><small class="muted">Tahrirlashni yoqing, tugmani barmoq bilan sudrab joyini o‘zgartiring. Har bir tugmaning o‘lchami alohida sozlanadi.</small></div><label>Joylashuv<select id="padLayout" class="field"><option value="left">Chap qo‘l</option><option value="right">O‘ng qo‘l</option></select></label><label>O‘lcham <input id="padSize" type="range" min="80" max="120" value="100"></label><label>Shaffoflik <input id="padOpacity" type="range" min="45" max="100" value="90"></label></div></div>
 <div class="row" style="margin:10px 0"><button class="primary" id="fpOpenRemotePad">🎮 Tayyor PlayStation pultini ochish</button><button class="btn fpOpenPadEditor">⚙ Pultni sozlash</button></div><div class="remote-pad" id="remotePad"><div class="dpad"><button data-key="ArrowUp" aria-label="Yuqoriga">▲</button><button data-key="ArrowLeft" aria-label="Chapga">◀</button><button data-key="ArrowDown" aria-label="Pastga">▼</button><button data-key="ArrowRight" aria-label="O‘ngga">▶</button></div><div class="controller-right"><div class="move-extra"><button data-key="KeyW">▲ OLDINGA</button><button data-key="KeyS">▼ ORQAGA</button></div><div class="abpad"><button data-key="KeyY">Y</button><button data-key="KeyB">B</button><button data-key="KeyA">A</button><button data-key="KeyX">X</button></div><div class="flight-pad"><button data-keys="Space">⬆ UCHISH</button><button data-keys="ShiftLeft,KeyC,KeyX">⬇ PASTLASH</button></div></div></div>
 <div class="row controller-actions"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button><button class="btn rain-toggle" id="rainToggle" aria-pressed="false">🌧 YOMG‘IR: O‘CHIQ</button></div></div></div>
 <div class="panel glass" id="friendRoomPanel" style="margin-top:18px">
@@ -655,6 +655,11 @@ button:active,.game:active{transform:scale(.955);filter:brightness(1.25)}
   <label>Tugmalarni joylashtirish <span class="muted">Joystick ichida ⚙ sozlash tugmasidan foydalaning.</span></label>
  </div>
  <div class="fp-controller-actions"><button class="primary" id="settingsOpenJoystick">🎮 Joystick bo‘limini ochish</button><button class="btn" id="settingsResetJoystick">Sozlamalarni tiklash</button></div>
+</div>
+<div class="panel glass" style="margin-top:14px">
+ <div class="spread"><div><div class="eyebrow">PERFORMANCE CONTROL</div><h2>⚡ FPS va unumdorlik</h2><p class="muted">Maqsadli kadr tezligini tanlang. O‘yin uni qo‘llashi kerak.</p></div><span class="tag">FPS TARGET</span></div>
+ <div class="setting"><div><b>FPS maqsadi</b><div class="muted">20 · 30 · 40 · 60 · 70 · 90 · 120 · 190</div></div><select class="field" id="fp-fps-select" aria-label="FPS maqsadi"><option>20</option><option>30</option><option>40</option><option value="60" selected>60</option><option>70</option><option>90</option><option>120</option><option>190</option></select></div>
+ <p class="muted" id="fp-fps-status" style="font-size:12px">60 FPS maqsadi tanlangan. Tashqi o‘yinlar o‘z FPS cheklovini boshqaradi.</p>
 </div></section>
 <div id="pad" hidden>
 <div class="g g-l" data-g="shoulder"><button data-b="l2">L2</button><button data-b="l1">L1</button></div>
@@ -822,8 +827,20 @@ function setRainEffect(enabled){const area=$('gameArea');if(!area)return;let ove
 function status(s){$('connectionStatus').textContent=s}
 function peerError(e){const code=e&&e.type||'unknown';status('Ulanish xatosi: '+code);toast(code==='peer-unavailable'?'TV kodi topilmadi. TV rejimini qayta yoqing.':code==='network'?'Internet yoki WebRTC tarmog‘ini tekshiring.':'Ulanish xatosi: '+code)}
 function closePeer(){if(remoteConn){try{remoteConn.close()}catch(e){}remoteConn=null}if(remotePeer){try{remotePeer.destroy()}catch(e){}remotePeer=null}}
-function dispatchGameKey(d){if(!d||d.type!=='key')return;const type=d.action==='down'?'keydown':'keyup',code=String(d.key||''),key=code.startsWith('Arrow')?code:code==='Enter'?'Enter':code==='Escape'?'Escape':code;const init={key,code,bubbles:true,cancelable:true,composed:true};const frame=$('gameArea').querySelector('iframe');try{if(frame&&frame.contentWindow){frame.contentWindow.dispatchEvent(new KeyboardEvent(type,init));if(frame.contentDocument)frame.contentDocument.dispatchEvent(new KeyboardEvent(type,init))}}catch(e){}window.dispatchEvent(new KeyboardEvent(type,init));document.dispatchEvent(new KeyboardEvent(type,init))}
-function acceptController(c){if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d)return;if(d.type==='rain'){setRainEffect(!!d.enabled);return}dispatchGameKey(d)});c.on('close',()=>{if(remoteConn===c)remoteConn=null;status('Telefon uzildi — qayta ulanish kutilmoqda')});c.on('error',peerError)}
+function dispatchGameKey(d){
+ if(!d||d.type!=='key')return;
+ const code=String(d.key||''),type=d.action==='down'?'keydown':'keyup';
+ const key=code==='Space'?' ':code==='ShiftLeft'?'Shift':code==='ControlLeft'?'Control':code==='AltLeft'?'Alt':code.startsWith('Key')?code.slice(3).toLowerCase():code.startsWith('Digit')?code.slice(5):code;
+ const init={key,code,bubbles:true,cancelable:true,composed:true,repeat:false};
+ const frame=$('gameArea').querySelector('iframe');
+ if(frame){
+  try{const doc=frame.contentDocument;if(doc){doc.dispatchEvent(new KeyboardEvent(type,init));doc.activeElement?.dispatchEvent(new KeyboardEvent(type,init));}}catch(e){}
+  try{frame.contentWindow.postMessage({type:'fiveplay-key',key,code,action:d.action},'*')}catch(e){}
+ }
+ window.dispatchEvent(new KeyboardEvent(type,init));
+ document.dispatchEvent(new KeyboardEvent(type,init));
+}
+function acceptController(c){if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d)return;if(d.type==='rain'){setRainEffect(!!d.enabled);return}if(d.type==='fps'){applyFPSPreference(d.fps,false);return}dispatchGameKey(d)});c.on('close',()=>{if(remoteConn===c)remoteConn=null;status('Telefon uzildi — qayta ulanish kutilmoqda')});c.on('error',peerError)}
 function startHost(){if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='host';showDeviceMode('tv');status('TV rejimi ochilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',id=>{const link=location.href.split('#')[0].split('?')[0]+'?controller='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('TV tayyor · telefonni ulang')});remotePeer.on('connection',acceptController);remotePeer.on('disconnected',()=>status('Server bilan aloqa uzildi — qayta urinilmoqda'));remotePeer.on('error',peerError)}
 function startPhone(id){id=String(id||'').trim();if(!id){toast('TV ulanish kodini kiriting');return}if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='phone';showDeviceMode('phone');$('controllerPanel').style.display='block';$('manualPeerId').value=id;status('TV kodi tekshirilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',()=>{status('TV ga ulanmoqda...');remoteConn=remotePeer.connect(id,{reliable:true,serialization:'json'});remoteConn.on('open',()=>status('TV ga ulandi ✓'));remoteConn.on('close',()=>status('TV bilan aloqa uzildi'));remoteConn.on('error',peerError)});remotePeer.on('disconnected',()=>status('Server aloqasi uzildi'));remotePeer.on('error',peerError)}
 function showDeviceMode(mode){$('deviceModePicker').style.display='none';$('tvModePanel').style.display=mode==='tv'?'block':'none';$('phoneModePanel').style.display=mode==='phone'?'block':'none';if(mode==='phone')$('manualPeerId').focus()}$('selectTvMode').onclick=()=>showDeviceMode('tv');$('selectPhoneMode').onclick=()=>showDeviceMode('phone');$('backToModesTv').onclick=()=>{$('tvModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('backToModesPhone').onclick=()=>{$('phoneModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('hostMode').onclick=startHost;$('manualConnect').onclick=()=>startPhone($('manualPeerId').value);$('manualPeerId').addEventListener('keydown',e=>{if(e.key==='Enter')startPhone(e.target.value)});
@@ -855,7 +872,7 @@ function createFriendRoom(){
  friendPeer.on('connection',connection=>{
   friendConn=connection;
   connection.on('open',()=>{$('friendRoomStatus').textContent='Do‘st ulandi: '+(connection.metadata?.nickname||'mehmon')});
-  connection.on('data',data=>{if(data&&data.type==='key')dispatchGameKey(data);if(data&&data.type==='rain')setRainEffect(!!data.enabled)}); connection.on('close',()=>{$('friendRoomStatus').textContent='Do‘st uzildi'});
+  connection.on('data',data=>{if(data&&data.type==='key')dispatchGameKey(data);if(data&&data.type==='rain')setRainEffect(!!data.enabled);if(data&&data.type==='fps')applyFPSPreference(data.fps,false)}); connection.on('close',()=>{$('friendRoomStatus').textContent='Do‘st uzildi'});
  });
  friendPeer.on('error',error=>{ $('friendRoomStatus').textContent='Ulanish xatosi: '+error.type; });
 }
@@ -914,6 +931,49 @@ if(friendInviteId){
 }
 
 setupPad();loadIndividualLayout();
+/* FivePlay shared FPS target + TV controller sync */
+(function(){
+ const allowed=[20,30,40,60,70,90,120,190];
+ function validFPS(v){const n=Number(v);return allowed.includes(n)?n:60}
+ window.fpTargetFPS=validFPS(localStorage.getItem('fp-target-fps')||60);
+ function paintFPS(){
+  const s=$('fp-fps-select'),r=$('remoteFpsSelect'),v=window.fpTargetFPS;
+  if(s)s.value=String(v);if(r)r.value=String(v);
+  const note=$('fp-fps-status');
+  if(note)note.textContent=v+' FPS maqsadi tanlandi. Bu so‘rovni faqat FivePlay bilan integratsiyalashgan o‘yin yoki o‘yinning o‘z sozlamasi amalga oshiradi; tashqi iframe FPS’ini majburan o‘zgartirib bo‘lmaydi.';
+ }
+ window.applyFPSPreference=function(value,notify=true){
+  const fps=validFPS(value);window.fpTargetFPS=fps;
+  try{localStorage.setItem('fp-target-fps',String(fps))}catch(e){}
+  document.documentElement.style.setProperty('--fp-target-fps',String(fps));
+  window.dispatchEvent(new CustomEvent('fiveplay:fpschange',{detail:{fps}}));
+  const frame=$('gameArea')?.querySelector('iframe');
+  try{if(frame){frame.contentWindow.postMessage({type:'fiveplay-fps',fps},'*');const d=frame.contentDocument;if(d)d.dispatchEvent(new CustomEvent('fiveplay:fpschange',{detail:{fps},bubbles:true}))}}catch(e){}
+  if(notify&&remoteConn&&remoteConn.open)remoteConn.send({type:'fps',fps});
+  paintFPS();
+ };
+ const s=$('fp-fps-select'),r=$('remoteFpsSelect');
+ if(s)s.addEventListener('change',e=>{applyFPSPreference(e.target.value,true);toast('FPS maqsadi: '+window.fpTargetFPS)});
+ if(r)r.addEventListener('change',e=>{applyFPSPreference(e.target.value,true);toast('TV FPS maqsadi yuborildi: '+window.fpTargetFPS)});
+ paintFPS();
+ const l=$('settingsPadLayout'),z=$('settingsPadSize'),o=$('settingsPadOpacity');
+ function syncPadSettings(){
+  const layout=localStorage.getItem('fp-pad-layout')||'left',size=Number(localStorage.getItem('fp-pad-size')||100),opacity=Number(localStorage.getItem('fp-pad-opacity')||90);
+  if(l)l.value=layout;if(z)z.value=size;if(o)o.value=opacity;
+  if($('settingsPadSizeOut'))$('settingsPadSizeOut').textContent=size+'%';
+  if($('settingsPadOpacityOut'))$('settingsPadOpacityOut').textContent=opacity+'%';
+  const remote=$('remotePad');if(remote){remote.classList.toggle('layout-reversed',layout==='right');remote.style.setProperty('--pad-scale',String(size/100));remote.style.setProperty('--pad-opacity',String(opacity/100))}
+ }
+ if(l)l.addEventListener('change',()=>{localStorage.setItem('fp-pad-layout',l.value);syncPadSettings()});
+ if(z)z.addEventListener('input',()=>{localStorage.setItem('fp-pad-size',z.value);syncPadSettings()});
+ if(o)o.addEventListener('input',()=>{localStorage.setItem('fp-pad-opacity',o.value);syncPadSettings()});
+ $('settingsOpenJoystick')?.addEventListener('click',()=>{go('connect');showDeviceMode(remoteRole==='phone'?'phone':'tv')});
+ $('settingsResetJoystick')?.addEventListener('click',()=>{
+  ['fp-pad-layout','fp-pad-size','fp-pad-opacity','fp-target-fps'].forEach(k=>localStorage.removeItem(k));
+  applyFPSPreference(60,true);if(l)l.value='left';if(z)z.value='100';if(o)o.value='90';syncPadSettings();toast('Joystick va FPS sozlamalari tiklandi');
+ });
+ syncPadSettings();
+})();
 /* PLAYSTATION GLASS CONTROLLER HANDLERS v1 */
 (function(){
  const byId=id=>document.getElementById(id);
