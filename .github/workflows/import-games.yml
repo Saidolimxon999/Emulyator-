@@ -1,0 +1,80 @@
+name: Import and build open-source games
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/import-games.yml"
+      - "index.html"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-open-source-games
+  cancel-in-progress: false
+
+jobs:
+  import-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout FivePlay
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.18.3
+
+      - name: Build Island (MIT)
+        run: |
+          git clone --depth 1 https://github.com/StarKnightt/island.git /tmp/island
+          cd /tmp/island
+          pnpm install --frozen-lockfile
+          pnpm build -- --base=/Emulyator-/games/island/
+          mkdir -p "$GITHUB_WORKSPACE/games/island"
+          cp -a dist/. "$GITHUB_WORKSPACE/games/island/"
+
+      - name: Build Elderglen (MIT)
+        run: |
+          git clone --depth 1 https://github.com/ponyfizz2/elderglen.git /tmp/elderglen
+          cd /tmp/elderglen
+          npm ci
+          npm run build -- --base=/Emulyator-/games/elderglen/
+          mkdir -p "$GITHUB_WORKSPACE/games/elderglen"
+          cp -a dist/. "$GITHUB_WORKSPACE/games/elderglen/"
+
+      - name: Build TinyWorld (MIT)
+        run: |
+          git clone --depth 1 https://github.com/zann06/TinyWorld.git /tmp/tinyworld
+          cd /tmp/tinyworld
+          npm ci
+          npm run build -- --base=/Emulyator-/games/tinyworld/
+          mkdir -p "$GITHUB_WORKSPACE/games/tinyworld"
+          cp -a dist/. "$GITHUB_WORKSPACE/games/tinyworld/"
+
+      - name: Preserve license notices
+        run: |
+          cp /tmp/island/LICENSE games/island/LICENSE.txt
+          cp /tmp/elderglen/LICENSE games/elderglen/LICENSE.txt
+          cp /tmp/tinyworld/LICENSE games/tinyworld/LICENSE.txt
+
+      - name: Commit built game files to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/island games/elderglen games/tinyworld
+          if git diff --cached --quiet; then
+            echo "No generated game changes."
+            exit 0
+          fi
+          git commit -m "Add locally hosted open-source games"
+          git push origin HEAD:main
