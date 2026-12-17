@@ -649,6 +649,18 @@ button:active,.game:active{transform:scale(.955);filter:brightness(1.25)}
  }
  #fp-glass-fx { display:none!important; }
 }
+
+/* FIX: true edge-to-edge landscape console on portrait phones */
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+body.stage-on{position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+body.stage-on #stage{display:block;position:fixed;left:50%;top:50%;width:944px;height:530px;max-width:none;max-height:none;margin:0;overflow:hidden;transform-origin:center center}
+body.stage-on .app{display:none!important}
+#stage{box-sizing:border-box}
+#gameArea{position:relative;width:100%;height:100%;min-height:0;max-height:none;overflow:hidden;padding:0!important}
+#gameArea.game-immersive,#gameArea:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#02050b!important}
+#gameArea.game-immersive iframe,#gameArea:fullscreen iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-height:none!important}
+body:has(#gameArea.game-immersive){overflow:hidden!important}
+#player{padding:0!important}
 </style></head>
 <body>
 
@@ -754,30 +766,10 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
-{id:'pg-openrally',name:'OPENRALLY',platform:'3D Rally Simulator · WebGL',group:'Premium',emoji:'🏎️',c1:'#1b5c87',c2:'#152b42',size:'3D · 60 FPS maqsad',url:'https://openrally.tensordrift.eu/'},
-{id:'pg-turbo-tour',name:'TURBO TOUR',platform:'3D Open World Racing · 16 trek',group:'Premium',emoji:'🏁',c1:'#176b8a',c2:'#172b50',size:'12 mashina · mobil boshqaruv',url:'https://sahilkoditkar.github.io/game-turbo-tour/'},
-{id:'pg-nitrocity',name:'NITROCITY 3D',platform:'3D Off-road · 3 dunyo',group:'Premium',emoji:'🚙',c1:'#23745f',c2:'#24375f',size:'Erkin yurish · poyga',url:'https://hammadshakeelai.github.io/NitroCity/'},
-{id:'pg-mothlight',name:'MOTHLIGHT',platform:'Premium · Open World',group:'Premium',emoji:'🌌',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'mothlight/index.html'},
-{id:'pg-tidebell',name:'TIDEBELL',platform:'Premium · Adventure',group:'Premium',emoji:'🌊',c1:'#12665d',c2:'#102b49',size:'3D · ichki o‘yin',path:'tidebell/index.html'},
-{id:'pg-qingyun',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'},
-{"id":"pg-island","name":"ISLAND","platform":"Realistik tropik orol · WebGPU/WebGL2","group":"Premium","emoji":"🏝️","c1":"#126b85","c2":"#173d52","size":"3D sayr · desktop GPU tavsiya","path":"games/island/index.html"},
-{"id":"pg-elderglen","name":"ELDERGLEN","platform":"3D tabiat olami · mobil boshqaruv","group":"Premium","emoji":"🌲","c1":"#246a52","c2":"#173a45","size":"O‘rmon · ko‘l · tog‘lar","path":"games/elderglen/index.html"},
-{"id":"pg-webdrive","name":"WEBDRIVE","platform":"3D piyoda yurish simulyatori","group":"Premium","emoji":"🚶","c1":"#315a86","c2":"#252c4f","size":"MVP · manba sahifasi","infoUrl":"https://github.com/UN64DD/webdrive"},
-{"id":"pg-courier-city","name":"COURIER CITY","platform":"8 ta 3D shahar · WebGL","group":"Premium","emoji":"🏙️","c1":"#8b6038","c2":"#1d4a49","size":"Piyoda · riksha · poyezd","url":"https://shubhransh-gupta.is-a.bot/"},
-{"id":"pg-wildframe","name":"WILDFRAME","platform":"Procedural open-world · prototype","group":"Premium","emoji":"⛰️","c1":"#315d70","c2":"#263e34","size":"Asset pack va sozlash kerak","infoUrl":"https://github.com/crapthings/wildframe"},
-{"id":"pg-wild-between","name":"THE WILD BETWEEN","platform":"3D tabiat olami · Three.js","group":"Premium","emoji":"🦌","c1":"#47724f","c2":"#244d5d","size":"Manba loyihasi · lokal ishga tushirish","infoUrl":"https://github.com/anandin/the-wild-between"},
-{"id":"pg-starship-explorer","name":"STARSHIP EXPLORER","platform":"3D kosmik kema · WebGL","group":"Premium","emoji":"🚀","c1":"#283f78","c2":"#4b285f","size":"Kema ichida sayr · desktop","url":"https://desertcache.github.io/starship/"},
-{"id":"pg-tinyworld","name":"TINYWORLD","platform":"3D orollar · WebGL2","group":"Premium","emoji":"🌋","c1":"#267b78","c2":"#274b73","size":"18 ta diqqatga sazovor joy","path":"games/tinyworld/index.html"},
-{"id":"pg-deep-salvage","name":"DEEP SALVAGE","platform":"Suvosti 3D sayohati · WebGPU/WebGL","group":"Premium","emoji":"🤿","c1":"#126b83","c2":"#102d56","size":"Telefonlarda ham ishlaydi","url":"https://oryn.dev/games/deep-salvage"},
-{"id":"pg-san-verde","name":"SAN VERDE","platform":"3D shahar va haydash · WebGPU","group":"Premium","emoji":"🚘","c1":"#345e85","c2":"#4d376e","size":"WebGPU talab qiladi · desktop","url":"https://ryanfitzpatrickio.github.io/san_verde/"},
-{"id":"pg-3dgs-discovery","name":"3DGS DISCOVERY","platform":"Fotorealistik 3D sahnalar","group":"Premium","emoji":"📷","c1":"#496b80","c2":"#39445d","size":"Mobil boshqaruv · qo‘shimcha dependency","infoUrl":"https://github.com/kandeng/3dgs_discovery_game"},
-{"id":"pg-forest-walk","name":"FOREST WALK","platform":"3D o‘rmon sayri · Three.js","group":"Premium","emoji":"🌳","c1":"#235b4d","c2":"#183c47","size":"6 xil ob-havo · ko‘l","url":"https://sreedath-forest-walk.vercel.app/"},
-{"id":"pg-claudeage","name":"CLAUDEAGE","platform":"3D fantasy world · WebGL2","group":"Premium","emoji":"🏞️","c1":"#65513b","c2":"#304d5b","size":"Katta dunyo · loyiha sahifasi","infoUrl":"https://github.com/elberacasa/claudeage"},
-{"id":"pg-world-explorer","name":"WORLD EXPLORER","platform":"Haqiqiy Yer xaritasi · 3D","group":"Premium","emoji":"🌍","c1":"#236c91","c2":"#285b54","size":"Shaharlar · binolar · relyef","url":"https://axieyangb.github.io/world-explorer/"},
-{"id":"pg-modern-house","name":"MODERN HOUSE 3D","platform":"Realistik 3D villa · WebGL","group":"Premium","emoji":"🏡","c1":"#667b8c","c2":"#39465b","size":"Birinchi shaxsda uy bo‘ylab sayr","url":"https://soheyltaheri.github.io/modern-house-3d/"},
-{"id":"pg-canopy","name":"CANOPY","platform":"Futuristik megapolis · 3D sayr","group":"Premium","emoji":"🌆","c1":"#236d65","c2":"#302e63","size":"Kelajak shahri · piyoda sayr","url":"https://thomasbrueggemann.github.io/canopy/"},
-{"id":"pg-tropical-island","name":"TROPICAL ISLAND","platform":"Mobilga mos 3D tropik orol","group":"Premium","emoji":"🌴","c1":"#168b91","c2":"#265a71","size":"Touch boshqaruv · MIT","url":"https://tropical-island.bles-software.com/"}
-];
+{id:'fp-snake',name:'NEON SNAKE',platform:'FivePlay original · Arcade',group:'Originals',emoji:'🐍',c1:'#146b68',c2:'#102d48',size:'Telefon va kompyuter · sensorli boshqaruv',kind:'snake'},
+{id:'fp-2048',name:'NEON 2048',platform:'FivePlay original · Puzzle',group:'Originals',emoji:'🔢',c1:'#7655a8',c2:'#263f69',size:'Sensorli va klaviatura boshqaruvi',kind:'2048'},
+{id:'fp-memory',name:'MEMORY MATCH',platform:'FivePlay original · Xotira',group:'Originals',emoji:'🧠',c1:'#a45b83',c2:'#294d70',size:'Sensorli boshqaruv · 8 juftlik',kind:'memory'}
+];;
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
 document.addEventListener('click',e=>{let n=e.target.closest('[data-page]');if(n){go(n.dataset.page);return}let g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}let f=e.target.closest('[data-filter]');if(f){activeFilter=f.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===f));renderLibrary();return}let card=e.target.closest('[data-rom]');if(card){const item=[...premiumGames,...(library||[])].find(x=>x.id===card.dataset.rom);if(item){if(item.path)launchLocal(item);else if(item.infoUrl)launchInfo(item);else if(item.url)launchWasm(item);else if(item.kind)launchBuiltin(item);else if(item.blob)launch(item);else toast('O‘yin fayli topilmadi. Qayta qo‘shib ko‘ring.')}return}});
@@ -806,10 +798,18 @@ function fpStageSelect(){
 const fpStage=$('stage');
 function fpStageLayout(){
  if(!fpStage)return;
- const landscape=innerWidth>innerHeight;
  const home=$('home')?.classList.contains('active');
- document.body.classList.toggle('stage-on',landscape&&home);
- if(landscape){const W=Math.max(944,Math.round(530*innerWidth/innerHeight));const k=Math.min(innerWidth/W,innerHeight/530);fpStage.style.width=W+'px';fpStage.style.transform='scale('+k+') translate(-50%,-50%)'}
+ document.body.classList.toggle('stage-on',!!home);
+ const portrait=innerHeight>innerWidth;
+ const vw=Math.max(1,innerWidth),vh=Math.max(1,innerHeight);
+ const k=portrait?Math.min(vh/944,vw/530):Math.min(vw/944,vh/530);
+ fpStage.style.position='fixed';
+ fpStage.style.left='50%';
+ fpStage.style.top='50%';
+ fpStage.style.width='944px';
+ fpStage.style.height='530px';
+ fpStage.style.transformOrigin='center center';
+ fpStage.style.transform='translate(-50%,-50%) '+(portrait?'rotate(90deg) ':'')+'scale('+k+')';
 }
 const fpBaseGo=go;
 go=function(id){fpBaseGo(id);fpStageLayout();};
