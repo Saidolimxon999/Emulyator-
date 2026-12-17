@@ -1155,4 +1155,14 @@ const launch=$('launchBtn'),boot=$('fp-boot');if(launch&&boot){launch.addEventLi
  document.addEventListener('fullscreenchange',()=>{if(window.fpStageLayout)window.fpStageLayout()});
  window.addEventListener('orientationchange',()=>setTimeout(()=>{if(window.fpStageLayout)window.fpStageLayout()},250));
 })();
+</script><script>
+/* FivePlay PWA refresh and GitHub Pages update check */
+(()=>{const btn=document.getElementById('fpRefreshPage');if(btn)btn.addEventListener('click',()=>location.reload());
+if(!('serviceWorker' in navigator))return;
+let pending=false;
+const safeReload=()=>{if(document.querySelector('#gameArea iframe')){pending=true;return}location.reload()};
+navigator.serviceWorker.addEventListener('controllerchange',safeReload);
+document.getElementById('stopGame')?.addEventListener('click',()=>{if(pending)setTimeout(()=>location.reload(),300)});
+window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});const check=()=>reg.update().catch(()=>{});check();setInterval(check,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(pending)safeReload()}})}catch(e){console.warn('FivePlay update check unavailable',e)}});
+})();
 </script></main></div></body></html>
