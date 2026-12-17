@@ -769,7 +769,12 @@ const wasmGames=[];
 const premiumGames=[
 {id:'pg-mothlight',name:'MOTHLIGHT',platform:'Premium · Open World',group:'Premium',emoji:'🌌',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'mothlight/index.html'},
 {id:'pg-tidebell',name:'TIDEBELL',platform:'Premium · Adventure',group:'Premium',emoji:'🌊',c1:'#12665d',c2:'#102b49',size:'3D · ichki o‘yin',path:'tidebell/index.html'},
-{id:'pg-qingyun',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'}
+{id:'pg-qingyun',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'},
+{id:'pg-hexgl',name:'HEXGL RACING',platform:'3D · Futuristic Racing',group:'3D',emoji:'🏎️',c1:'#075b75',c2:'#28134c',size:'High quality · WebGL',path:'https://hexgl.bkcore.com/play/'},
+{id:'pg-dino3d',name:'T-REX RUN 3D',platform:'3D · Runner',group:'3D',emoji:'🦖',c1:'#4e6b37',c2:'#173c32',size:'High quality · WebGL',path:'https://priler.github.io/dino3d/'},
+{id:'pg-arkanoid3d',name:'ARKANOID 3D',platform:'3D · Neon Arcade',group:'3D',emoji:'🟣',c1:'#4d1e77',c2:'#102e57',size:'WebGL 2 · Neon',path:'https://dev-matru.github.io/Arkanoid-3D/'},
+{id:'pg-orbit',name:'ORBIT',platform:'3D · Puzzle Adventure',group:'3D',emoji:'🪐',c1:'#235f83',c2:'#34205d',size:'24 levels · Three.js',path:'https://jaydemks.github.io/orbit_game/'},
+{id:'pg-ocean',name:'OCEAN ADVENTURE',platform:'3D · Underwater',group:'3D',emoji:'🌊',c1:'#087b8c',c2:'#102b49',size:'Touch controls · Three.js',path:'https://commjoen.github.io/3dgame/previews.html'}
 ];;;
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
