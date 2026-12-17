@@ -661,6 +661,7 @@ body.stage-on .app{display:none!important}
 #gameArea.game-immersive iframe,#gameArea:fullscreen iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-height:none!important}
 body:has(#gameArea.game-immersive){overflow:hidden!important}
 #player{padding:0!important}
+@media(orientation:portrait){#gameArea.game-immersive iframe,#gameArea:fullscreen iframe{width:100dvh!important;height:100vw!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important}}
 </style></head>
 <body>
 
@@ -766,10 +767,12 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
-{id:'fp-snake',name:'NEON SNAKE',platform:'FivePlay original · Arcade',group:'Originals',emoji:'🐍',c1:'#146b68',c2:'#102d48',size:'Telefon va kompyuter · sensorli boshqaruv',kind:'snake'},
-{id:'fp-2048',name:'NEON 2048',platform:'FivePlay original · Puzzle',group:'Originals',emoji:'🔢',c1:'#7655a8',c2:'#263f69',size:'Sensorli va klaviatura boshqaruvi',kind:'2048'},
-{id:'fp-memory',name:'MEMORY MATCH',platform:'FivePlay original · Xotira',group:'Originals',emoji:'🧠',c1:'#a45b83',c2:'#294d70',size:'Sensorli boshqaruv · 8 juftlik',kind:'memory'}
-];;
+{id:'fp-city-legends',name:'CITY LEGENDS',platform:'FivePlay original · Open city',group:'Originals',emoji:'🏙️',c1:'#174e62',c2:'#182b48',size:'Lokal HTML5 · sensorli boshqaruv',path:'games/gta-world/index.html'},
+{id:'fp-neon-drift',name:'NEON DRIFT',platform:'FivePlay original · Racing',group:'Originals',emoji:'🏎️',c1:'#146b82',c2:'#281a53',size:'Lokal HTML5 · mobil boshqaruv',path:'games/neon-drift/index.html'},
+{id:'pg-island',name:'ISLAND',platform:'MIT · 3D tropik orol',group:'Open Source',emoji:'🏝️',c1:'#126b85',c2:'#173d52',size:'Lokal WebGL · kuchliroq qurilma tavsiya',path:'games/island/index.html'},
+{id:'pg-elderglen',name:'ELDERGLEN',platform:'MIT · 3D tabiat olami',group:'Open Source',emoji:'🌲',c1:'#246a52',c2:'#173a45',size:'Lokal 3D · mobil grafikaga bog‘liq',path:'games/elderglen/index.html'},
+{id:'pg-tinyworld',name:'TINYWORLD',platform:'MIT · 3D mini olam',group:'Open Source',emoji:'🌋',c1:'#267b78',c2:'#274b73',size:'Lokal WebGL · mobil grafikaga bog‘liq',path:'games/tinyworld/index.html'}
+];;;
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
 document.addEventListener('click',e=>{let n=e.target.closest('[data-page]');if(n){go(n.dataset.page);return}let g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}let f=e.target.closest('[data-filter]');if(f){activeFilter=f.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===f));renderLibrary();return}let card=e.target.closest('[data-rom]');if(card){const item=[...premiumGames,...(library||[])].find(x=>x.id===card.dataset.rom);if(item){if(item.path)launchLocal(item);else if(item.infoUrl)launchInfo(item);else if(item.url)launchWasm(item);else if(item.kind)launchBuiltin(item);else if(item.blob)launch(item);else toast('O‘yin fayli topilmadi. Qayta qo‘shib ko‘ring.')}return}});
@@ -803,13 +806,11 @@ function fpStageLayout(){
  const portrait=innerHeight>innerWidth;
  const vw=Math.max(1,innerWidth),vh=Math.max(1,innerHeight);
  const k=portrait?Math.min(vh/944,vw/530):Math.min(vw/944,vh/530);
- fpStage.style.position='fixed';
- fpStage.style.left='50%';
- fpStage.style.top='50%';
- fpStage.style.width='944px';
- fpStage.style.height='530px';
+ fpStage.style.position='fixed';fpStage.style.left='50%';fpStage.style.top='50%';
+ fpStage.style.width='944px';fpStage.style.height='530px';
+ fpStage.style.maxWidth='none';fpStage.style.maxHeight='none';fpStage.style.margin='0';
  fpStage.style.transformOrigin='center center';
- fpStage.style.transform='translate(-50%,-50%) '+(portrait?'rotate(90deg) ':'')+'scale('+k+')';
+ fpStage.style.transform=portrait?'translate(-50%,-50%) rotate(90deg) scale('+k+')':'translate(-50%,-50%) scale('+k+')';
 }
 const fpBaseGo=go;
 go=function(id){fpBaseGo(id);fpStageLayout();};
@@ -858,74 +859,14 @@ return '<!doctype html><html><head>'+common+'</head>'+start+js+'<\/script></body
 }
 function launchBuiltin(item){currentRom=item;go('player');$('playingTitle').textContent=item.name+' · FivePlay Originals';$('coreLabel').textContent='FivePlay mini-game engine';$('runStatus').textContent='Yuklanmoqda...';const frame=document.createElement('iframe');frame.title=item.name;frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.style.cssText='display:block;width:100%;height:100%;min-height:380px;border:0;background:#080d1b';frame.addEventListener('load',()=>{try{if(!frame.contentDocument||!frame.contentDocument.body||!frame.contentDocument.body.innerHTML.trim())throw Error('O‘yin oynasi bo‘sh');$('runStatus').textContent='Ishlayapti'}catch(err){$('runStatus').textContent='Xatolik';$('gameArea').innerHTML='<div class="empty"><div><h2>O‘yin oynasi ochilmadi</h2><p>Bu brauzer ichki o‘yin oynasini qo‘llamadi. Sahifani Chrome orqali ochib ko‘ring.</p></div></div>'}});frame.srcdoc=builtinDocument(item.kind,item.name);$('gameArea').replaceChildren(frame);$('playerHint').textContent='FivePlay o‘yini · Sensorli boshqaruv';enterGameFullscreen();}
 function enterGameFullscreen(){
- const area=$('gameArea');
- area.classList.add('game-immersive');
- /* Request fullscreen immediately while the game-card tap is still an active gesture. */
- try{
-  if(area.requestFullscreen&&document.fullscreenElement!==area){
-   const request=area.requestFullscreen({navigationUI:'hide'});
-   if(request&&request.catch)request.catch(()=>{$('runStatus').textContent='To‘liq ekran cheklangan · brauzer fullscreen tugmasidan foydalaning'});
-  }
- }catch(e){$('runStatus').textContent='To‘liq ekran cheklangan · brauzer fullscreen tugmasidan foydalaning'}
- try{
-  if(screen.orientation&&screen.orientation.lock){
-   const lock=screen.orientation.lock('landscape');
-   if(lock&&lock.catch)lock.catch(()=>{});
-  }
- }catch(e){}
+ const area=$('gameArea');area.classList.add('game-immersive');
+ try{if(area.requestFullscreen&&document.fullscreenElement!==area){const request=area.requestFullscreen({navigationUI:'hide'});if(request&&request.catch)request.catch(()=>{});}}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock){const lock=screen.orientation.lock('landscape');if(lock&&lock.catch)lock.catch(()=>{});}}catch(e){}
 }
 
 function launchLocal(item){currentRom=item;go('player');$('playingTitle').textContent=item.name;$('coreLabel').textContent='FivePlay · alohida HTML5 o‘yini';$('runStatus').textContent='Yuklanmoqda...';const frame=document.createElement('iframe');frame.title=item.name;frame.allow='fullscreen; gamepad; autoplay';frame.allowFullscreen=true;frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;background:#07111b';frame.src=item.path;frame.tabIndex=0;frame.onload=()=>{$('runStatus').textContent='Ishlayapti';applyFPSPreference(window.fpTargetFPS||60,false);try{frame.contentWindow.focus()}catch(e){}};$('gameArea').replaceChildren(frame);$('playerHint').textContent='O‘yin to‘liq ekran rejimida ochiladi. Chiqish uchun qurilmangizning orqaga qaytish yoki fullscreen tugmasidan foydalaning.';enterGameFullscreen();}
-function launchInfo(item){currentRom=item;go('player');$('playingTitle').textContent=item.name;$('coreLabel').textContent='FivePlay · rasmiy ma’lumot';$('runStatus').textContent='To‘liq o‘yin fayli kiritilmagan';const area=$('gameArea');area.innerHTML='<div class="empty"><div style="max-width:560px"><div style="font-size:64px">'+item.emoji+'</div><h2>'+esc(item.name)+'</h2><p>Bu o‘yin FivePlay kutubxonasiga qo‘shildi. To‘liq o‘yin fayllari mualliflik huquqi bilan himoyalanganligi sababli bu yerga nusxalanmadi. O‘ynash uchun rasmiy yoki qonuniy nusxadan foydalaning.</p><a class="primary" style="display:inline-block;text-decoration:none;margin-top:12px" href="'+item.infoUrl+'" target="_blank" rel="noopener">Rasmiy / ma’lumot sahifasini ochish ↗</a><p class="muted" style="font-size:12px;margin-top:14px">FivePlay menyusiga qaytib boshqa o‘yinni tanlashingiz mumkin.</p></div></div>';$('playerHint').textContent='Katalog kartasi · qonuniy nusxa talab qilinadi';}
-function launchWasm(item){
- currentRom=item;
- go('player');
- $('playingTitle').textContent=item.name;
- $('coreLabel').textContent='FivePlay · ichki o‘yin oynasi';
- $('runStatus').textContent='Yuklanmoqda...';
- const area=$('gameArea');
- area.innerHTML='';
- const frame=document.createElement('iframe');
- frame.title=item.name;
- frame.allow='autoplay; fullscreen; gamepad; accelerometer; gyroscope';
- frame.allowFullscreen=true;
- frame.tabIndex=0;
- frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#080d1b';
- area.appendChild(frame);
- enterGameFullscreen();
- let warningTimer=setTimeout(()=>{
-   if(!frame.isConnected)return;
-   $('runStatus').textContent='Ichki oynada yuklash cheklangan';
-   const note=document.createElement('div');
-   note.className='empty';
-   note.style.cssText='position:absolute;inset:12px;z-index:3;display:flex;align-items:center;background:#080d1bee;border:1px solid #6bdcff55;border-radius:18px';
-   note.innerHTML='<div style="max-width:520px;padding:20px"><h2>O‘yin ichki oynada ochilmadi</h2><p>Bu o‘yin joylashgan server FivePlay ichida ko‘rsatishga ruxsat bermayotgan bo‘lishi mumkin. FivePlay ichida ishlashi uchun o‘yinning fayllarini ruxsat etilgan manbadan olib, shu loyihaga joylash kerak.</p></div>';
-   area.appendChild(note);
- },14000);
- frame.addEventListener('load',()=>{
-   clearTimeout(warningTimer);
-   $('runStatus').textContent='O‘yin sahifasi yuklandi';
-   applyFPSPreference(window.fpTargetFPS||60,false);
-   try{frame.contentWindow.focus()}catch(e){}
-   warningTimer=setTimeout(()=>{
-     if(!frame.isConnected)return;
-     $('runStatus').textContent='O‘yin ko‘rinishi tekshirilmoqda';
-   },5000);
- });
- frame.addEventListener('error',()=>{
-   clearTimeout(warningTimer);
-   $('runStatus').textContent='O‘yin yuklanmadi';
-   const note=document.createElement('div');
-   note.className='empty';
-   note.style.cssText='position:absolute;inset:12px;z-index:3;display:flex;align-items:center;background:#080d1bee;border:1px solid #6bdcff55;border-radius:18px';
-   note.innerHTML='<div style="padding:20px"><h2>O‘yin yuklanmadi</h2><p>Manba serveri javob bermadi. Bu o‘yinni FivePlay ichida ishlashi uchun lokal fayllarini qo‘shish kerak.</p></div>';
-   area.appendChild(note);
- });
- frame.src=item.url;
- $('playerHint').textContent='O‘yin FivePlay sahifasining ichki oynasida ochiladi.';
- try{if(screen.orientation?.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
-}
+function launchInfo(item){return launchLocal(item);}
+function launchWasm(item){return launchLocal(item);}
 async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sys||!sys.ok){toast('Bu platforma brauzerda mavjud emas');return}if(!item.blob){toast('O‘yin fayli topilmadi. Faylni qayta qo‘shing.');return}currentRom=item;go('player');$('playingTitle').textContent=item.name+' · '+item.platform;$('coreLabel').textContent=item.platform+' Emulator Core';$('runStatus').textContent='Yuklanmoqda...';if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');area.innerHTML='';const frame=document.createElement('iframe');frame.title='FivePlay game emulator';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals');frame.style.cssText='width:100%;height:100%;border:0;background:#050914';area.appendChild(frame);currentBlobUrl=URL.createObjectURL(item.blob);const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#050914;overflow:hidden}#game{min-height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_gameUrl='+JSON.stringify(currentBlobUrl)+';window.EJS_core='+JSON.stringify(item.core)+';window.EJS_gameName='+JSON.stringify(item.name)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.addEventListener("error",function(e){parent.postMessage({type:"fiveplay-error",message:e.message||"Emulyator xatosi"},"*")});var s=document.createElement("script");s.src="https://cdn.emulatorjs.org/stable/data/loader.js";s.onload=function(){parent.postMessage({type:"fiveplay-loader-loaded"},"*")};s.onerror=function(){parent.postMessage({type:"fiveplay-error",message:"EmulatorJS loader yuklanmadi"},"*")};document.body.appendChild(s);<\/script></body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});el.classList.remove('game-immersive')}else if(el.requestFullscreen){el.requestFullscreen().then(()=>el.classList.add('game-immersive')).catch(()=>toast('Brauzer to‘liq ekranga ruxsat bermadi'))}else{el.classList.toggle('game-immersive');toast('Kengaytirilgan o‘yin rejimi')}};
 $('search').addEventListener('input',renderLibrary);
