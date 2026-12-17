@@ -669,56 +669,7 @@ body:has(#gameArea.game-immersive){overflow:hidden!important}
 #player{padding:0!important}
 @media(orientation:portrait){#gameArea.game-immersive iframe,#gameArea:fullscreen iframe{width:100dvh!important;height:100vw!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important}}
 </style><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#050914"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-/* FINAL MOBILE VIEWPORT FIX — native portrait + true full-width landscape */
-<style id="fiveplay-mobile-viewport-fix">
-html,body{width:100%!important;max-width:100%!important;min-width:0!important}
-body{overflow-x:hidden!important}
-.app{max-width:none!important;width:100%!important}
-.app>main{width:100%!important;max-width:none!important;min-width:0!important}
-@media (orientation:portrait) and (max-width:900px){
- html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
- body{position:relative!important;inset:auto!important;height:auto!important;min-height:100dvh!important}
- .app{
-  position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
-  width:100%!important;height:auto!important;min-height:100dvh!important;max-width:none!important;
-  margin:0!important;padding:8px!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:auto minmax(0,1fr)!important;gap:10px!important;overflow:visible!important;
-  transform:none!important;transform-origin:initial!important;
- }
- .app>main{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important}
- .app .sidebar{position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;flex-direction:row!important;align-items:center!important}
- .app .topbar{width:100%!important;min-width:0!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:7px!important}
- .app .brand{font-size:14px!important}
- .app .nav{display:flex!important;flex:1 1 100%!important;width:100%!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:space-around!important;overflow-x:auto!important}
- .app .nav button{flex:0 0 auto!important;padding:7px 8px!important}
- .app .nav button span{display:inline!important;font-size:10px!important}
- .app .page{width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:visible!important;padding-bottom:12px!important}
- .app .page:not(.active){display:none!important}
- .dash-main{grid-template-columns:minmax(0,1fr)!important;padding:8px!important;gap:12px!important}
- .dash-side{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
- .featured-art{height:clamp(190px,48vw,300px)!important;min-height:0!important}
- .game-shelf{max-width:100%!important;overflow-x:auto!important}
- #fp-intro,#fp-boot{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100dvh!important;max-width:100vw!important;max-height:100dvh!important;transform:none!important;transform-origin:center!important}
- #fp-glass-fx{display:none!important}
- #fp-update-info{max-width:100%!important;font-size:9px!important}
-}
-@media (orientation:landscape) and (max-width:900px){
- html,body{width:100%!important;height:100%!important;min-height:100%!important;overflow:hidden!important}
- body{position:relative!important;min-height:100dvh!important;height:100dvh!important}
- .app{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;margin:0!important;padding:6px!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr)!important;gap:6px!important;overflow:hidden!important;transform:none!important;transform-origin:center!important}
- .app>main{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
- .app .sidebar{display:none!important}
- .app .topbar{display:flex!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:6px!important;padding:4px 0!important}
- .app .brand{font-size:12px!important}
- .app .nav{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:center!important;overflow-x:auto!important}
- .app .nav button{flex:0 0 auto!important;padding:4px 7px!important}
- .app .nav button span{display:none!important}
- .app .page{flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important}
- .app .page:not(.active){display:none!important}
- .dash-main{grid-template-columns:minmax(180px,.36fr) minmax(0,1.64fr)!important;padding:6px!important;gap:10px!important}
- #fp-intro,#fp-boot{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;transform:none!important}
-}
-</style>
+
 </head>
 <body>
 
