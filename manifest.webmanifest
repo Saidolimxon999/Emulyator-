@@ -1,0 +1,16 @@
+{
+  "id":"./",
+  "name":"FivePlay",
+  "short_name":"FivePlay",
+  "description":"PlayStation Glass game hub and phone controller",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "display_override":["fullscreen","standalone"],
+  "orientation":"any",
+  "background_color":"#050914",
+  "theme_color":"#050914",
+  "icons":[
+    {"src":"./assets/fiveplay-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
