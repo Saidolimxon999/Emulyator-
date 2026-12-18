@@ -74,54 +74,22 @@ button:focus-visible,.game:focus-visible,input:focus-visible{outline:2px solid v
 .cover .cover-label{position:absolute;z-index:1;left:12px;bottom:10px;font-size:10px;letter-spacing:.18em;color:#f2fbff;text-shadow:0 2px 8px #000;font-weight:800}
 @media(max-width:480px){.cover{height:126px}}
 
-/* FIVEPLAY_LANDSCAPE_HOME_FIX_V1: portrait phones render the whole hub sideways */
-@media screen and (orientation:portrait) and (max-width:900px){
- html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
- body>.app{
-  position:fixed;top:0;left:0;
-  width:100vh;height:100vw;min-height:0;
-  overflow-y:auto;overflow-x:hidden;
-  transform-origin:top left;
-  transform:rotate(90deg) translateY(-100%);
-  grid-template-columns:210px minmax(0,1fr);
-  padding:10px;gap:12px;
- }
- body>.app>.sidebar{
-  position:sticky;top:10px;height:calc(100vw - 20px);
-  min-width:0;flex-direction:column;align-items:stretch;
-  overflow:visible;padding:12px 9px;gap:14px;
- }
+/* MOBILE STABILITY FIX: keep the page upright and use normal responsive flow.
+   Avoid rotating the entire app; transformed fixed viewports break mobile rendering. */
+@media screen and (max-width:900px){
+ html,body{width:100%;height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ body>.app{position:relative;top:auto;left:auto;width:auto;height:auto;min-height:100vh;overflow:visible;transform:none;transform-origin:initial;grid-template-columns:1fr;padding:10px;gap:12px}
+ body>.app>.sidebar{position:relative;top:auto;height:auto;min-width:0;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;padding:10px;gap:10px}
  body>.app>.sidebar .brand{flex-shrink:0}
- body>.app>.sidebar .nav{display:grid;grid-template-columns:1fr;gap:6px}
- body>.app>.sidebar .nav button{white-space:normal;font-size:12px;padding:8px 9px}
- body>.app>.sidebar .sidebottom{display:block;margin-top:auto}
+ body>.app>.sidebar .nav{display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px}
+ body>.app>.sidebar .nav button{white-space:nowrap;font-size:12px;padding:9px}
+ body>.app>.sidebar .sidebottom{display:none}
  body>.app>main{min-width:0;min-height:0;overflow:visible}
- body>.app>main .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
- body>.app>main .platforms{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body>.app>main .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body>.app>main .platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
  body>.app>main .cover{height:112px}
  body>.app>main .hero{min-height:180px}
 }
-@media screen and (orientation:landscape) and (max-width:900px){
- body>.app{transform:none}
-}
-
-
-/* Every FivePlay menu/page stays landscape on narrow portrait phones */
-@media screen and (orientation:portrait) and (max-width:900px){
- html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
- body>.app{position:fixed;top:0;left:0;width:100vh;height:100vw;min-height:0;overflow-y:auto;overflow-x:hidden;transform-origin:top left;transform:rotate(90deg) translateY(-100%);grid-template-columns:210px minmax(0,1fr);padding:10px;gap:12px}
- body>.app>.sidebar{position:sticky;top:10px;height:calc(100vw - 20px);min-width:0;flex-direction:column;align-items:stretch;overflow:visible;padding:12px 9px;gap:14px}
- body>.app>.sidebar .brand{flex-shrink:0}
- body>.app>.sidebar .nav{display:grid;grid-template-columns:1fr;gap:6px}
- body>.app>.sidebar .nav button{white-space:normal;font-size:12px;padding:8px 9px}
- body>.app>.sidebar .sidebottom{display:block;margin-top:auto}
- body>.app>main{min-width:0;min-height:0;overflow:visible}
- body>.app>main .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
- body>.app>main .platforms{grid-template-columns:repeat(3,minmax(0,1fr))}
- body>.app>main .cover{height:112px}
- body>.app>main .hero{min-height:180px}
-}
-@media screen and (orientation:landscape) and (max-width:900px){body>.app{transform:none}}
 .cover img{z-index:0;object-fit:cover}
 .cover-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,var(--c1,#173b58),var(--c2,#39204f))}
 
