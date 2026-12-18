@@ -670,7 +670,13 @@ body:has(#gameArea.game-immersive){overflow:hidden!important}
 @media(orientation:portrait){#gameArea.game-immersive iframe,#gameArea:fullscreen iframe{width:100dvh!important;height:100vw!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important}}
 </style><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#050914"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-</head>
+<style id="fiveplay-island-controller-style">
+#cameraTouchpad{height:116px;max-width:420px;margin:12px auto 8px;border:1px solid rgba(105,225,255,.55);border-radius:20px;background:radial-gradient(circle at 50% 40%,rgba(81,205,255,.22),rgba(110,90,180,.12));box-shadow:inset 0 1px rgba(255,255,255,.18),0 0 22px rgba(65,190,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e8faff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#cameraTouchpad span{font-weight:900;letter-spacing:.14em;font-size:12px;text-shadow:0 0 12px #58eaff}
+#cameraTouchpad small{font-size:10px;color:#b8cbe0}
+#cameraTouchpad:active{border-color:#a9f0ff;box-shadow:inset 0 0 22px #59dfff30,0 0 24px #59dfff30}
+@media(max-width:480px){#cameraTouchpad{height:104px;width:100%}}
+</style></head>
 <body>
 
 <canvas id="fp-glass-fx" aria-hidden="true"></canvas>
@@ -701,7 +707,7 @@ body:has(#gameArea.game-immersive){overflow:hidden!important}
 <div class="panel glass" id="phoneModePanel" style="display:none"><div class="spread"><div><div class="eyebrow">CONTROLLER DEVICE</div><h2>📱 Telefon rejimi</h2></div><button class="btn" id="backToModesPhone">← Rejimlar</button></div><p class="muted">Televizor ekranida ko‘rsatilgan ulanish kodini kiriting.</p><div class="row" style="margin:12px 0"><input class="field" id="manualPeerId" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TV ulanish kodini kiriting" style="flex:1;min-width:180px"><button class="primary" id="manualConnect">ULANISH</button></div>
 <div id="controllerPanel" style="display:none;margin-top:18px"><div class="spread"><b>🎮 Masofaviy joystick</b><span class="tag">PHONE MODE</span></div><p class="muted">Tugmalarni bosib ushlab turing. Oldinga-orqaga va uchish tugmalari o‘ng tomonda.</p>
 <div class="controller-settings glass"><div class="spread"><b>Joystick sozlamalari</b><span class="tag">MOSLASHTIRISH</span></div><label style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px">TV FPS maqsadi<select id="remoteFpsSelect" class="field" style="max-width:120px"><option>20</option><option>30</option><option>40</option><option value="60" selected>60</option><option>70</option><option>90</option><option>120</option><option>190</option></select></label><small class="muted">Tanlov TV sahifasiga yuboriladi. O‘yin qo‘llasa, tezlikka ta’sir qiladi.</small><div class="controller-settings-grid"><div style="grid-column:1/-1;display:grid;gap:10px;margin-top:10px"><label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><input type="checkbox" id="editIndividualButtons"> Har bir tugmani alohida joylashtirish</label><label>Tanlangan tugma<select id="individualButtonSelect" class="field"></select></label><label>Tugma o‘lchami <input id="individualButtonSize" type="range" min="60" max="160" value="100"></label><div class="row"><button class="btn" id="resetIndividualButton">Tanlanganini tiklash</button><button class="btn" id="resetAllIndividualButtons">Barchasini tiklash</button></div><small class="muted">Tahrirlashni yoqing, tugmani barmoq bilan sudrab joyini o‘zgartiring. Har bir tugmaning o‘lchami alohida sozlanadi.</small></div><label>Joylashuv<select id="padLayout" class="field"><option value="left">Chap qo‘l</option><option value="right">O‘ng qo‘l</option></select></label><label>O‘lcham <input id="padSize" type="range" min="80" max="120" value="100"></label><label>Shaffoflik <input id="padOpacity" type="range" min="45" max="100" value="90"></label></div></div>
-<div class="row" style="margin:10px 0"><button class="primary" id="fpOpenRemotePad">🎮 Tayyor PlayStation pultini ochish</button><button class="btn fpOpenPadEditor">⚙ Pultni sozlash</button></div><div class="remote-pad" id="remotePad"><div class="dpad"><button data-key="ArrowUp" aria-label="Yuqoriga">▲</button><button data-key="ArrowLeft" aria-label="Chapga">◀</button><button data-key="ArrowDown" aria-label="Pastga">▼</button><button data-key="ArrowRight" aria-label="O‘ngga">▶</button></div><div class="controller-right"><div class="move-extra"><button data-key="KeyW">▲ OLDINGA</button><button data-key="KeyS">▼ ORQAGA</button></div><div class="abpad"><button data-key="KeyY">Y</button><button data-key="KeyB">B</button><button data-key="KeyA">A</button><button data-key="KeyX">X</button></div><div class="flight-pad"><button data-keys="Space">⬆ UCHISH</button><button data-keys="ShiftLeft,KeyC,KeyX">⬇ PASTLASH</button></div></div></div>
+<div class="row" style="margin:10px 0"><button class="primary" id="fpOpenRemotePad">🎮 Tayyor PlayStation pultini ochish</button><button class="btn fpOpenPadEditor">⚙ Pultni sozlash</button></div><div class="remote-pad" id="remotePad"><div class="dpad"><button data-key="ArrowUp" aria-label="Yuqoriga">▲</button><button data-key="ArrowLeft" aria-label="Chapga">◀</button><button data-key="ArrowDown" aria-label="Pastga">▼</button><button data-key="ArrowRight" aria-label="O‘ngga">▶</button></div><div class="controller-right"><div class="move-extra"><button data-key="KeyW">▲ OLDINGA</button><button data-key="KeyS">▼ ORQAGA</button></div><div class="abpad"><button data-key="KeyY">Y</button><button data-key="KeyB">B</button><button data-key="KeyA">A</button><button data-key="KeyX">X</button></div><div class="flight-pad"><button data-keys="Space">⬆ UCHISH</button><button data-keys="ShiftLeft,KeyC,KeyX">⬇ PASTLASH</button></div></div></div><div id="cameraTouchpad" aria-label="Kamera boshqaruvi" role="application"><span>📷 KAMERA</span><small>Surib qarang</small></div><div id="controllerGameHint" class="muted" style="font-size:11px;margin:5px 0 10px">TV ekranidagi o‘yinni bir marta bosing — kamera boshqaruvi yoqiladi.</div>
 <div class="row controller-actions"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button><button class="btn rain-toggle" id="rainToggle" aria-pressed="false">🌧 YOMG‘IR: O‘CHIQ</button></div></div></div>
 <div class="panel glass" id="friendRoomPanel" style="margin-top:18px">
  <div class="eyebrow">FIVEPLAY FRIEND ROOMS</div><h2>👥 Do‘stlar bilan ulanish</h2>
@@ -852,7 +858,79 @@ async function saveDB(item){const d=await db();return new Promise((res,rej)=>{co
 async function loadDB(){try{const d=await db();if(!localStorage.getItem('playstationGlassThreeGameResetV1')){await new Promise((res,rej)=>{const tx=d.transaction('games','readwrite');tx.objectStore('games').clear();tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)});localStorage.setItem('playstationGlassThreeGameResetV1','1')}library=[];renderLibrary()}catch(e){library=[];renderLibrary();toast('Eski o‘yinlar ro‘yxati tozalandi; uchta premium o‘yin mavjud')}}
 function builtinDocument(kind,title){
  const safeTitle=String(title||'FivePlay').replace(/[<>&"]/g,'');
- const page='<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>'+safeTitle+'</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#214d70,#080d1b 70%);color:#fff;font:16px system-ui;padding:16px}main{width:min(680px,100%);text-align:center;background:#ffffff12;border:1px solid #8bdfff66;border-radius:22px;padding:20px;backdrop-filter:blur(18px)}h1{margin:4px;font-size:clamp(24px,5vw,38px)}p{color:#b8c6e0}#board{min-height:230px;display:grid;place-items:center;margin:18px 0;border-radius:16px;background:#071426;border:1px solid #8bdfff55}button{border:1px solid #8bdfff77;background:linear-gradient(135deg,#176b8b,#58458e);color:#fff;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;touch-action:manipulation}#score{color:#8fe6ff;font-weight:800}</style></head><body><main><h1>'+safeTitle+'</h1><p>FivePlay mini-o‘yini</p><div id="score">Ball: 0</div><div id="board"><button id="play">BOSHLASH</button></div><button onclick="location.reload()">Qayta boshlash</button></main><scr'+'ipt>let score=0;const b=document.getElementById("play"),s=document.getElementById("score");b.onclick=()=>{score++;s.textContent="Ball: "+score;b.textContent="YANA BOSING"};</scr'+'ipt></body></html>';
+ const page='<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>'+safeTitle+'</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#214d70,#080d1b 70%);color:#fff;font:16px system-ui;padding:16px}main{width:min(680px,100%);text-align:center;background:#ffffff12;border:1px solid #8bdfff66;border-radius:22px;padding:20px;backdrop-filter:blur(18px)}h1{margin:4px;font-size:clamp(24px,5vw,38px)}p{color:#b8c6e0}#board{min-height:230px;display:grid;place-items:center;margin:18px 0;border-radius:16px;background:#071426;border:1px solid #8bdfff55}button{border:1px solid #8bdfff77;background:linear-gradient(135deg,#176b8b,#58458e);color:#fff;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;touch-action:manipulation}#score{color:#8fe6ff;font-weight:800}</style></head><body><main><h1>'+safeTitle+'</h1><p>FivePlay mini-o‘yini</p><div id="score">Ball: 0</div><div id="board"><button id="play">BOSHLASH</button></div><button onclick="location.reload()">Qayta boshlash</button></main><scr'+'ipt>let score=0;const b=document.getElementById("play"),s=document.getElementById("score");b.onclick=()=>{score++;s.textContent="Ball: "+score;b.textContent="YANA BOSING"};</scr'+'ipt><script id="fiveplay-island-tv-controller">
+(()=>{
+ const setMode=enabled=>{
+  const buttons=[...document.querySelectorAll('#remotePad .abpad button')];
+  const map=enabled?[['KeyE','UP'],['KeyQ','DOWN'],['Space','JUMP'],['ShiftLeft','RUN']]:[['KeyY','Y'],['KeyB','B'],['KeyA','A'],['KeyX','X']];
+  buttons.forEach((b,i)=>{if(!map[i])return;b.dataset.key=map[i][0];b.removeAttribute('data-keys');b.textContent=map[i][1]});
+  const flight=document.querySelector('#remotePad .flight-pad');
+  if(flight)flight.style.display=enabled?'none':'grid';
+  const hint=document.getElementById('controllerGameHint');
+  if(hint)hint.textContent=enabled?'ISLAND: yo‘nalish tugmalari — yurish, JUMP — sakrash, RUN — yugurish, kamera maydoni — qarash.':'TV ekranidagi o‘yinni bir marta bosing — kamera boshqaruvi yoqiladi.';
+ };
+ window.fpSetIslandPadMode=setMode;
+ if(window.fpPendingGameMode)setMode(window.fpPendingGameMode==='island');
+ window.fpCurrentGameMode='generic';
+ const originalLaunch=window.launchLocal;
+ if(typeof originalLaunch==='function'){
+  window.launchLocal=function(item){
+   window.fpCurrentGameMode=item&&item.id==='fp-island'?'island':'generic';
+   const result=originalLaunch.apply(this,arguments);
+   if(remoteConn&&remoteConn.open)remoteConn.send({type:'game-mode',game:window.fpCurrentGameMode});
+   return result;
+  };
+ }
+ window.acceptController=function(c){
+  if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}
+  remoteConn=c;
+  c.on('open',()=>{
+   status('Telefon ulandi ✓');
+   try{c.send({type:'game-mode',game:window.fpCurrentGameMode||'generic'})}catch(e){}
+  });
+  c.on('data',d=>{
+   if(!d)return;
+   if(d.type==='rain'){setRainEffect(!!d.enabled);return}
+   if(d.type==='fps'){applyFPSPreference(d.fps,false);return}
+   dispatchGameKey(d);
+  });
+  c.on('close',()=>{if(remoteConn===c)remoteConn=null;status('Telefon uzildi — qayta ulanish kutilmoqda')});
+  c.on('error',peerError);
+ };
+ window.dispatchGameKey=function(d){
+  if(!d)return;
+  const frame=document.getElementById('gameArea')?.querySelector('iframe');
+  if(d.type==='look'){
+   if(!frame)return;
+   try{
+    const dx=Math.max(-120,Math.min(120,Number(d.dx)||0));
+    const dy=Math.max(-120,Math.min(120,Number(d.dy)||0));
+    frame.contentWindow.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,cancelable:true,movementX:dx,movementY:dy}));
+   }catch(e){}
+   return;
+  }
+  if(d.type!=='key'||!frame)return;
+  const code=String(d.key||''),type=d.action==='down'?'keydown':'keyup';
+  const key=code==='Space'?' ':code==='ShiftLeft'||code==='ShiftRight'?'Shift':code==='ControlLeft'?'Control':code==='AltLeft'?'Alt':code.startsWith('Key')?code.slice(3).toLowerCase():code.startsWith('Digit')?code.slice(5):code;
+  const init={key,code,bubbles:true,cancelable:true,composed:true,repeat:false};
+  try{frame.contentWindow.dispatchEvent(new KeyboardEvent(type,init))}catch(e){}
+  try{frame.contentDocument?.dispatchEvent(new KeyboardEvent(type,init))}catch(e){}
+ };
+ const camera=document.getElementById('cameraTouchpad');
+ if(camera){
+  let last=null;
+  camera.addEventListener('pointerdown',e=>{e.preventDefault();last={x:e.clientX,y:e.clientY};camera.setPointerCapture?.(e.pointerId)});
+  camera.addEventListener('pointermove',e=>{
+   if(!last)return;
+   const dx=(e.clientX-last.x)*1.55,dy=(e.clientY-last.y)*1.55;
+   last={x:e.clientX,y:e.clientY};
+   if(remoteConn&&remoteConn.open&&(Math.abs(dx)+Math.abs(dy)>0.5))remoteConn.send({type:'look',dx,dy});
+  });
+  const stop=()=>{last=null};
+  camera.addEventListener('pointerup',stop);camera.addEventListener('pointercancel',stop);camera.addEventListener('lostpointercapture',stop);
+ }
+})();
+</script></body></html>';
  return page;
 }
 function launchBuiltin(item){currentRom=item;go('player');$('playingTitle').textContent=item.name+' · FivePlay Originals';$('coreLabel').textContent='FivePlay mini-game engine';$('runStatus').textContent='Yuklanmoqda...';const frame=document.createElement('iframe');frame.title=item.name;frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.style.cssText='display:block;width:100%;height:100%;min-height:380px;border:0;background:#080d1b';frame.addEventListener('load',()=>{try{if(!frame.contentDocument||!frame.contentDocument.body||!frame.contentDocument.body.innerHTML.trim())throw Error('O‘yin oynasi bo‘sh');$('runStatus').textContent='Ishlayapti'}catch(err){$('runStatus').textContent='Xatolik';$('gameArea').innerHTML='<div class="empty"><div><h2>O‘yin oynasi ochilmadi</h2><p>Bu brauzer ichki o‘yin oynasini qo‘llamadi. Sahifani Chrome orqali ochib ko‘ring.</p></div></div>'}});frame.srcdoc=builtinDocument(item.kind,item.name);$('gameArea').replaceChildren(frame);$('playerHint').textContent='FivePlay o‘yini · Sensorli boshqaruv';enterGameFullscreen();}
@@ -910,7 +988,7 @@ function startPhone(id){
    $('controllerPanel').style.display='block';
    const pad=$('remotePad');if(pad){pad.classList.add('fp-pad-ready');setTimeout(()=>pad.scrollIntoView({behavior:'smooth',block:'center'}),180)}
   });
-  remoteConn.on('close',()=>status('TV bilan aloqa uzildi'));
+  remoteConn.on('data',d=>{if(d&&d.type==='game-mode'){if(window.fpSetIslandPadMode)window.fpSetIslandPadMode(d.game==='island');else window.fpPendingGameMode=d.game}});remoteConn.on('close',()=>status('TV bilan aloqa uzildi'));
   remoteConn.on('error',peerError);
  });
  remotePeer.on('disconnected',()=>status('Server aloqasi uzildi'));
