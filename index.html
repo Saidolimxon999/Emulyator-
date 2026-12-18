@@ -1615,7 +1615,20 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
   if($('playingTitle'))$('playingTitle').textContent=g.name||'O‘yin';
   if($('runStatus'))$('runStatus').textContent='Yuklanmoqda…';
  }
+ let fivePlayPointerLaunchedAt=0;
+ window.addEventListener('pointerup',e=>{
+  const target=e.target instanceof Element?e.target:null;
+  const card=target&&target.closest('#sShelf [data-rom], #recentCards [data-rom], #libraryCards [data-rom], #phoneGameCards [data-phone-rom]');
+  if(!card)return;
+  const id=card.dataset.rom||card.dataset.phoneRom;
+  const game=getGame(id);
+  if(!game)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  fivePlayPointerLaunchedAt=Date.now();
+  startGame(game);
+ },{capture:true,passive:false});
  window.addEventListener('click',e=>{
+  if(Date.now()-fivePlayPointerLaunchedAt<900){e.preventDefault();e.stopImmediatePropagation();return;}
   const target=e.target instanceof Element?e.target:null;
   if(!target)return;
   const nav=target.closest('[data-page]');
