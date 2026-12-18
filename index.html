@@ -1181,4 +1181,31 @@ navigator.serviceWorker.addEventListener('controllerchange',safeReload);
 document.getElementById('stopGame')?.addEventListener('click',()=>{if(pending)setTimeout(()=>location.reload(),300)});
 window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});const check=()=>reg.update().catch(()=>{});check();setInterval(check,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(pending)safeReload()}})}catch(e){console.warn('FivePlay update check unavailable',e)}});
 })();
-</script></main></div></body></html>
+</script></main></div><script id="fiveplay-entry-recovery">
+(()=> {
+ const intro=document.getElementById('fp-intro');
+ const enter=()=>{
+  document.body.classList.add('stage-on');
+  const stage=document.getElementById('stage');
+  if(stage){
+   const w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight);
+   const portrait=h>w,k=portrait?Math.min(h/944,w/530):Math.min(w/944,h/530);
+   stage.style.position='fixed';stage.style.left='50%';stage.style.top='50%';
+   stage.style.width='944px';stage.style.height='530px';stage.style.maxWidth='none';stage.style.maxHeight='none';stage.style.margin='0';
+   stage.style.transformOrigin='center center';
+   stage.style.transform=portrait?'translate(-50%,-50%) rotate(90deg) scale('+k+')':'translate(-50%,-50%) scale('+k+')';
+  }
+  if(intro){intro.classList.add('out');setTimeout(()=>intro.remove(),300)}
+ };
+ if(intro){
+  intro.addEventListener('pointerdown',enter,{capture:true,once:true});
+  intro.addEventListener('click',enter,{capture:true,once:true});
+ }
+ window.addEventListener('resize',()=>{
+  if(!document.body.classList.contains('stage-on'))return;
+  const stage=document.getElementById('stage');if(!stage)return;
+  const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight),portrait=h>w,k=portrait?Math.min(h/944,w/530):Math.min(w/944,h/530);
+  stage.style.transform=portrait?'translate(-50%,-50%) rotate(90deg) scale('+k+')':'translate(-50%,-50%) scale('+k+')';
+ });
+})();
+</script></body></html>
