@@ -1274,4 +1274,26 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
   document.documentElement.dataset.fpPhase1="ready";
 })();
 </script>
+
+<script id="fiveplay-3d-library">
+(()=>{
+ const games=[
+  {id:"fp-elderglen",name:"ELDERGLEN",platform:"3D · Open World Exploration",group:"3D",emoji:"🌲",c1:"#235b48",c2:"#102c42",size:"3D world · Exploration",path:"games/elderglen/index.html"},
+  {id:"fp-island",name:"ISLAND",platform:"3D · Open World Adventure",group:"3D",emoji:"🏝️",c1:"#087b8c",c2:"#102b49",size:"3D world · Jungle · Waterfall",path:"games/island/index.html"},
+  {id:"fp-tinyworld",name:"TINYWORLD",platform:"3D · Miniature World",group:"3D",emoji:"🌍",c1:"#456e54",c2:"#18364a",size:"3D world · 2 islands · 18 landmarks",path:"games/tinyworld/index.html"},
+  {id:"fp-city-legends",name:"CITY LEGENDS",platform:"3D · Open City Demo",group:"3D",emoji:"🚘",c1:"#31566b",c2:"#171c38",size:"Original FivePlay city demo",path:"games/gta-world/index.html"}
+ ];
+ const ids=new Set(premiumGames.map(x=>x.id));
+ games.forEach(g=>{if(!ids.has(g.id))premiumGames.push(g)});
+ const filters=document.getElementById("filters");
+ if(filters&&!filters.querySelector('[data-filter="3D"]')){
+  const b=document.createElement("button");
+  b.className="tab";b.dataset.filter="3D";b.textContent="3D / Open World";
+  filters.appendChild(b);
+ }
+ if(typeof renderLibrary==="function")renderLibrary();
+ if(typeof fpStageRender==="function")fpStageRender();
+ document.documentElement.dataset.fp3DLibrary="ready";
+})();
+</script>
 </body></html>
