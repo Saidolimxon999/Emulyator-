@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b28"><title>Voxel Craft — FivePlay</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#87bce8;color:#fff;font:14px system-ui}#world{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000}#top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:center} .glass{background:#101b28bb;border:1px solid #ffffff45;border-radius:12px;padding:8px 11px;backdrop-filter:blur(12px)}#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;font-weight:300}#bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto}.slot{width:43px;height:43px;border:1px solid #fff8;border-radius:8px;background:#172333c9;font-size:23px}.slot.sel{outline:3px solid #ffe36b}#actions{position:absolute;right:14px;bottom:76px;display:grid;gap:9px;pointer-events:auto}.act{width:58px;height:52px;border:1px solid #fff8;border-radius:15px;background:#14283dcc;color:white;font-weight:700;touch-action:none}#stick{position:absolute;left:20px;bottom:28px;width:116px;height:116px;border-radius:50%;background:#14283d77;border:1px solid #ffffff55;pointer-events:auto;touch-action:none}#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#a9dfff99;border:1px solid #fff;left:33px;top:33px}#hint{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:#101b28b8;padding:6px 10px;border-radius:8px}#start{position:fixed;inset:0;display:grid;place-items:center;background:#091321aa;backdrop-filter:blur(8px);z-index:5;padding:20px;text-align:center}#start>div{max-width:420px;background:#122238ed;border:1px solid #9ceaff66;border-radius:20px;padding:24px;box-shadow:0 20px 70px #0008}#start h1{margin:0 0 8px;font-size:28px}#start p{color:#c6d8e8;line-height:1.5}#play{border:0;border-radius:12px;padding:13px 22px;background:linear-gradient(110deg,#16bfe9,#6659e9);color:white;font-weight:800;font-size:16px}
+@media(min-width:800px){#stick{display:none}#hint{top:auto;bottom:68px}#actions{right:24px;bottom:24px;display:flex}#bottom{bottom:16px}}
+</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="hud"><div id="top"><div class="glass">⛏ VOXEL CRAFT <small> · Creative</small></div><div class="glass" id="coords">X: 0 · Z: 0</div></div><div id="cross">+</div><div id="hint">Yurish: WASD / joystick · Qurish: tugma</div><div id="stick"><div id="nub"></div></div><div id="actions"><button class="act" id="break">Buzish</button><button class="act" id="place">Qo‘yish</button><button class="act" id="jump">Sakrash</button></div><div id="bottom"><button class="slot sel" data-type="grass">🟩</button><button class="slot" data-type="dirt">🟫</button><button class="slot" data-type="stone">⬜</button><button class="slot" data-type="wood">🪵</button><button class="slot" data-type="sand">🟨</button></div></div>
+<div id="start"><div><h1>Voxel Craft</h1><p>FivePlay ichidagi mustaqil 3D blokli qurilish o‘yini. Bu rasmiy Minecraft emas, Minecraft-uslubidagi Creative sandbox.</p><p>Kompyuter: WASD + sichqoncha. Telefon: chap joystick + ekrandagi tugmalar.</p><button id="play">▶ O‘YINNI BOSHLASH</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('world'),scene=new THREE.Scene();scene.background=new THREE.Color(0x87bce8);scene.fog=new THREE.Fog(0x87bce8,18,55);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,3,7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x657b54,2));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-8,15,7);sun.castShadow=true;scene.add(sun);
+const mats={grass:new THREE.MeshLambertMaterial({color:0x58a94a}),dirt:new THREE.MeshLambertMaterial({color:0x98633d}),stone:new THREE.MeshLambertMaterial({color:0x92999c}),wood:new THREE.MeshLambertMaterial({color:0x8c5a2d}),sand:new THREE.MeshLambertMaterial({color:0xd9c27a}),leaf:new THREE.MeshLambertMaterial({color:0x32864b})};
+const geo=new THREE.BoxGeometry(1,1,1),blocks=new Map(),group=new THREE.Group();scene.add(group);
+const key=(x,y,z)=>x+','+y+','+z;
+function add(x,y,z,type='grass'){const k=key(x,y,z);if(blocks.has(k))return;const m=new THREE.Mesh(geo,mats[type]||mats.grass);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;m.userData={x,y,z,type};group.add(m);blocks.set(k,m)}
+function remove(m){group.remove(m);blocks.delete(key(m.userData.x,m.userData.y,m.userData.z))}
+for(let x=-12;x<=12;x++)for(let z=-12;z<=12;z++){const h=Math.floor(1+Math.sin(x*.35)*.7+Math.cos(z*.3)*.5);for(let y=-2;y<h;y++)add(x,y,z,y===h-1?'grass':y>-1?'dirt':'stone')}
+for(let i=0;i<8;i++){const x=Math.floor(Math.random()*20-10),z=Math.floor(Math.random()*20-10);for(let y=1;y<4;y++)add(x,y,z,'wood');for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=3;dy<=5;dy++)if(Math.abs(dx)+Math.abs(dz)+(dy-4)<5)add(x+dx,dy,z+dz,'leaf')}
+const ray=new THREE.Raycaster(),center=new THREE.Vector2(0,0);let selected='grass',yaw=0,pitch=0,locked=false,velY=0,onGround=false;
+const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.code.startsWith('Digit'))choose(['grass','dirt','stone','wood','sand'][Number(e.code.slice(5))-1]||selected)});addEventListener('keyup',e=>keys[e.code]=false);
+renderer.domElement.addEventListener('click',()=>{if(innerWidth>800&&!locked)renderer.domElement.requestPointerLock?.()});
+document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
+document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.002;pitch=Math.max(-1.25,Math.min(1.25,pitch-e.movementY*.002))}});
+function choose(t){selected=t;document.querySelectorAll('.slot').forEach(b=>b.classList.toggle('sel',b.dataset.type===t))}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>choose(b.dataset.type));
+function target(){ray.setFromCamera(center,camera);return ray.intersectObjects(group.children,false)[0]}
+function doBreak(){const h=target();if(h&&h.distance<7)remove(h.object)}
+function doPlace(){const h=target();if(!h||h.distance>7)return;const n=h.face.normal,p=h.object.position;const x=Math.round(p.x+n.x),y=Math.round(p.y+n.y),z=Math.round(p.z+n.z);if(Math.abs(x-camera.position.x)<1&&Math.abs(z-camera.position.z)<1&&Math.abs(y-camera.position.y)<2)return;add(x,y,z,selected)}
+document.getElementById('break').onclick=doBreak;document.getElementById('place').onclick=doPlace;document.getElementById('jump').onclick=()=>{if(onGround){velY=7;onGround=false}};
+let joy={x:0,y:0};const stick=document.getElementById('stick'),nub=document.getElementById('nub');let activeTouch=null;
+stick.addEventListener('pointerdown',e=>{activeTouch=e.pointerId;stick.setPointerCapture(activeTouch);moveJoy(e)});
+stick.addEventListener('pointermove',e=>{if(e.pointerId===activeTouch)moveJoy(e)});
+function moveJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.min(38,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy.x=Math.cos(a)*d/38;joy.y=Math.sin(a)*d/38;nub.style.transform='translate('+joy.x*38+'px,'+joy.y*38+'px)'}
+function endJoy(e){if(e.pointerId===activeTouch){activeTouch=null;joy={x:0,y:0};nub.style.transform='translate(0,0)'}}stick.addEventListener('pointerup',endJoy);stick.addEventListener('pointercancel',endJoy);
+let lookTouch=null,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.clientX>innerWidth*.42){lookTouch=e.pointerId;lastX=e.clientX;lastY=e.clientY}});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId===lookTouch){yaw-=(e.clientX-lastX)*.006;pitch=Math.max(-1.2,Math.min(1.2,pitch-(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY}});
+renderer.domElement.addEventListener('pointerup',e=>{if(e.pointerId===lookTouch)lookTouch=null});
+let prev=performance.now();function loop(now){const dt=Math.min(.04,(now-prev)/1000);prev=now;const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;const speed=5;camera.position.x+=(Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;camera.position.z+=(-Math.cos(yaw)*forward+Math.sin(yaw)*side)*speed*dt;velY-=18*dt;camera.position.y+=velY*dt;if(camera.position.y<2.15){camera.position.y=2.15;velY=0;onGround=true}camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;document.getElementById('coords').textContent='X: '+Math.round(camera.position.x)+' · Z: '+Math.round(camera.position.z);renderer.render(scene,camera);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+document.getElementById('play').onclick=()=>{document.getElementById('start').remove();if(innerWidth>800)renderer.domElement.requestPointerLock?.()};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+</script>
+</body></html>
