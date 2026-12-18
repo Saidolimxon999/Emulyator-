@@ -676,6 +676,56 @@ body:has(#gameArea.game-immersive){overflow:hidden!important}
 #cameraTouchpad small{font-size:10px;color:#b8cbe0}
 #cameraTouchpad:active{border-color:#a9f0ff;box-shadow:inset 0 0 22px #59dfff30,0 0 24px #59dfff30}
 @media(max-width:480px){#cameraTouchpad{height:104px;width:100%}}
+</style><style id="fiveplay-mobile-and-art-fix">
+html{min-height:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{min-width:0;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.app{width:100%;max-width:1480px;min-width:0}
+main,.page,.panel,.glass{min-width:0}
+.topbar{min-width:0;max-width:100%;flex-wrap:wrap;row-gap:10px}
+.nav{min-width:0;max-width:100%;flex-wrap:wrap}
+.nav button{min-width:0}
+.cover{isolation:isolate}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:0;image-rendering:auto}
+.cover .cover-emoji,.cover .cover-label{position:relative;z-index:1}
+.cover img:not([src]),.cover img[src=""]{display:none}
+.game{min-width:0}
+.gameinfo b,.gameinfo small{overflow-wrap:anywhere}
+.gamearea{min-width:0;max-width:100%;height:min(68svh,720px)}
+#stage{max-width:100vw;max-height:100svh;touch-action:pan-y}
+#stage .s-shelf{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#stage .sc img,.s-feat img{object-fit:cover;object-position:center;image-rendering:auto}
+@media(max-width:700px){
+ .app{display:block;padding:8px;min-height:100svh}
+ .topbar{position:relative;display:grid;grid-template-columns:1fr;justify-items:stretch;gap:9px;margin:0 0 12px;padding:10px;border-radius:18px}
+ .topbar>.brand{justify-content:center;grid-row:1}
+ .topbar>#fpRefreshPage{position:absolute;left:8px;top:8px;font-size:0;padding:8px}
+ .topbar>#fpRefreshPage:after{content:"↻";font-size:18px}
+ #fp-update-info{justify-self:center;margin:0;max-width:100%;white-space:normal;text-align:center}
+ .topbar .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;overflow:visible}
+ .topbar .nav button{width:100%;min-height:42px;justify-content:center;padding:8px 5px;font-size:11px;white-space:normal}
+ .topbar .nav button.bump{display:none}
+ .topbar .nav button svg{width:17px;height:17px;flex:none}
+ .topbar .clock{display:none}
+ .top{display:flex;flex-wrap:wrap}
+ .search{flex:1 1 100%;max-width:none}
+ .page{width:100%;overflow:visible}
+ .cards,.platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gamearea{height:62svh;min-height:280px}
+ .modalback{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+ .modal{max-height:88svh;overflow:auto}
+}
+@media(max-width:380px){
+ .topbar .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards{gap:7px}
+ .gameinfo{padding:8px}
+ .gameinfo b{font-size:12px}
+ .gameinfo small{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .topbar{gap:6px;margin-bottom:8px}
+ .topbar .nav button{min-height:34px;padding:5px 8px}
+ .gamearea{height:72svh;min-height:220px}
+}
 </style></head>
 <body>
 
