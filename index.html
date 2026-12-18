@@ -1536,4 +1536,78 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
  },true);
 })();
 </script>
+
+<script id="fiveplay-final-input-controller">
+/* One top-level capture handler takes priority over the older overlapping handlers. */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const pageIds=new Set(['home','library','phone-library','pc-library','player','connect','systems','settings','cloud']);
+ function openPage(id){
+  if(!pageIds.has(id)||!$(id))return false;
+  document.body.classList.remove('stage-on');
+  const stage=$('stage'); if(stage)stage.style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(typeof window.go==='function' && window.go!==openPage){try{window.go(id)}catch(err){}}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  window.scrollTo(0,0);
+  return true;
+ }
+ function getGame(id){
+  try { if(typeof premiumGames!=='undefined'){const g=premiumGames.find(x=>x.id===id);if(g)return g;} } catch(e){}
+  try { if(typeof library!=='undefined'){const g=library.find(x=>x.id===id);if(g)return g;} } catch(e){}
+  try { if(typeof phoneGames!=='undefined'){const g=phoneGames.find(x=>x.id===id);if(g)return g;} } catch(e){}
+  try { if(typeof pcGames!=='undefined'){const g=pcGames.find(x=>x.id===id);if(g)return g;} } catch(e){}
+  if(id==='fp-minecraft')return {id,name:'Voxel Craft',path:'games/minecraft/index.html'};
+  return null;
+ }
+ function startGame(g){
+  if(!g)return;
+  if(typeof window.launchLocal==='function' && g.path){window.launchLocal(g);return;}
+  if(typeof window.launch==='function' && g.blob){window.launch(g);return;}
+  openPage('player');
+  const area=$('gameArea'); if(!area)return;
+  const frame=document.createElement('iframe');
+  frame.title=g.name||'FivePlay game';
+  frame.allow='fullscreen; autoplay; gamepad; pointer-lock';
+  frame.allowFullscreen=true;
+  frame.style.cssText='display:block;width:100%;height:100%;min-height:360px;border:0;background:#050914';
+  frame.src=g.path||g.url||'about:blank';
+  area.replaceChildren(frame);
+  if($('playingTitle'))$('playingTitle').textContent=g.name||'O‘yin';
+  if($('runStatus'))$('runStatus').textContent='Yuklanmoqda…';
+ }
+ window.addEventListener('click',e=>{
+  const target=e.target instanceof Element?e.target:null;
+  if(!target)return;
+  const nav=target.closest('[data-page]');
+  if(nav){
+   const id=nav.dataset.page;
+   if(openPage(id)){e.preventDefault();e.stopImmediatePropagation();}
+   return;
+  }
+  const goBtn=target.closest('[data-go]');
+  if(goBtn){if(openPage(goBtn.dataset.go)){e.preventDefault();e.stopImmediatePropagation();}return;}
+  const shelfCard=target.closest('#sShelf [data-rom]');
+  if(shelfCard){
+   e.preventDefault();e.stopImmediatePropagation();
+   try{fpStageSelected=shelfCard.dataset.rom;if(typeof fpStageSelect==='function')fpStageSelect();}catch(err){}
+   return;
+  }
+  const launch=target.closest('#sLaunch');
+  if(launch){
+   e.preventDefault();e.stopImmediatePropagation();
+   const id=typeof fpStageSelected!=='undefined'?fpStageSelected:'';
+   startGame(getGame(id));return;
+  }
+  const card=target.closest('[data-rom]');
+  if(card){
+   const g=getGame(card.dataset.rom);
+   if(g){e.preventDefault();e.stopImmediatePropagation();startGame(g);}
+  }
+ },true);
+ document.addEventListener('DOMContentLoaded',()=>{document.body.classList.remove('stage-on');const s=$('stage');if(s)s.style.display='none';});
+})();
+</script>
+
 </body></html>
