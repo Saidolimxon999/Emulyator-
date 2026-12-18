@@ -920,6 +920,44 @@ function launchInfo(item){return launchLocal(item);}
 function launchWasm(item){return launchLocal(item);}
 async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sys||!sys.ok){toast('Bu platforma brauzerda mavjud emas');return}if(!item.blob){toast('O‘yin fayli topilmadi. Faylni qayta qo‘shing.');return}currentRom=item;go('player');$('playingTitle').textContent=item.name+' · '+item.platform;$('coreLabel').textContent=item.platform+' Emulator Core';$('runStatus').textContent='Yuklanmoqda...';if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');area.innerHTML='';const frame=document.createElement('iframe');frame.title='FivePlay game emulator';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals');frame.style.cssText='width:100%;height:100%;border:0;background:#050914';area.appendChild(frame);currentBlobUrl=URL.createObjectURL(item.blob);const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#050914;overflow:hidden}#game{min-height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_gameUrl='+JSON.stringify(currentBlobUrl)+';window.EJS_core='+JSON.stringify(item.core)+';window.EJS_gameName='+JSON.stringify(item.name)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.addEventListener("error",function(e){parent.postMessage({type:"fiveplay-error",message:e.message||"Emulyator xatosi"},"*")});var s=document.createElement("script");s.src="https://cdn.emulatorjs.org/stable/data/loader.js";s.onload=function(){parent.postMessage({type:"fiveplay-loader-loaded"},"*")};s.onerror=function(){parent.postMessage({type:"fiveplay-error",message:"EmulatorJS loader yuklanmadi"},"*")};document.body.appendChild(s);<\/script>
 
+
+<style id="fiveplay-home-tap-fix">
+#recentCards, #recentCards .game, #launchBtn { pointer-events:auto!important; position:relative; z-index:5; touch-action:manipulation; }
+#recentCards .game { cursor:pointer!important; }
+</style>
+<script id="fiveplay-home-tap-fix-js">
+(()=>{
+ let launchedAt=0, launchedId='';
+ function find(id){
+  try { if(typeof premiumGames!=='undefined'){const g=premiumGames.find(x=>x.id===id);if(g)return g;} }catch(e){}
+  try { if(typeof library!=='undefined'){const g=library.find(x=>x.id===id);if(g)return g;} }catch(e){}
+  return null;
+ }
+ function launch(card){
+  const id=card&&card.dataset&&card.dataset.rom;if(!id)return false;
+  const item=find(id);if(!item||!item.path)return false;
+  launchedAt=Date.now();launchedId=id;
+  try { if(typeof window.launchLocal==='function'){window.launchLocal(item);return true;} }catch(e){}
+  const player=document.getElementById('player'),area=document.getElementById('gameArea');
+  if(!player||!area)return false;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='player'));
+  const frame=document.createElement('iframe');frame.src=item.path;frame.title=item.name||'FivePlay game';frame.allow='fullscreen; autoplay; gamepad';frame.allowFullscreen=true;
+  frame.style.cssText='width:100%;height:100%;min-height:70vh;border:0;background:#050914';
+  area.replaceChildren(frame);return true;
+ }
+ window.addEventListener('pointerup',e=>{
+  const t=e.target instanceof Element?e.target:null;if(!t)return;
+  const card=t.closest('#recentCards [data-rom], #launchBtn[data-rom]');if(!card)return;
+  if(launch(card)){e.preventDefault();e.stopImmediatePropagation();}
+ },{capture:true});
+ window.addEventListener('click',e=>{
+  const t=e.target instanceof Element?e.target:null;if(!t)return;
+  const card=t.closest('#recentCards [data-rom], #launchBtn[data-rom]');if(!card)return;
+  if(Date.now()-launchedAt<1000 && card.dataset.rom===launchedId){e.preventDefault();e.stopImmediatePropagation();return;}
+  if(launch(card)){e.preventDefault();e.stopImmediatePropagation();}
+ },{capture:true});
+})();
+</script>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});el.classList.remove('game-immersive')}else if(el.requestFullscreen){el.requestFullscreen().then(()=>el.classList.add('game-immersive')).catch(()=>toast('Brauzer to‘liq ekranga ruxsat bermadi'))}else{el.classList.toggle('game-immersive');toast('Kengaytirilgan o‘yin rejimi')}};
 $('search').addEventListener('input',renderLibrary);
