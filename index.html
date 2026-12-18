@@ -1205,29 +1205,29 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
 </script></main></div><script id="fiveplay-entry-recovery">
 (()=> {
  const intro=document.getElementById('fp-intro');
+ let entered=false;
  const enter=()=>{
-  document.body.classList.add('stage-on');
+  if(entered)return;
+  entered=true;
+  /* Keep the normal PlayStation Glass homepage visible.
+     The legacy stage-on class hides .app and was trapping users in console mode. */
+  document.body.classList.remove('stage-on');
   const stage=document.getElementById('stage');
-  if(stage){
-   const w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight);
-   const portrait=h>w,k=portrait?Math.max(h/944,w/530):Math.max(w/944,h/530);
-   stage.style.position='fixed';stage.style.left='50%';stage.style.top='50%';
-   stage.style.width='944px';stage.style.height='530px';stage.style.maxWidth='none';stage.style.maxHeight='none';stage.style.margin='0';
-   stage.style.transformOrigin='center center';
-   stage.style.transform=portrait?'translate(-50%,-50%) rotate(90deg) scale('+k+')':'translate(-50%,-50%) scale('+k+')';
+  if(stage)stage.style.display='none';
+  if(intro){
+   intro.classList.add('out');
+   setTimeout(()=>intro.remove(),700);
   }
-  if(intro){intro.classList.add('out');setTimeout(()=>intro.remove(),300)}
  };
  if(intro){
   intro.addEventListener('pointerdown',enter,{capture:true,once:true});
   intro.addEventListener('click',enter,{capture:true,once:true});
+  intro.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}
+  });
+  /* Fail-safe: don't leave the intro covering the homepage indefinitely. */
+  setTimeout(enter,6500);
  }
- window.addEventListener('resize',()=>{
-  if(!document.body.classList.contains('stage-on'))return;
-  const stage=document.getElementById('stage');if(!stage)return;
-  const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight),portrait=h>w,k=portrait?Math.min(h/944,w/530):Math.min(w/944,h/530);
-  stage.style.transform=portrait?'translate(-50%,-50%) rotate(90deg) scale('+k+')':'translate(-50%,-50%) scale('+k+')';
- });
 })();
 </script>
 <script id="fiveplay-game-library-recovery">
