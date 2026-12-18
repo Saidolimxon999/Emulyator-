@@ -833,14 +833,32 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
+/* PREMIUM 3D / OPEN WORLD — eng kuchli loyihalar birinchi */
+{id:'fp-elderglen',name:'ELDERGLEN',platform:'3D · Open World Exploration',group:'3D',emoji:'🌲',c1:'#235b48',c2:'#102c42',size:'3D world · Exploration',path:'games/elderglen/index.html'},
+{id:'fp-island',name:'ISLAND',platform:'3D · Open World Adventure',group:'3D',emoji:'🏝️',c1:'#087b8c',c2:'#102b49',size:'3D world · Jungle · Waterfall',path:'games/island/index.html'},
+{id:'fp-city-legends',name:'CITY LEGENDS',platform:'3D · Open City Demo',group:'3D',emoji:'🚘',c1:'#31566b',c2:'#171c38',size:'Original FivePlay city demo',path:'games/gta-world/index.html'},
+{id:'fp-tinyworld',name:'TINYWORLD',platform:'3D · Miniature World',group:'3D',emoji:'🌍',c1:'#456e54',c2:'#18364a',size:'3D world · 2 islands · 18 landmarks',path:'games/tinyworld/index.html'},
 {id:'pg-mothlight',name:'MOTHLIGHT',platform:'Premium · Open World',group:'Premium',emoji:'🌌',c1:'#124a62',c2:'#3b174c',size:'3D · ichki o‘yin',path:'mothlight/index.html'},
 {id:'pg-tidebell',name:'TIDEBELL',platform:'Premium · Adventure',group:'Premium',emoji:'🌊',c1:'#12665d',c2:'#102b49',size:'3D · ichki o‘yin',path:'tidebell/index.html'},
 {id:'pg-qingyun',name:'QINGYUN SECT',platform:'Premium · Fantasy',group:'Premium',emoji:'☁️',c1:'#82613b',c2:'#173d4a',size:'3D · ichki o‘yin',path:'qingyun/index.html'},
 {id:'pg-hexgl',name:'HEXGL RACING',platform:'3D · Futuristic Racing',group:'3D',emoji:'🏎️',c1:'#075b75',c2:'#28134c',size:'High quality · WebGL',path:'https://hexgl.bkcore.com/play/'},
-{id:'pg-dino3d',name:'T-REX RUN 3D',platform:'3D · Runner',group:'3D',emoji:'🦖',c1:'#4e6b37',c2:'#173c32',size:'High quality · WebGL',path:'https://priler.github.io/dino3d/'},
-{id:'pg-arkanoid3d',name:'ARKANOID 3D',platform:'3D · Neon Arcade',group:'3D',emoji:'🟣',c1:'#4d1e77',c2:'#102e57',size:'WebGL 2 · Neon',path:'https://dev-matru.github.io/Arkanoid-3D/'},
+{id:'pg-ocean',name:'OCEAN ADVENTURE',platform:'3D · Underwater',group:'3D',emoji:'🌊',c1:'#087b8c',c2:'#102b49',size:'Touch controls · Three.js',path:'https://commjoen.github.io/3dgame/previews.html'},
 {id:'pg-orbit',name:'ORBIT',platform:'3D · Puzzle Adventure',group:'3D',emoji:'🪐',c1:'#235f83',c2:'#34205d',size:'24 levels · Three.js',path:'https://jaydemks.github.io/orbit_game/'},
-{id:'pg-ocean',name:'OCEAN ADVENTURE',platform:'3D · Underwater',group:'3D',emoji:'🌊',c1:'#087b8c',c2:'#102b49',size:'Touch controls · Three.js',path:'https://commjoen.github.io/3dgame/previews.html'}
+{id:'pg-arkanoid3d',name:'ARKANOID 3D',platform:'3D · Neon Arcade',group:'3D',emoji:'🟣',c1:'#4d1e77',c2:'#102e57',size:'WebGL 2 · Neon',path:'https://dev-matru.github.io/Arkanoid-3D/'},
+{id:'pg-dino3d',name:'T-REX RUN 3D',platform:'3D · Runner',group:'3D',emoji:'🦖',c1:'#4e6b37',c2:'#173c32',size:'WebGL',path:'https://priler.github.io/dino3d/'},
+
+/* SODDA ARCADE — kutubxona oxirida */
+{id:'fp-neon-drift',name:'NEON DRIFT',platform:'Arcade · Racing',group:'Arcade',emoji:'🏁',c1:'#155b79',c2:'#27194e',size:'Local browser game',path:'games/neon-drift/index.html'},
+{id:'fp-breakout',name:'BREAKOUT',platform:'Arcade · Classic',group:'Arcade',emoji:'🧱',c1:'#744b2d',c2:'#2c2148',size:'Local browser game',path:'games/breakout/index.html'},
+{id:'fp-maze-runner',name:'MAZE RUNNER',platform:'Arcade · Maze',group:'Arcade',emoji:'🧩',c1:'#385c7a',c2:'#241b48',size:'Local browser game',path:'games/maze-runner/index.html'},
+{id:'fp-rhythm-tiles',name:'RHYTHM TILES',platform:'Arcade · Rhythm',group:'Arcade',emoji:'🎵',c1:'#713b78',c2:'#1c2450',size:'Local browser game',path:'games/rhythm-tiles/index.html'},
+{id:'fp-stack-tower',name:'STACK TOWER',platform:'Arcade · Skill',group:'Arcade',emoji:'🗼',c1:'#3c6584',c2:'#31204f',size:'Local browser game',path:'games/stack-tower/index.html'},
+{id:'fp-snake',name:'SNAKE',platform:'Arcade · Classic',group:'Arcade',emoji:'🐍',c1:'#2f704d',c2:'#18384a',size:'Local browser game',path:'games/snake/index.html'},
+{id:'fp-pong',name:'PONG',platform:'Arcade · Classic',group:'Arcade',emoji:'🏓',c1:'#4b5e7d',c2:'#222344',size:'Local browser game',path:'games/pong/index.html'},
+{id:'fp-memory-match',name:'MEMORY MATCH',platform:'Puzzle · Memory',group:'Arcade',emoji:'🧠',c1:'#6c4c82',c2:'#24244a',size:'Local browser game',path:'games/memory-match/index.html'},
+{id:'fp-number-merge',name:'NUMBER MERGE',platform:'Puzzle · Logic',group:'Arcade',emoji:'🔢',c1:'#466a85',c2:'#27234d',size:'Local browser game',path:'games/number-merge/index.html'},
+{id:'fp-simon-says',name:'SIMON SAYS',platform:'Arcade · Memory',group:'Arcade',emoji:'🎯',c1:'#74512d',c2:'#28204a',size:'Local browser game',path:'games/simon-says/index.html'},
+{id:'fp-tic-tac-toe',name:'TIC TAC TOE',platform:'Puzzle · Classic',group:'Arcade',emoji:'⭕',c1:'#315c77',c2:'#29204d',size:'Local browser game',path:'games/tic-tac-toe/index.html'}
 ];;;
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
