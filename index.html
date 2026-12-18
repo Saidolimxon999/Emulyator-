@@ -889,12 +889,30 @@ document.addEventListener('click',e=>{
  const card=e.target.closest('#sShelf [data-rom]');if(card){e.preventDefault();e.stopImmediatePropagation();fpStageSelected=card.dataset.rom;fpStageSelect();return}
  const launch=e.target.closest('#sLaunch');if(launch){const x=fpAllGames().find(g=>g.id===fpStageSelected);if(x){if(x.path)launchLocal(x);else if(x.infoUrl)launchInfo(x);else if(x.url)launchWasm(x);else launch(x)}return}
 },true);
-/* Reliable console navigation: menu buttons must never be treated as game cards. */
+/* Reliable console navigation: show the selected app page instead of leaving it hidden behind the console shell. */
 document.addEventListener('click',e=>{
  const nav=e.target.closest('#stage [data-page], .topbar [data-page]');
- if(nav){e.preventDefault();e.stopImmediatePropagation();go(nav.dataset.page);fpStageLayout();return}
+ if(nav){
+  const id=nav.dataset.page;
+  if(!id)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(id==='home'){
+   document.body.classList.add('stage-on');
+   go('home');
+   fpStageLayout();
+  }else{
+   document.body.classList.remove('stage-on');
+   go(id);
+   window.scrollTo(0,0);
+  }
+  return;
+ }
  const logo=e.target.closest('.brand');
- if(logo){e.preventDefault();e.stopImmediatePropagation();go('home');fpStageLayout();}
+ if(logo){
+  e.preventDefault();e.stopImmediatePropagation();
+  document.body.classList.add('stage-on');
+  go('home');fpStageLayout();
+ }
 },true);
 const fpOriginalRenderLibrary=renderLibrary;
 renderLibrary=function(){fpOriginalRenderLibrary();fpStageRender();};
