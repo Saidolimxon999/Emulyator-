@@ -1287,29 +1287,7 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
 
 <script id="fiveplay-phase1-cloud">
 (()=>{
-  const extraGames = [
-    {id:"fp-neon-drift",name:"NEON DRIFT",platform:"Browser · Racing",group:"Browser",emoji:"🏎️",c1:"#075b75",c2:"#28134c",size:"HTML5 · Touch controls",path:"games/neon-drift/index.html"},
-    {id:"fp-maze-runner",name:"MAZE RUNNER",platform:"Browser · Puzzle",group:"Browser",emoji:"🧩",c1:"#28635f",c2:"#17284c",size:"HTML5 · Keyboard / touch",path:"games/maze-runner/index.html"},
-    {id:"fp-breakout",name:"BREAKOUT",platform:"Browser · Arcade",group:"Browser",emoji:"🟣",c1:"#713d8f",c2:"#202052",size:"HTML5 · Arcade",path:"games/breakout/index.html"},
-    {id:"fp-memory-match",name:"MEMORY MATCH",platform:"Browser · Puzzle",group:"Browser",emoji:"🧠",c1:"#286b83",c2:"#25204f",size:"HTML5 · Touch controls",path:"games/memory-match/index.html"},
-    {id:"fp-pong",name:"PONG",platform:"Browser · Arcade",group:"Browser",emoji:"🏓",c1:"#236b70",c2:"#182448",size:"HTML5 · Two-player style",path:"games/pong/index.html"},
-    {id:"fp-snake",name:"SNAKE",platform:"Browser · Arcade",group:"Browser",emoji:"🐍",c1:"#326d4d",c2:"#172d35",size:"HTML5 · Touch controls",path:"games/snake/index.html"},
-    {id:"fp-stack-tower",name:"STACK TOWER",platform:"Browser · Skill",group:"Browser",emoji:"🗼",c1:"#7b5631",c2:"#29204b",size:"HTML5 · Timing game",path:"games/stack-tower/index.html"},
-    {id:"fp-tic-tac-toe",name:"TIC TAC TOE",platform:"Browser · Puzzle",group:"Browser",emoji:"⭕",c1:"#315d83",c2:"#25204f",size:"HTML5 · Two-player",path:"games/tic-tac-toe/index.html"},
-    {id:"fp-rhythm-tiles",name:"RHYTHM TILES",platform:"Browser · Music",group:"Browser",emoji:"🎵",c1:"#653d86",c2:"#152a50",size:"HTML5 · Rhythm",path:"games/rhythm-tiles/index.html"},
-    {id:"fp-simon-says",name:"SIMON SAYS",platform:"Browser · Memory",group:"Browser",emoji:"🎨",c1:"#315d83",c2:"#4a285f",size:"HTML5 · Memory game",path:"games/simon-says/index.html"}
-  ];
-  const known = new Set(premiumGames.map(game=>game.id));
-  extraGames.forEach(game=>{if(!known.has(game.id))premiumGames.push(game);});
 
-  const filters=document.getElementById("filters");
-  if(filters&&!filters.querySelector('[data-filter="Browser"]')){
-    const button=document.createElement("button");
-    button.className="tab";
-    button.dataset.filter="Browser";
-    button.textContent="Brauzer o‘yinlari";
-    filters.appendChild(button);
-  }
 
   const systemsNav=document.querySelector('#stage .nav [data-page="systems"]');
   if(systemsNav&&!document.querySelector('#stage .nav [data-page="cloud"]')){
@@ -1327,10 +1305,10 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
       '<p class="muted">FivePlay’ning bulutli o‘yinlar bo‘limi. Avval bepul asos, keyin GPU server.</p>' +
       '<div class="cloud-hero glass"><div class="cloud-icon">☁️</div><div>' +
       '<span class="tag">BEPUL BOSQICH</span><h2>Cloud PC serveri hali ulanmagan</h2>' +
-      '<p class="muted">Hozircha brauzerda ishlaydigan o‘yinlar tayyor. Haqiqiy PC cloud streaming uchun alohida GPU server va video uzatish xizmati kerak bo‘ladi. Server ulanmaguncha bu bo‘lim mavjud bo‘lmagan xizmatni ishlayapti deb ko‘rsatmaydi.</p>' +
+      '<p class="muted">Hozircha mavjud 3D o‘yinlar brauzer orqali ochiladi. Haqiqiy PC cloud streaming uchun alohida GPU server va video uzatish xizmati kerak bo‘ladi. Server ulanmaguncha bu bo‘lim mavjud bo‘lmagan xizmatni ishlayapti deb ko‘rsatmaydi.</p>' +
       '<div class="cloud-state"><span></span> Server holati: ulanmagan</div></div></div>' +
       '<div class="cloud-grid">' +
-      '<div class="cloud-card glass"><div class="cloud-card-icon">🎮</div><b>Brauzer o‘yinlari</b><p class="muted">Hozir mavjud: HTML5, sensorli boshqaruv va yengil o‘yinlar.</p><span class="tag">HOZIR ISHLAYDI</span></div>' +
+      '<div class="cloud-card glass"><div class="cloud-card-icon">🎮</div><b>Brauzer o‘yinlari</b><p class="muted">Hozir mavjud: brauzerda ishlaydigan 3D loyihalar va telefon boshqaruvi.</p><span class="tag">HOZIR ISHLAYDI</span></div>' +
       '<div class="cloud-card glass"><div class="cloud-card-icon">🖥️</div><b>PC cloud server</b><p class="muted">Keyingi bosqich: qonuniy o‘yin nusxalari ishlaydigan GPU server.</p><span class="tag">REJADA</span></div>' +
       '<div class="cloud-card glass"><div class="cloud-card-icon">📺</div><b>Telefon + TV</b><p class="muted">Telefon joystick, televizor esa o‘yin ekrani bo‘lishi uchun mavjud ulanish tizimini kengaytiramiz.</p><span class="tag">ASOS TAYYOR</span></div>' +
       '</div><div class="panel glass" style="margin-top:14px"><h2>Cloud gaming qanday ishlaydi?</h2>' +
