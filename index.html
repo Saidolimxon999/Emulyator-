@@ -1414,4 +1414,28 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
  window.fivePlayPhoneGameCount=games.length;
  render();
 })();
+</script>
+<script id="fiveplay-final-home-recovery">
+(()=> {
+ let opened=false;
+ function openHome(){
+  if(opened)return;
+  opened=true;
+  document.body.classList.remove('stage-on');
+  ['fp-intro','intro','fp-boot','boot'].forEach(id=>{
+   const el=document.getElementById(id);
+   if(el){el.style.setProperty('display','none','important');el.remove();}
+  });
+  const stage=document.getElementById('stage');
+  if(stage){stage.style.setProperty('display','none','important');}
+  const app=document.querySelector('.app');
+  if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');}
+  if(typeof window.go==='function'){try{window.go('home')}catch(e){}}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='home'));
+ }
+ document.addEventListener('pointerdown',openHome,{capture:true,once:true});
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){openHome()}},{capture:true});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(openHome,2800),{once:true});
+ else setTimeout(openHome,2800);
+})();
 </script></body></html>
