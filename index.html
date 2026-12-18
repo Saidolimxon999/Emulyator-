@@ -116,6 +116,21 @@ body:has(#gameArea:fullscreen){overflow:hidden}
 @media(max-width:600px){#gameArea{height:72vh;min-height:65vh}#gameArea:fullscreen,#gameArea.game-immersive{height:100dvh;min-height:100dvh}}
 
 
+/* FivePlay true edge-to-edge game mode (native fullscreen + CSS fallback) */
+#gameArea.game-immersive{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:100vh!important;min-height:100dvh!important;max-height:none!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ overflow:hidden!important;background:#02050b!important;z-index:2147483000!important;
+}
+#gameArea.game-immersive iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-height:none!important;border:0!important}
+body.fp-game-immersive{overflow:hidden!important;overscroll-behavior:none!important}
+body.fp-game-immersive .page.active>*:not(.panel){visibility:hidden!important}
+body.fp-game-immersive .page.active>.panel{visibility:hidden!important}
+#gameArea.game-immersive #fpImmersiveExit{visibility:visible!important;position:fixed!important;z-index:2147483647!important;top:max(10px,env(safe-area-inset-top))!important;right:max(10px,env(safe-area-inset-right))!important;width:42px!important;height:42px!important;border:1px solid #ffffff66!important;border-radius:50%!important;background:#07111bd9!important;color:white!important;font-size:22px!important;display:grid!important;place-items:center!important}
+#gameArea:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important}
+@media(max-width:600px){#gameArea.game-immersive{width:100vw!important}}
+
 /* Real illustrated covers for the home page and library */
 .cover{height:158px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 72% 20%,#ffffff24,transparent 35%),linear-gradient(135deg,var(--c1,#14506d),var(--c2,#211744));padding:0}.cover-emoji{font-size:58px;opacity:.45;text-shadow:0 5px 24px #000}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .3s ease}
@@ -910,9 +925,16 @@ function builtinDocument(kind,title){
 }
 function launchBuiltin(item){currentRom=item;go('player');$('playingTitle').textContent=item.name+' · FivePlay Originals';$('coreLabel').textContent='FivePlay mini-game engine';$('runStatus').textContent='Yuklanmoqda...';const frame=document.createElement('iframe');frame.title=item.name;frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.style.cssText='display:block;width:100%;height:100%;min-height:380px;border:0;background:#080d1b';frame.addEventListener('load',()=>{try{if(!frame.contentDocument||!frame.contentDocument.body||!frame.contentDocument.body.innerHTML.trim())throw Error('O‘yin oynasi bo‘sh');$('runStatus').textContent='Ishlayapti'}catch(err){$('runStatus').textContent='Xatolik';$('gameArea').innerHTML='<div class="empty"><div><h2>O‘yin oynasi ochilmadi</h2><p>Bu brauzer ichki o‘yin oynasini qo‘llamadi. Sahifani Chrome orqali ochib ko‘ring.</p></div></div>'}});frame.srcdoc=builtinDocument(item.kind,item.name);$('gameArea').replaceChildren(frame);$('playerHint').textContent='FivePlay o‘yini · Sensorli boshqaruv';enterGameFullscreen();}
 function enterGameFullscreen(){
- const area=$('gameArea');area.classList.add('game-immersive');
- try{if(area.requestFullscreen&&document.fullscreenElement!==area){const request=area.requestFullscreen({navigationUI:'hide'});if(request&&request.catch)request.catch(()=>{});}}catch(e){}
- try{if(screen.orientation&&screen.orientation.lock){const lock=screen.orientation.lock('landscape');if(lock&&lock.catch)lock.catch(()=>{});}}catch(e){}
+ const area=$('gameArea');if(!area)return;
+ area.classList.add('game-immersive');document.body.classList.add('fp-game-immersive');
+ let exit=$('fpImmersiveExit');
+ if(!exit){exit=document.createElement('button');exit.id='fpImmersiveExit';exit.type='button';exit.setAttribute('aria-label','To‘liq ekrandan chiqish');exit.textContent='×';area.appendChild(exit);exit.addEventListener('click',()=>{area.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});});}
+ try{
+  if(area.requestFullscreen&&document.fullscreenElement!==area){
+   const request=area.requestFullscreen({navigationUI:'hide'});
+   if(request&&request.then)request.then(()=>{try{screen.orientation?.lock?.('landscape')?.catch?.(()=>{});}catch(e){}}).catch(()=>{area.classList.add('game-immersive');document.body.classList.add('fp-game-immersive');});
+  }
+ }catch(e){area.classList.add('game-immersive');document.body.classList.add('fp-game-immersive');}
 }
 
 function launchLocal(item){currentRom=item;go('player');$('playingTitle').textContent=item.name;$('coreLabel').textContent='FivePlay · HTML5 / WebGL';$('runStatus').textContent='Yuklanmoqda...';const frame=document.createElement('iframe');frame.title=item.name;frame.allow='fullscreen; gamepad; autoplay; pointer-lock';frame.allowFullscreen=true;frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;background:#07111b';frame.src=item.path;frame.tabIndex=0;let loaded=false;const wait=setTimeout(()=>{if(!loaded){$('runStatus').textContent='Yuklanish cho‘zildi';$('playerHint').textContent='O‘yin sahifasi sekin javob bermoqda. Alohida oynada ochish tugmasi orqali sinab ko‘ring.'}},14000);frame.onload=()=>{loaded=true;clearTimeout(wait);let blank=false;try{const d=frame.contentDocument;blank=!!(d&&d.body&&!d.body.children.length)}catch(e){}$('runStatus').textContent=blank?'Bo‘sh sahifa':'Sahifa yuklandi';if(blank)$('playerHint').textContent='O‘yin bo‘sh sahifa qaytardi. Alohida oynada ochib ko‘ring.';applyFPSPreference(window.fpTargetFPS||60,false);try{frame.contentWindow.focus()}catch(e){}};frame.onerror=()=>{clearTimeout(wait);$('runStatus').textContent='Yuklashda xato';$('playerHint').textContent='O‘yin sahifasi yuklanmadi. Alohida oynada ochib ko‘ring.'};$('gameArea').replaceChildren(frame);$('playerHint').textContent='O‘yin FivePlay ichida yuklanmoqda. Agar ko‘rinmasa, “Alohida oynada” tugmasini bosing.';enterGameFullscreen();}
@@ -959,7 +981,7 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
 })();
 </script>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
-$('fullscreen').onclick=()=>{const el=$('gameArea');if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});el.classList.remove('game-immersive')}else if(el.requestFullscreen){el.requestFullscreen().then(()=>el.classList.add('game-immersive')).catch(()=>toast('Brauzer to‘liq ekranga ruxsat bermadi'))}else{el.classList.toggle('game-immersive');toast('Kengaytirilgan o‘yin rejimi')}};
+$('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
 $('blur').addEventListener('change',e=>document.documentElement.style.setProperty('--blur',e.target.value+'px'));
 $('clearLibrary').onclick=async()=>{if(!confirm('Barcha saqlangan o‘yinlarni kutubxonadan o‘chirasizmi?'))return;library=[];try{const d=await db();d.transaction('games','readwrite').objectStore('games').clear()}catch(e){}renderLibrary();toast('Kutubxona tozalandi')};
