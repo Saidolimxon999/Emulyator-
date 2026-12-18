@@ -1629,7 +1629,9 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
   const shelfCard=target.closest('#sShelf [data-rom]');
   if(shelfCard){
    e.preventDefault();e.stopImmediatePropagation();
-   try{fpStageSelected=shelfCard.dataset.rom;if(typeof fpStageSelect==='function')fpStageSelect();}catch(err){}
+   const selected=getGame(shelfCard.dataset.rom);
+   if(selected)startGame(selected);
+   else if(typeof toast==='function')toast('Bu o‘yin ma’lumoti topilmadi');
    return;
   }
   const launch=target.closest('#sLaunch');
