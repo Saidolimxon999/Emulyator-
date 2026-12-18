@@ -1205,6 +1205,7 @@ document.getElementById('stopGame')?.addEventListener('click',()=>{if(pending)se
 window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});const check=()=>reg.update().catch(()=>{});check();setInterval(check,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(pending)safeReload()}})}catch(e){console.warn('FivePlay update check unavailable',e)}});
 })();
 </script>
+<script id="fiveplay-github-status">
 /* Actual GitHub commit and Pages build status */
 (()=> {
  const out=document.querySelector('#fp-update-info span');if(!out)return;
@@ -1225,6 +1226,7 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
  }catch(e){set('GitHub: tekshirib bo‘lmadi · qayta urinib ko‘ring',false)}};
  check();setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 })();
+</script>
 </main></div><script id="fiveplay-entry-recovery">
 (()=> {
  const intro=document.getElementById('fp-intro');
@@ -1492,6 +1494,45 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
   const card=e.target.closest('[data-rom="fp-minecraft"]');if(!card)return;
   e.preventDefault();e.stopImmediatePropagation();
   if(typeof launchLocal==='function')launchLocal({id:'fp-minecraft',name:'Voxel Craft',path:'games/minecraft/index.html'});
+ },true);
+})();
+
+<script id="fiveplay-navigation-game-fallback">
+(()=>{
+ const app=document.querySelector('.app');
+ if(app){app.style.display='grid';app.style.visibility='visible'}
+ document.body.classList.remove('stage-on');
+ const stage=document.getElementById('stage');if(stage)stage.style.display='none';
+ ['fp-intro','intro','fp-boot','boot'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.display='none';el.remove()}});
+ function showPage(id){
+  const page=document.getElementById(id);if(!page)return;
+  if(typeof window.go==='function'){try{window.go(id)}catch(e){}}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ }
+ function findGame(id){
+  try{if(typeof premiumGames!=='undefined'){const x=premiumGames.find(g=>g.id===id);if(x)return x}}catch(e){}
+  try{if(typeof library!=='undefined'){const x=library.find(g=>g.id===id);if(x)return x}}catch(e){}
+  if(id==='fp-minecraft')return {id,name:'Voxel Craft',path:'games/minecraft/index.html'};
+  return null;
+ }
+ function play(item){
+  if(!item)return;
+  if(typeof window.launchLocal==='function'&&item.path){window.launchLocal(item);return}
+  showPage('player');
+  const area=document.getElementById('gameArea');if(!area)return;
+  const frame=document.createElement('iframe');frame.title=item.name||'FivePlay game';
+  frame.allow='fullscreen; autoplay; gamepad; pointer-lock';frame.allowFullscreen=true;
+  frame.style.cssText='display:block;width:100%;height:100%;min-height:360px;border:0;background:#050914';
+  frame.src=item.path||'about:blank';area.replaceChildren(frame);
+  const title=document.getElementById('playingTitle');if(title)title.textContent=item.name||'O‘yin';
+  const status=document.getElementById('runStatus');if(status)status.textContent='Yuklanmoqda…';
+ }
+ document.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-page]');
+  if(nav){const id=nav.dataset.page;if(document.getElementById(id)){e.preventDefault();e.stopImmediatePropagation();showPage(id)}return}
+  const card=e.target.closest('[data-rom]');
+  if(card){const item=findGame(card.dataset.rom);if(item){e.preventDefault();e.stopImmediatePropagation();play(item)}}
  },true);
 })();
 </script>
