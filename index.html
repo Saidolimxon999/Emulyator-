@@ -919,26 +919,7 @@ function launchLocal(item){currentRom=item;go('player');$('playingTitle').textCo
 function launchInfo(item){return launchLocal(item);}
 function launchWasm(item){return launchLocal(item);}
 async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sys||!sys.ok){toast('Bu platforma brauzerda mavjud emas');return}if(!item.blob){toast('O‘yin fayli topilmadi. Faylni qayta qo‘shing.');return}currentRom=item;go('player');$('playingTitle').textContent=item.name+' · '+item.platform;$('coreLabel').textContent=item.platform+' Emulator Core';$('runStatus').textContent='Yuklanmoqda...';if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');area.innerHTML='';const frame=document.createElement('iframe');frame.title='FivePlay game emulator';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals');frame.style.cssText='width:100%;height:100%;border:0;background:#050914';area.appendChild(frame);currentBlobUrl=URL.createObjectURL(item.blob);const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#050914;overflow:hidden}#game{min-height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_gameUrl='+JSON.stringify(currentBlobUrl)+';window.EJS_core='+JSON.stringify(item.core)+';window.EJS_gameName='+JSON.stringify(item.name)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.addEventListener("error",function(e){parent.postMessage({type:"fiveplay-error",message:e.message||"Emulyator xatosi"},"*")});var s=document.createElement("script");s.src="https://cdn.emulatorjs.org/stable/data/loader.js";s.onload=function(){parent.postMessage({type:"fiveplay-loader-loaded"},"*")};s.onerror=function(){parent.postMessage({type:"fiveplay-error",message:"EmulatorJS loader yuklanmadi"},"*")};document.body.appendChild(s);<\/script>
-<script id="fiveplay-minecraft-home">
-(()=> {
- const card = document.createElement('article');
- card.className='game glass';
- card.dataset.rom='fp-minecraft';
- card.style.cssText='--c1:#367d4a;--c2:#142b38;cursor:pointer';
- card.innerHTML='<div class="cover" style="background:radial-gradient(circle at 50% 20%,#a5e87a,transparent 42%),linear-gradient(135deg,#367d4a,#142b38)"><div class="cover-emoji">⛏️</div><span class="cover-label">MINECRAFT WORLD</span></div><div class="gameinfo"><b>MINECRAFT WORLD</b><small>3D voxel sandbox · Creative · Telefon + PC</small></div>';
- const shelf=document.getElementById('recentCards');
- if(shelf && !shelf.querySelector('[data-rom="fp-minecraft"]')) shelf.prepend(card);
- document.addEventListener('click',e=>{
-  const hit=e.target.closest('[data-rom="fp-minecraft"]');
-  if(!hit)return;
-  e.preventDefault();e.stopImmediatePropagation();
-  const item={id:'fp-minecraft',name:'Voxel Craft',path:'games/minecraft/index.html'};
-  if(typeof launchLocal==='function')launchLocal(item);
-  else {const player=document.getElementById('player');if(player&&typeof go==='function')go('player')}
- },true);
- document.documentElement.dataset.fpMinecraft='added';
-})();
-</script>
+
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});el.classList.remove('game-immersive')}else if(el.requestFullscreen){el.requestFullscreen().then(()=>el.classList.add('game-immersive')).catch(()=>toast('Brauzer to‘liq ekranga ruxsat bermadi'))}else{el.classList.toggle('game-immersive');toast('Kengaytirilgan o‘yin rejimi')}};
 $('search').addEventListener('input',renderLibrary);
@@ -1494,4 +1475,24 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(openHome,2800),{once:true});
  else setTimeout(openHome,2800);
 })();
-</script></body></html>
+</script>
+<script id="fiveplay-minecraft-home-fixed">
+(()=> {
+ function addCard(){
+  const shelf=document.getElementById('recentCards');
+  if(!shelf || shelf.querySelector('[data-rom="fp-minecraft"]')) return;
+  const card=document.createElement('article');
+  card.className='game glass';card.dataset.rom='fp-minecraft';
+  card.style.cssText='--c1:#367d4a;--c2:#142b38;cursor:pointer';
+  card.innerHTML='<div class="cover" style="background:linear-gradient(145deg,#8fce65,#28533a 55%,#142b38)"><div class="cover-emoji">⛏️</div><span class="cover-label">MINECRAFT WORLD</span></div><div class="gameinfo"><b>MINECRAFT WORLD</b><small>3D voxel sandbox · Creative · Telefon + PC</small></div>';
+  shelf.prepend(card);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addCard,{once:true});else addCard();
+ document.addEventListener('click',e=>{
+  const card=e.target.closest('[data-rom="fp-minecraft"]');if(!card)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(typeof launchLocal==='function')launchLocal({id:'fp-minecraft',name:'Voxel Craft',path:'games/minecraft/index.html'});
+ },true);
+})();
+</script>
+</body></html>
