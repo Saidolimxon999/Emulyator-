@@ -872,11 +872,16 @@ function builtinDocument(kind,title){
  window.fpSetIslandPadMode=setMode;
  if(window.fpPendingGameMode)setMode(window.fpPendingGameMode==='island');
  window.fpCurrentGameMode='generic';
+ try{const islandGame=premiumGames.find(g=>g.id==='fp-island');if(islandGame){islandGame.size='3D · TV joystick + kamera';if(typeof renderLibrary==='function')renderLibrary()}}catch(e){}
  const originalLaunch=window.launchLocal;
  if(typeof originalLaunch==='function'){
   window.launchLocal=function(item){
    window.fpCurrentGameMode=item&&item.id==='fp-island'?'island':'generic';
    const result=originalLaunch.apply(this,arguments);
+   if(item&&item.id==='fp-island'){
+    const hint=document.getElementById('playerHint');
+    if(hint)hint.textContent='ISLAND: TV ekranida sahnani bir marta bosing. Telefon pultidagi kamera maydonini surib qarashni boshqaring.';
+   }
    if(remoteConn&&remoteConn.open)remoteConn.send({type:'game-mode',game:window.fpCurrentGameMode});
    return result;
   };
