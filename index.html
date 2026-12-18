@@ -1623,33 +1623,25 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
   return null;
  }
  function startGame(g){
-  if(!g)return;
+  if(!g){if(typeof toast==='function')toast('O‘yin topilmadi');return;}
+  /* Always use the site's original local-game loader: it sets player state,
+     iframe permissions, loading feedback and fullscreen in one place. */
   if(g.blob&&typeof window.launch==='function'){window.launch(g);return;}
+  if(g.path&&typeof window.launchLocal==='function'){window.launchLocal(g);return;}
   const source=g.path||g.url;
   if(!source){if(typeof toast==='function')toast('Bu o‘yin uchun manzil topilmadi');return;}
-  /* Open the player directly; avoid older overlapping launch handlers. */
-  document.body.classList.remove('stage-on');
-  const stage=$('stage');if(stage)stage.style.display='none';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='player'));
-  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='player'));
-  window.scrollTo(0,0);
-  const area=$('gameArea');if(!area){if(typeof toast==='function')toast('O‘yin oynasi topilmadi');return;}
-  area.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');
+  const area=$('gameArea');
+  if(!area){if(typeof toast==='function')toast('O‘yin oynasi topilmadi');return;}
+  openPage('player');
   const frame=document.createElement('iframe');
   frame.title=g.name||'FivePlay game';
   frame.setAttribute('allow','fullscreen; autoplay; gamepad; pointer-lock');
   frame.setAttribute('allowfullscreen','');frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.style.cssText='display:block;position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;background:#050914';
-  let settled=false;
-  const timer=setTimeout(()=>{if(!settled&&$('runStatus'))$('runStatus').textContent='Yuklanish cho‘zildi — internetni tekshiring';},16000);
-  frame.addEventListener('load',()=>{settled=true;clearTimeout(timer);if($('runStatus'))$('runStatus').textContent='Sahifa yuklandi';});
-  frame.addEventListener('error',()=>{settled=true;clearTimeout(timer);if($('runStatus'))$('runStatus').textContent='O‘yin fayli yuklanmadi';if($('playerHint'))$('playerHint').textContent='O‘yin manzili yoki hostingda xatolik bor.';});
-  area.replaceChildren(frame);
+  frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#050914';
   if($('playingTitle'))$('playingTitle').textContent=g.name||'O‘yin';
   if($('runStatus'))$('runStatus').textContent='Yuklanmoqda…';
-  if($('playerHint'))$('playerHint').textContent='O‘yin FivePlay ichida ochilmoqda…';
-  try{frame.src=new URL(source,document.baseURI).href;}catch(err){frame.src=source;}
+  area.replaceChildren(frame);
+  frame.src=new URL(source,document.baseURI).href;
   if(typeof window.enterGameFullscreen==='function')window.enterGameFullscreen();
  }
  let fivePlayPointerLaunchedAt=0;
