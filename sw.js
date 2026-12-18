@@ -1,5 +1,5 @@
 const CACHE_PREFIX='fiveplay-shell-';
-const CACHE_NAME=CACHE_PREFIX+'v20261217-2';
+const CACHE_NAME=CACHE_PREFIX+'v20261218-1';
 const SHELL=['./','./index.html','./manifest.webmanifest','./assets/fiveplay-icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
