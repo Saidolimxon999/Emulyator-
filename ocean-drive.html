@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101b">
+<title>FivePlay · Open World</title>
+<style>
+:root{color-scheme:dark;--bg:#07101b;--line:#67dfff55;--cyan:#82eaff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{display:flex;flex-direction:column}
+.top{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:10px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:#091827;border-bottom:1px solid var(--line);z-index:2}
+.brand{font-weight:900;letter-spacing:1.5px;color:#e9fbff;font-size:13px;white-space:nowrap}
+.tag{font-size:11px;color:#a8c7d5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+button,a.action{border:1px solid var(--line);background:#102b40;color:#eafaff;border-radius:10px;padding:8px 11px;font-weight:750;font-size:12px;text-decoration:none;white-space:nowrap}
+button:active,a.action:active{transform:scale(.97);background:#17415a}
+main{position:relative;flex:1;min-height:0;background:#030811}
+iframe{display:block;width:100%;height:100%;border:0;background:#030811}
+.note{position:absolute;left:10px;bottom:10px;max-width:min(420px,calc(100% - 20px));padding:7px 10px;border:1px solid #8ceaff44;border-radius:9px;background:#061321c9;color:#d5edf5;font-size:10px;pointer-events:none;opacity:.82}
+@media(max-width:560px){.top{height:46px;flex-basis:46px;gap:6px}.brand{font-size:11px}.tag{font-size:9px}button,a.action{font-size:10px;padding:7px 8px}.note{font-size:9px;bottom:calc(8px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">FIVEPLAY / OPEN WORLD</div>
+ <div class="tag">Tayyor 3D loyiha · original sahna</div>
+ <button id="full" type="button">⛶ To‘liq ekran</button>
+ <a class="action" href="https://starknightt.github.io/ocean-drive/" target="_blank" rel="noopener noreferrer">Alohida ochish ↗</a>
+</header>
+<main>
+ <iframe id="game" src="https://starknightt.github.io/ocean-drive/" title="Ocean Drive — Three.js open-world game" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ <div class="note">Asl loyiha: StarKnightt/ocean-drive · MIT License. O‘yinni boshlash uchun o‘yin ichidagi Start ekraniga teging.</div>
+</main>
+<script>
+const frame=document.getElementById('game');
+document.getElementById('full').addEventListener('click',async()=>{try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen();}catch(e){window.open('https://starknightt.github.io/ocean-drive/','_blank','noopener');}});
+</script>
+</body>
+</html>
