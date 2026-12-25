@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b16"><meta name="fiveplay-build" content="fp-hide-bottom-debug-v2"><title>FivePlay — Universal Game Hub</title>
+<meta name="theme-color" content="#080b16"><meta name="fiveplay-build" content="fp-multiplayer-rooms-v1"><title>FivePlay — Universal Game Hub</title>
 <link rel="icon" type="image/svg+xml" href="./assets/fiveplay-icon.svg">
 <link rel="apple-touch-icon" href="./assets/fiveplay-icon.svg">
 <style>
@@ -824,8 +824,8 @@ body .raw-source, body .script-output {
  <div class="row" style="flex-wrap:wrap"><input id="friendNick" class="field" maxlength="18" placeholder="Taxallusingiz" style="flex:1;min-width:170px"><button class="primary" id="createFriendRoom">Xona yaratish</button></div>
  <div class="row" style="flex-wrap:wrap;margin-top:10px"><input id="friendSearchName" class="field" maxlength="18" placeholder="Do‘st taxallusini qidiring" style="flex:1;min-width:170px"><button class="btn" id="searchFriendRooms">Qidirish</button></div>
  <div id="friendResults" class="muted" style="margin-top:12px">Qidiruv hali bajarilmadi.</div>
- <div id="friendInvite" style="display:none;margin-top:14px"><div class="row" style="align-items:center;flex-wrap:wrap"><div id="friendQr"></div><div><div class="eyebrow">XONA KODI</div><b id="friendRoomCode">—</b><p class="muted" id="friendRoomStatus">Xona tayyorlanmoqda…</p><button class="btn" id="copyFriendCode">Kodni nusxalash</button></div></div></div>
- <p class="muted" style="font-size:12px;margin-top:12px">Eslatma: bu funksiya do‘stlarni ulash va xona taklifini almashish uchun. Birgalikda o‘ynash uchun o‘yinning o‘zi multiplayer rejimini qo‘llashi kerak.</p>
+ <div id="friendInvite" style="display:none;margin-top:14px"><div class="row" style="align-items:center;flex-wrap:wrap"><div id="friendQr"></div><div><div class="eyebrow">XONA KODI</div><b id="friendRoomCode">—</b><p class="muted" id="friendRoomStatus">Xona tayyorlanmoqda…</p><button class="btn" id="copyFriendCode">Kodni nusxalash</button></div></div><div style="margin-top:12px"><b>👥 Xonadagi o‘yinchilar</b><div id="friendPlayers" style="margin-top:7px"></div></div></div>
+ <p class="muted" style="font-size:12px;margin-top:12px">Xona 8 kishigacha ulanish va mezbon o‘yiniga boshqaruv yuborishni qo‘llaydi. O‘yinda har bir o‘yinchini alohida ko‘rsatish uchun o‘yin ichida multiplayer integratsiyasi ham talab qilinadi.</p>
 </div>
 </section>
 <section id="systems" class="page"><div class="eyebrow">SUPPORTED SYSTEMS</div><h1>Platformalar</h1><p class="muted">Brauzer emulyatsiyasi qurilma kuchi va o‘yin formatiga bog‘liq.</p><div class="platforms" id="allPlatforms"></div><div class="panel glass" style="margin-top:15px"><b>Nega ayrim platformalar mavjud emas?</b><p class="muted">PS2, PS3, PS4, Xbox 360, Xbox One va 3DS kabi tizimlar uchun ushbu brauzer emulyatori mos emas yoki barqaror ishlash kafolati yo‘q. Ularni “qo‘llab-quvvatlaydi” deb ko‘rsatmaymiz. Keyinchalik alohida, ishonchli emulyator yoki PC streaming integratsiyasi kerak bo‘ladi.</p></div></section>
@@ -1504,91 +1504,128 @@ function startPhone(id){
 }
 function showDeviceMode(mode){$('deviceModePicker').style.display='none';$('tvModePanel').style.display=mode==='tv'?'block':'none';$('phoneModePanel').style.display=mode==='phone'?'block':'none';if(mode==='phone')$('manualPeerId').focus()}$('selectTvMode').onclick=()=>showDeviceMode('tv');$('selectPhoneMode').onclick=()=>showDeviceMode('phone');$('backToModesTv').onclick=()=>{$('tvModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('backToModesPhone').onclick=()=>{$('phoneModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('hostMode').onclick=startHost;$('manualConnect').onclick=()=>startPhone($('manualPeerId').value);$('manualPeerId').addEventListener('keydown',e=>{if(e.key==='Enter')startPhone(e.target.value)});
 let friendPeer=null, friendConn=null, friendRoomId='';
+const friendConnections=new Map(), friendPlayers=new Map();
+let friendIsHost=false, friendLocalName='Mehmon';
 function friendSlug(value){
  const raw=String(value||'').trim().toLowerCase();
- return raw.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,14);
+ return raw.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,14);
+}
+function friendEmit(detail){
+ const event=new CustomEvent('fiveplay:multiplayer',{detail});
+ window.dispatchEvent(event);
+ const frame=$('gameArea')?.querySelector('iframe');
+ try{frame?.contentWindow?.postMessage({type:'fiveplay-multiplayer',detail},'*')}catch(e){}
+}
+function friendRenderPlayers(){
+ const list=$('friendPlayers'); if(!list)return;
+ const rows=[{id:'host',name:friendIsHost?friendLocalName:'Mezbon',host:true},...Array.from(friendPlayers.entries()).map(([id,p])=>({id,name:p.name||'Mehmon',host:false}))];
+ list.innerHTML=rows.map(p=>'<div class="row" style="justify-content:space-between;padding:7px 9px;margin:5px 0;border:1px solid #ffffff22;border-radius:9px"><span>'+String(p.name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span><small class="muted">'+(p.host?'Mezbon':'Ulandi ✓')+'</small></div>').join('');
+ $('friendRoomStatus').textContent='Xonada '+rows.length+' kishi';
+}
+function friendBroadcast(data,except){
+ friendConnections.forEach((c,id)=>{if(id!==except&&c.open)try{c.send(data)}catch(e){}});
+}
+function friendRoomMessage(connection,data){
+ if(!data||typeof data!=='object')return;
+ if(friendIsHost){
+  if(data.type==='hello'){
+   friendPlayers.set(connection.peer,{name:String(data.nickname||'Mehmon').slice(0,18)});
+   connection.send({type:'room-state',host:friendLocalName,players:Array.from(friendPlayers.entries()).map(([id,p])=>({id,name:p.name})),game:currentRom?.name||''});
+   friendBroadcast({type:'players',players:Array.from(friendPlayers.entries()).map(([id,p])=>({id,name:p.name}))},connection.peer);
+   friendRenderPlayers(); friendEmit({type:'player-joined',player:friendPlayers.get(connection.peer),players:Array.from(friendPlayers.values())});
+   return;
+  }
+  if(data.type==='key'){dispatchGameKey(data);friendBroadcast({type:'remote-key',key:data.key,action:data.action,from:connection.peer},connection.peer);return}
+  if(data.type==='rain'){setRainEffect(!!data.enabled);friendBroadcast(data,connection.peer);return}
+  if(data.type==='fps'){applyFPSPreference(data.fps,false);friendBroadcast(data,connection.peer);return}
+  if(data.type==='game-event'){friendEmit({type:'game-event',payload:data.payload,from:connection.peer});friendBroadcast(data,connection.peer);return}
+ }else{
+  if(data.type==='room-state'||data.type==='players'){friendPlayers.clear();(data.players||[]).forEach(p=>friendPlayers.set(p.id,{name:p.name}));friendRenderPlayers();friendEmit({type:'players',players:data.players||[]});return}
+  if(data.type==='remote-key'){dispatchGameKey({type:'key',key:data.key,action:data.action});return}
+  if(data.type==='game-event'){friendEmit({type:'game-event',payload:data.payload,from:data.from});return}
+  if(data.type==='key'){dispatchGameKey(data);return}
+  if(data.type==='rain'){setRainEffect(!!data.enabled);return}
+  if(data.type==='fps'){applyFPSPreference(data.fps,false);return}
+ }
 }
 function closeFriendPeer(){
+ friendConnections.forEach(c=>{try{c.close()}catch(e){}});
+ friendConnections.clear(); friendPlayers.clear();
  try{if(friendConn)friendConn.close()}catch(e){}
  try{if(friendPeer)friendPeer.destroy()}catch(e){}
- friendConn=null;friendPeer=null;
+ friendConn=null;friendPeer=null;friendIsHost=false;friendRenderPlayers();
 }
 function createFriendRoom(){
  const nickname=$('friendNick').value.trim(), slug=friendSlug(nickname);
  if(!slug){toast('Avval taxallus kiriting');return}
  if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}
- closeFriendPeer();
+ closeFriendPeer(); friendLocalName=nickname.slice(0,18); friendIsHost=true;
  const id='fp-'+slug+'-'+Math.random().toString(36).slice(2,6);
- friendPeer=new Peer(id,{debug:1}); friendRoomId=id;
+ friendPeer=new Peer(id,{debug:0}); friendRoomId=id;
  friendPeer.on('open',pid=>{
-  const invite=location.href.split('#')[0].split('?')[0]+'?friend='+encodeURIComponent(pid);
+  const invite=location.href.split('#')[0].split('?')[0]+'?fiveplay-friend='+encodeURIComponent(pid);
   $('friendRoomCode').textContent=pid;
   $('friendQr').innerHTML='<img alt="Do‘st taklif QR" style="width:132px;height:132px;background:white;padding:5px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(invite)+'">';
   $('friendInvite').style.display='block';
-  $('friendRoomStatus').textContent=nickname+' xonasi ochiq · do‘st kutilmoqda';
-  $('friendResults').textContent='Xona yaratildi. Do‘stingiz taxallus orqali qidirishi yoki QR-kodni skanerlashi mumkin.';
+  $('friendRoomStatus').textContent=nickname+' xonasi ochiq · do‘stlar kutilmoqda';
+  $('friendResults').textContent='Xona yaratildi. QR-kod yoki xona kodi orqali 7 tagacha do‘st taklif qiling.';
+  friendRenderPlayers();
  });
  friendPeer.on('connection',connection=>{
-  friendConn=connection;
-  connection.on('open',()=>{$('friendRoomStatus').textContent='Do‘st ulandi: '+(connection.metadata?.nickname||'mehmon')});
-  connection.on('data',data=>{if(data&&data.type==='key')dispatchGameKey(data);if(data&&data.type==='rain')setRainEffect(!!data.enabled);if(data&&data.type==='fps')applyFPSPreference(data.fps,false)}); connection.on('close',()=>{$('friendRoomStatus').textContent='Do‘st uzildi'});
+  if(friendConnections.size>=7){connection.on('open',()=>connection.send({type:'room-full'}));setTimeout(()=>{try{connection.close()}catch(e){}},500);return}
+  friendConnections.set(connection.peer,connection);
+  connection.on('open',()=>{connection.send({type:'room-state',host:friendLocalName,players:Array.from(friendPlayers.entries()).map(([id,p])=>({id,name:p.name}))});friendRenderPlayers()});
+  connection.on('data',data=>friendRoomMessage(connection,data));
+  connection.on('close',()=>{friendConnections.delete(connection.peer);friendPlayers.delete(connection.peer);friendBroadcast({type:'players',players:Array.from(friendPlayers.entries()).map(([id,p])=>({id,name:p.name}))});friendRenderPlayers();friendEmit({type:'player-left',id:connection.peer})});
+  connection.on('error',()=>{friendConnections.delete(connection.peer);friendPlayers.delete(connection.peer);friendRenderPlayers()});
  });
- friendPeer.on('error',error=>{ $('friendRoomStatus').textContent='Ulanish xatosi: '+error.type; });
+ friendPeer.on('error',error=>{$('friendRoomStatus').textContent='Ulanish xatosi: '+error.type});
 }
 function searchFriendRooms(){
  const slug=friendSlug($('friendSearchName').value);
  if(!slug){toast('Qidirish uchun taxallus kiriting');return}
  if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}
- const temp=new Peer(undefined,{debug:0});
- $('friendResults').textContent='Xonalar qidirilmoqda…';
- temp.on('open',()=>{
-  temp.listAllPeers(ids=>{
-   const matches=(ids||[]).filter(id=>id.indexOf('fp-'+slug+'-')===0);
-   if(matches.length){
-    $('friendResults').innerHTML=matches.map(id=>'<div class="row" style="justify-content:space-between;margin:7px 0;padding:9px;border:1px solid #ffffff22;border-radius:10px"><span>'+id+'</span><button class="primary" data-friend-join="'+id+'">Ulanish</button></div>').join('');
-   }else{$('friendResults').textContent='Bu taxallus bo‘yicha ochiq xona topilmadi.'}
-   temp.destroy();
-  });
- });
- temp.on('error',()=>{ $('friendResults').textContent='Qidiruv serveri javob bermadi.'; try{temp.destroy()}catch(e){} });
+ const temp=new Peer(undefined,{debug:0}); $('friendResults').textContent='Xonalar qidirilmoqda…';
+ temp.on('open',()=>temp.listAllPeers(ids=>{
+  const matches=(ids||[]).filter(id=>id.indexOf('fp-'+slug+'-')===0);
+  $('friendResults').innerHTML=matches.length?matches.map(id=>'<div class="row" style="justify-content:space-between;margin:7px 0;padding:9px;border:1px solid #ffffff22;border-radius:10px"><span>'+id+'</span><button class="primary" data-friend-join="'+id+'">Ulanish</button></div>').join(''):'Bu taxallus bo‘yicha ochiq xona topilmadi.';
+  temp.destroy();
+ }));
+ temp.on('error',()=>{$('friendResults').textContent='Qidiruv serveri javob bermadi.';try{temp.destroy()}catch(e){}});
 }
 function joinFriendRoom(id){
  if(!window.Peer)return;
- closeFriendPeer();
- friendPeer=new Peer(undefined,{debug:1});
+ closeFriendPeer(); friendIsHost=false; friendLocalName=($('friendNick').value.trim()||'Mehmon').slice(0,18);
+ friendPeer=new Peer(undefined,{debug:0});
  friendPeer.on('open',()=>{
-  friendConn=friendPeer.connect(id,{reliable:true,metadata:{nickname:$('friendNick').value.trim()||'Mehmon'}});
-  friendConn.on('open',()=>{showDeviceMode('phone');$('controllerPanel').style.display='block';$('friendResults').textContent='Xonaga ulandingiz. Masofaviy pult orqali mezbon ekranidagi o‘yinni boshqarishingiz mumkin.'});
-  friendConn.on('close',()=>{$('friendResults').textContent='Xona aloqasi uzildi.'});
+  friendConn=friendPeer.connect(id,{reliable:true,serialization:'json',metadata:{nickname:friendLocalName}});
+  friendConn.on('open',()=>{
+   friendConnections.set(id,friendConn); showDeviceMode('phone');$('controllerPanel').style.display='block';
+   friendConn.send({type:'hello',nickname:friendLocalName});
+   $('friendResults').textContent='Xonaga ulandingiz. O‘yin mezbon ekranida ishlaydi; boshqaruv va xonadagi holat ulashiladi.';
+   friendRenderPlayers();
+  });
+  friendConn.on('data',data=>{if(data&&data.type==='room-full'){toast('Xona to‘la');return}friendRoomMessage(friendConn,data)});
+  friendConn.on('close',()=>{$('friendResults').textContent='Xona aloqasi uzildi.';friendConnections.clear();friendPlayers.clear();friendRenderPlayers()});
  });
  friendPeer.on('error',()=>toast('Do‘st xonasiga ulanib bo‘lmadi'));
 }
 $('createFriendRoom').addEventListener('click',createFriendRoom);
 $('searchFriendRooms').addEventListener('click',searchFriendRooms);
-$('friendResults').addEventListener('click',event=>{
- const button=event.target.closest('[data-friend-join]');
- if(button)joinFriendRoom(button.dataset.friendJoin);
-});
-$('copyFriendCode').addEventListener('click',()=>{
- if(friendRoomId&&navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(friendRoomId).then(()=>toast('Xona kodi nusxalandi')).catch(()=>toast('Kodni qo‘lda nusxalang'));
- }
-});
+$('friendResults').addEventListener('click',event=>{const button=event.target.closest('[data-friend-join]');if(button)joinFriendRoom(button.dataset.friendJoin)});
+$('copyFriendCode').addEventListener('click',()=>{if(friendRoomId&&navigator.clipboard?.writeText)navigator.clipboard.writeText(friendRoomId).then(()=>toast('Xona kodi nusxalandi')).catch(()=>toast('Kodni qo‘lda nusxalang'))});
 const inviteParams=new URLSearchParams(location.search);
-const friendInviteId=inviteParams.get('fiveplay-friend');
+const friendInviteId=inviteParams.get('fiveplay-friend')||inviteParams.get('friend');
 const controllerInviteId=inviteParams.get('fiveplay-pad');
-if(friendInviteId){
- go('connect');
- $('friendInvite').style.display='block';
- $('friendRoomCode').textContent=friendInviteId;
- $('friendRoomStatus').textContent='Taklif havolasi orqali xonaga ulanmoqda…';
- joinFriendRoom(friendInviteId);
-}else if(controllerInviteId){
- go('connect');
- showDeviceMode('phone');
- startPhone(controllerInviteId);
-}
-
+if(friendInviteId){go('connect');$('friendInvite').style.display='block';$('friendRoomCode').textContent=friendInviteId;$('friendRoomStatus').textContent='Taklif havolasi orqali xonaga ulanmoqda…';joinFriendRoom(friendInviteId)}
+else if(controllerInviteId){go('connect');showDeviceMode('phone');startPhone(controllerInviteId)}
+window.FivePlayMultiplayer={
+ get isHost(){return friendIsHost},
+ get roomId(){return friendRoomId},
+ get players(){return Array.from(friendPlayers.values())},
+ send(payload){if(!payload||typeof payload!=='object')return false;friendBroadcast({type:'game-event',payload});friendEmit({type:'game-event',payload,local:true});return true},
+ on(callback){if(typeof callback!=='function')return()=>{};const handler=e=>callback(e.detail);window.addEventListener('fiveplay:multiplayer',handler);return()=>window.removeEventListener('fiveplay:multiplayer',handler)}
+};
 setupPad();loadIndividualLayout();
 // Ordinary visits always open Home; only explicit new QR parameters enter pairing.
 if(!controllerInviteId && !friendInviteId){
