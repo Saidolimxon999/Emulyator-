@@ -1536,6 +1536,7 @@ function friendRoomMessage(connection,data){
    return;
   }
   if(data.type==='key'){dispatchGameKey(data);friendBroadcast({type:'remote-key',key:data.key,action:data.action,from:connection.peer},connection.peer);return}
+  if(data.type==='game-event'){friendEmit({type:'game-event',payload:data.payload,from:connection.peer});friendBroadcast(data,connection.peer);return}
   if(data.type==='rain'){setRainEffect(!!data.enabled);friendBroadcast(data,connection.peer);return}
   if(data.type==='fps'){applyFPSPreference(data.fps,false);friendBroadcast(data,connection.peer);return}
   if(data.type==='game-event'){friendEmit({type:'game-event',payload:data.payload,from:connection.peer});friendBroadcast(data,connection.peer);return}
