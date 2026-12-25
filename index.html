@@ -751,20 +751,34 @@ main,.page,.panel,.glass{min-width:0}
     <span style="background:#071322bb;border:1px solid #5de8ff66;border-radius:10px;padding:8px">NEON DISTRICT · <span id="fpCityMode">PIYODA</span></span>
     <span style="background:#071322bb;border:1px solid #5de8ff66;border-radius:10px;padding:8px" id="fpCityStats">NPC 60 · AUTO 36</span>
    </div>
-   <div id="fpCityControls" style="position:absolute;inset:auto 12px 12px;display:flex;justify-content:space-between;align-items:end;gap:8px;pointer-events:none">
-    <div style="display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:5px;pointer-events:auto">
-     <span></span><button data-city-move="forward" aria-label="Oldinga" style="grid-column:2">▲</button>
-     <button data-city-move="left">◀</button><button data-city-move="back">▼</button><button data-city-move="right">▶</button>
+   <div id="fpCityControls" style="position:absolute;inset:0;pointer-events:none;color:white">
+    <div class="fp-stick-area" id="fpLeftArea" style="position:absolute;left:14px;bottom:18px;pointer-events:auto">
+     <div class="fp-stick" id="fpLeftStick"><div class="fp-stick-knob" id="fpLeftKnob"></div></div><small>HARAKAT</small>
     </div>
-    <div style="display:flex;flex-direction:column;gap:7px;pointer-events:auto;align-items:end">
-     <button id="fpCityEnter" style="padding:12px 15px;background:#12354ddd;border:1px solid #62eaff;border-radius:12px;color:white;font-weight:800">🚘 Mashinaga chiqish</button>
-     <div style="display:flex;gap:7px"><button data-city-move="brake">TORMOZ</button><button data-city-move="gas">GAZ</button></div>
+    <div class="fp-stick-area" id="fpRightArea" style="position:absolute;right:14px;bottom:18px;pointer-events:auto">
+     <div class="fp-stick" id="fpRightStick"><div class="fp-stick-knob" id="fpRightKnob"></div></div><small>KAMERA</small>
     </div>
+    <div class="fp-face-buttons" style="position:absolute;right:18px;bottom:155px;pointer-events:auto">
+     <button class="fp-face fp-triangle" id="fpCityEnter" aria-label="Mashina yoki undan tushish">△</button>
+     <button class="fp-face fp-square" id="fpCityBrake" aria-label="Tormoz">□</button>
+     <button class="fp-face fp-cross" id="fpCityGas" aria-label="Gaz">×</button>
+     <button class="fp-face fp-circle" id="fpCityAction" aria-label="Harakat">○</button>
+    </div>
+    <div style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:10px;letter-spacing:1px;color:#d8f7ff99;text-shadow:0 1px 5px #000">DUAL ANALOG · TOUCH GAMEPAD</div>
    </div>
    <style>
-    #fpCityControls button{min-width:44px;min-height:42px;border:1px solid #7cecff88;border-radius:12px;background:#07182cdd;color:#f3fbff;font-weight:800;touch-action:none;box-shadow:0 3px 12px #0008}
-    #fpCityControls button:active{background:#176080}
-    @media(max-width:520px){#fpCityWrap{height:68vh!important;min-height:420px!important}#fpCityControls button{font-size:12px}}
+    #fpCityControls .fp-stick-area{display:flex;flex-direction:column;align-items:center;gap:5px}
+    #fpCityControls .fp-stick-area small{font:700 9px system-ui;letter-spacing:1px;color:#d5f6ffb8;text-shadow:0 1px 4px #000}
+    #fpCityControls .fp-stick{width:112px;height:112px;border-radius:50%;border:2px solid #8deeff99;background:radial-gradient(circle at 35% 25%,#244b65dd,#071321eF 72%);box-shadow:inset 0 0 18px #36cfff44,0 4px 18px #0009;display:grid;place-items:center;touch-action:none}
+    #fpCityControls .fp-stick-knob{width:48px;height:48px;border-radius:50%;border:2px solid #a9f3ff;background:linear-gradient(145deg,#3d7895,#10283c);box-shadow:0 3px 12px #000b;transform:translate(0px,0px);pointer-events:none}
+    #fpCityControls .fp-face-buttons{width:132px;height:132px}
+    #fpCityControls .fp-face{position:absolute;width:43px;height:43px;border-radius:50%;border:1px solid #8deeffaa;background:linear-gradient(145deg,#1b3b55ee,#071321ee);color:#eaffff;font-size:21px;font-weight:800;box-shadow:0 3px 12px #000a;touch-action:none}
+    #fpCityControls .fp-triangle{left:44px;top:0;color:#7fffd4}
+    #fpCityControls .fp-square{left:0;top:44px;color:#ff8ae5}
+    #fpCityControls .fp-cross{left:44px;top:88px;color:#65dfff}
+    #fpCityControls .fp-circle{left:88px;top:44px;color:#ff8a9f}
+    #fpCityControls .fp-face:active{filter:brightness(1.5);transform:scale(.94)}
+    @media(max-width:520px){#fpCityWrap{height:68vh!important;min-height:420px!important}#fpCityControls .fp-stick{width:94px;height:94px}#fpCityControls .fp-stick-knob{width:42px;height:42px}#fpCityControls .fp-face-buttons{transform:scale(.86);transform-origin:bottom right;right:6px!important;bottom:145px!important}}
    </style>
    <div id="fpCityLoading" style="position:absolute;inset:0;display:grid;place-items:center;background:#050b17cc;color:#dff8ff;font-weight:800">3D shahar tayyorlanmoqda…</div>
   </div>
@@ -1387,7 +1401,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const cars=[],carMats=[0x14b9d2,0xe344a7,0x8a75ff,0xe7a84c,0x9ed5e5].map(c=>new THREE.MeshStandardMaterial({color:c,metalness:.55,roughness:.35,emissive:c,emissiveIntensity:.16}));
  for(let i=0;i<36;i++){const g=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(2.0,.72,3.8),carMats[i%carMats.length]);shell.position.y=.72;g.add(shell);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.65,1.7),new THREE.MeshStandardMaterial({color:0x18263a,metalness:.6,roughness:.2}));cabin.position.set(0,1.35,-.15);g.add(cabin);const lightMat=new THREE.MeshBasicMaterial({color:0x4deaff});for(const x of [-.65,.65]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.35,.15,.08),lightMat);lamp.position.set(x,.72,1.94);g.add(lamp);}const lane=(i%4)*12-18;g.position.set(-105+(i*17)%210,.0,lane);g.rotation.y=(i%2)?Math.PI/2:0;g.userData={lane,speed:3+(i%6)*.45,axis:(i%2),dir:(i%3===0?-1:1)};scene.add(g);cars.push(g);}
  const player=makePerson(new THREE.MeshStandardMaterial({color:0xf7f7ff,emissive:0x183a65,emissiveIntensity:.4}));player.position.set(0,0,0);scene.add(player);
- const state={forward:false,back:false,left:false,right:false,gas:false,brake:false,driving:false,car:null,speed:0};
+ const state={forward:false,back:false,left:false,right:false,gas:false,brake:false,driving:false,car:null,speed:0,mx:0,my:0,cx:0,cy:0};
+ let cameraYaw=0,cameraPitch=5.2;
+ function bindStick(id,knobId,onMove){const base=document.getElementById(id),knob=document.getElementById(knobId);if(!base||!knob)return;let pid=null;const move=e=>{if(pid!==e.pointerId)return;const r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,limit=r.width*.34;let x=(e.clientX-cx)/limit,y=(e.clientY-cy)/limit;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}knob.style.transform='translate('+x*limit+'px,'+y*limit+'px)';onMove(x,y);};const end=e=>{if(pid!==e.pointerId)return;pid=null;knob.style.transform='translate(0px,0px)';onMove(0,0);};base.addEventListener('pointerdown',e=>{pid=e.pointerId;base.setPointerCapture(pid);move(e);});base.addEventListener('pointermove',move);base.addEventListener('pointerup',end);base.addEventListener('pointercancel',end);}
+ bindStick('fpLeftStick','fpLeftKnob',(x,y)=>{state.mx=x;state.my=y;});
+ bindStick('fpRightStick','fpRightKnob',(x,y)=>{state.cx=x;state.cy=y;});
+ const hold=(id,k)=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('pointerdown',e=>{e.preventDefault();state[k]=true;});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>state[k]=false));};
+ hold('fpCityGas','gas');hold('fpCityBrake','brake');
+ document.getElementById('fpCityAction').addEventListener('click',()=>{if(state.driving)state.speed*=.65;else state.mx=state.my=0;});
+
  const camTarget=new THREE.Vector3(),camPos=new THREE.Vector3();
  function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(wrap);resize();
@@ -1401,11 +1423,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('cityReset').addEventListener('click',()=>{state.driving=false;state.car=null;player.visible=true;player.position.set(0,0,0);state.speed=0;});
  let last=performance.now();
  function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
-  if(state.driving&&state.car){if(state.gas||state.forward)state.speed=Math.min(17,state.speed+12*dt);else if(state.brake||state.back)state.speed=Math.max(-5,state.speed-18*dt);else state.speed*=.96;if(state.left)state.car.rotation.y+=1.6*dt;if(state.right)state.car.rotation.y-=1.6*dt;const dir=new THREE.Vector3(Math.sin(state.car.rotation.y),0,Math.cos(state.car.rotation.y));state.car.position.addScaledVector(dir,state.speed*dt);player.position.copy(state.car.position);}
-  else{const v=new THREE.Vector3((state.right?1:0)-(state.left?1:0),0,(state.back?1:0)-(state.forward?1:0));if(v.lengthSq()){v.normalize().multiplyScalar(5.5*dt);player.position.add(v);player.rotation.y=Math.atan2(v.x,v.z);}}
+  if(state.driving&&state.car){if(state.gas||state.forward)state.speed=Math.min(17,state.speed+12*dt);else if(state.brake||state.back)state.speed=Math.max(-5,state.speed-18*dt);else state.speed*=.96;if(state.left||state.mx<-.18)state.car.rotation.y+=1.6*dt;if(state.right||state.mx>.18)state.car.rotation.y-=1.6*dt;if(Math.abs(state.cx)>.15)state.car.rotation.y-=state.cx*1.4*dt;const dir=new THREE.Vector3(Math.sin(state.car.rotation.y),0,Math.cos(state.car.rotation.y));state.car.position.addScaledVector(dir,state.speed*dt);player.position.copy(state.car.position);}
+  else{const v=new THREE.Vector3((state.right?1:0)-(state.left?1:0)+state.mx,0,(state.back?1:0)-(state.forward?1:0)-state.my);if(v.lengthSq()){v.clampLength(0,1).applyAxisAngle(new THREE.Vector3(0,1,0),cameraYaw).multiplyScalar(5.5*dt);player.position.add(v);player.rotation.y=Math.atan2(v.x,v.z);}}
   for(const p of npcs){p.userData.a+=p.userData.speed*dt*.12;p.position.x=Math.cos(p.userData.a)*p.userData.r;p.position.z=Math.sin(p.userData.a)*p.userData.r;p.rotation.y=-p.userData.a;}
   for(const c of cars){if(c===state.car)continue;const d=c.userData.speed*dt*c.userData.dir;if(c.userData.axis===0){c.position.x+=d;if(c.position.x>112)c.position.x=-112;if(c.position.x< -112)c.position.x=112;}else{c.position.z+=d;if(c.position.z>112)c.position.z=-112;if(c.position.z< -112)c.position.z=112;}}
-  const focus=state.driving&&state.car?state.car:player;camTarget.set(focus.position.x,focus.position.y+1.1,focus.position.z);const yaw=focus.rotation.y;camPos.set(focus.position.x-Math.sin(yaw)*8,focus.position.y+5.2,focus.position.z-Math.cos(yaw)*8);camera.position.lerp(camPos,.09);camera.lookAt(camTarget);renderer.render(scene,camera);
+  cameraYaw-=state.cx*dt*2.2;cameraPitch=Math.max(2.8,Math.min(9,cameraPitch+state.cy*dt*2));const focus=state.driving&&state.car?state.car:player;camTarget.set(focus.position.x,focus.position.y+1.1,focus.position.z);const yaw=focus.rotation.y+cameraYaw;camPos.set(focus.position.x-Math.sin(yaw)*8,cameraPitch,focus.position.z-Math.cos(yaw)*8);camera.position.lerp(camPos,.12);camera.lookAt(camTarget);renderer.render(scene,camera);
  }
  document.getElementById('fpCityLoading').style.display='none';requestAnimationFrame(animate);
  window.addEventListener('pagehide',()=>renderer.dispose(),{once:true});
