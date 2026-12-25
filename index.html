@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b16"><meta name="fiveplay-build" content="fp-20261225-gta6-mobile-catalog"><title>FivePlay — Universal Game Hub</title>
+<meta name="theme-color" content="#080b16"><meta name="fiveplay-build" content="fp-hide-bottom-debug-v2"><title>FivePlay — Universal Game Hub</title>
 <link rel="icon" type="image/svg+xml" href="./assets/fiveplay-icon.svg">
 <link rel="apple-touch-icon" href="./assets/fiveplay-icon.svg">
 <style>
@@ -707,7 +707,25 @@ main,.page,.panel,.glass{min-width:0}
  .topbar .nav button{min-height:34px;padding:5px 8px}
  .gamearea{height:72svh;min-height:220px}
 }
-</style></head>
+</style>
+<style id="fp-hide-visible-source-and-debug">
+/* FivePlay: hide accidental source/debug output from the public interface.
+   Scripts remain functional; only visible code/debug containers are hidden. */
+body pre, body code,
+body .debug, body [data-debug],
+body #debug, body #debugger, body #debugPanel, body #debug-panel,
+body #debug-output, body #console, body .console, body .console-output,
+body .source-code, body .code-output, body .code-view,
+body .devtools, body .dev-tools, body .diagnostics,
+body .raw-source, body .script-output {
+  display: none !important;
+  visibility: hidden !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+}
+</style>
+
+</head>
 <body>
 
 <canvas id="fp-glass-fx" aria-hidden="true"></canvas>
