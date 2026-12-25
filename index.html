@@ -1075,6 +1075,10 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  pageHost.appendChild(page);
  const style=document.createElement('style');style.textContent=`
  .fp-apk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+ #apkvision-library pre,#apkvision-library code,#apkvision-library .debug,#apkvision-library [data-debug]{display:none!important}
+ #apkvision-library .fp-apk-viewer iframe{color-scheme:light}
+ #apkvision-library .fp-apk-viewer{isolation:isolate}
+
  .fp-apk-card{padding:0;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:17px;background:rgba(255,255,255,.045);overflow:hidden;min-width:0;cursor:pointer;text-align:left;color:inherit;width:100%;transition:.2s}
  .fp-apk-card:hover{transform:translateY(-3px);border-color:#72dfff}
  .fp-apk-art{height:124px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 20%,#ffffff30,transparent 50%),linear-gradient(135deg,var(--art),#111827)}
@@ -1094,14 +1098,13 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  <div class="fp-apk-viewer" style="margin-top:12px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#080d18">
   <div class="fp-apk-viewer-bar" style="padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#101a2d">
    <b style="font-size:13px">APKVision · ${esc(g.name)}</b>
-   <a class="fp-apk-action" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Alohida ochish ↗</a>
+   <a class="fp-apk-action" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">APKVision’ni alohida ochish ↗</a>
   </div>
-  <iframe title="${esc(g.name)} — APKVision" src="${esc(g.source)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" style="display:block;width:100%;height:72vh;min-height:520px;border:0;background:#fff"></iframe>
-  <div style="padding:13px;background:#101a2d;border-top:1px solid #7bdfff44;display:flex;align-items:center;justify-content:center">
-   <a class="fp-apk-action primary" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:360px;font-weight:700">⬇ Yuklab olish</a>
+  <iframe title="${esc(g.name)} — APKVision" src="${esc(g.source)}" loading="eager" allow="fullscreen" style="display:block;width:100%;height:calc(100svh - 250px);min-height:480px;border:0;background:#fff"></iframe>
+  <div style="position:sticky;bottom:8px;padding:12px;background:#101a2d;border-top:1px solid #7bdfff44;display:flex;align-items:center;justify-content:center">
+   <a class="fp-apk-action primary" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:420px;font-weight:700">⬇ O‘yinni yuklab olish</a>
   </div>
  </div>
- <p class="fp-apk-meta" style="margin-top:9px">“Yuklab olish” tugmasi APKVision’dagi o‘yin sahifasini ochadi. Faylni yuklash APKVision sahifasida davom etadi; FivePlay yashirin yoki himoyalangan yuklash havolasini chetlab o‘tmaydi.</p>
  <div class="fp-apk-actions"><button class="fp-apk-action" type="button" id="fp-apk-close">Yopish</button></div>`;
  detail.querySelector('#fp-apk-close').addEventListener('click',()=>detail.hidden=true);
  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
