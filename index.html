@@ -1054,6 +1054,55 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  document.documentElement.dataset.fpCuratedDownloads='ready';
 })();
 </script>
+
+<script id="fiveplay-apkvision-catalog">
+(()=> {
+ const app=document.querySelector('.app');
+ if(!app || document.getElementById('apkvision-library')) return;
+ const page=document.createElement('section');
+ page.className='page';
+ page.id='apkvision-library';
+ page.innerHTML=`
+  <div class="page-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+   <div><h2 style="margin:0">APKVision o‘yinlari</h2><p class="muted" style="margin:6px 0 0">Android o‘yinlar katalogi · tashqi manba</p></div>
+   <a href="https://apkvision.org/games/" target="_blank" rel="noopener noreferrer" class="btn primary" style="text-decoration:none">APKVision’da ochish ↗</a>
+  </div>
+  <div class="panel glass" style="margin:14px 0;padding:12px">
+   <b>Yuklab olish</b>
+   <p class="muted" style="margin:6px 0 10px">O‘yin kartasidagi havola APKVision’ning asl sahifasiga olib boradi. Yuklab olish va faylni tekshirish tashqi saytda amalga oshadi.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="https://apkvision.org/games/" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none">Barcha Android o‘yinlari ↗</a>
+    <a href="https://apkvision.org/top-100-games/" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none">Top 100 ↗</a>
+   </div>
+  </div>
+  <div class="panel glass" style="padding:8px;overflow:hidden">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 12px;flex-wrap:wrap">
+    <b>APKVision katalogi</b><span class="muted" style="font-size:12px">Sayt ichida ko‘rish</span>
+   </div>
+   <iframe title="APKVision Android games catalogue" src="https://apkvision.org/games/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:min(74vh,900px);min-height:520px;border:0;border-radius:12px;background:#fff"></iframe>
+   <p class="muted" style="padding:8px;margin:0;font-size:12px">Agar katalog oynasi ochilmasa, yuqoridagi “APKVision’da ochish” tugmasidan foydalaning. Ayrim saytlar boshqa sahifa ichida ko‘rsatilishni cheklaydi.</p>
+  </div>
+  <div class="panel glass" style="margin-top:12px;padding:12px">
+   <b>Telefon va kompyuter kataloglari alohida</b>
+   <p class="muted" style="margin:6px 0 0">APKVision bo‘limi Android uchun. Brauzerda ishlaydigan telefon va PC o‘yinlari esa o‘z bo‘limlarida qoladi. APK fayllari FivePlay brauzer emulyatorida ishga tushmaydi.</p>
+   <p style="margin:8px 0 0;color:#f0c779;font-size:12px">Eslatma: uchinchi tomon fayllari xavfsizligi kafolatlanmaydi. Yuklab olishdan oldin manba, ruxsatlar va qurilma mosligini tekshiring.</p>
+  </div>`;
+ app.appendChild(page);
+ const nav=document.querySelector('.topbar .nav, #stage .nav, .nav');
+ if(nav && !nav.querySelector('[data-page="apkvision-library"]')){
+  const b=document.createElement('button');
+  b.dataset.page='apkvision-library';b.type='button';
+  b.innerHTML='<span>📦</span><span>APKVision</span>';
+  b.setAttribute('aria-label','APKVision Android o‘yinlari');
+  nav.appendChild(b);
+ }
+ const search=document.querySelector('#phone-library input, #phoneSearch');
+ if(search && !document.getElementById('apkvisionQuickLink')){
+  const link=document.createElement('a');link.id='apkvisionQuickLink';link.href='https://apkvision.org/games/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='APKVision katalogi ↗';
+ }
+})();
+</script>
+
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
@@ -1675,7 +1724,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #58eaff;outli
 /* One top-level capture handler takes priority over the older overlapping handlers. */
 (()=>{
  const $=id=>document.getElementById(id);
- const pageIds=new Set(['home','library','phone-library','pc-library','player','connect','systems','settings','cloud']);
+ const pageIds=new Set(['home','library','phone-library','pc-library','apkvision-library','player','connect','systems','settings','cloud']);
  function openPage(id){
   if(!pageIds.has(id)||!$(id))return false;
   document.body.classList.remove('stage-on');
