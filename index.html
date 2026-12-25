@@ -1031,11 +1031,26 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  const grid=document.getElementById('fpd-games');
  if(grid)grid.innerHTML=games.map(g=>'<article class="fpd-card"><div style="font-size:30px">'+g.emoji+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="fpd-actions">'+(g.url?'<a class="btn" href="'+g.url+'" target="_blank" rel="noopener">O‘yinni ochish ↗</a>':'<button class="primary" data-rom="'+g.id+'">FivePlay’da o‘ynash</button>')+'</div></article>').join('');
  document.getElementById('fpd-add-file')?.addEventListener('click',()=>document.getElementById('addGame')?.click());
- // Keep the main curated 3D collection visible; hide the old low-quality mini-game catalogs.
- document.querySelectorAll('[data-page="phone-library"],[data-page="pc-library"]').forEach(x=>x.style.display='none');
+ // Keep platform libraries visible and independently navigable.
  const phone=document.getElementById('phone-library'),pc=document.getElementById('pc-library');
- if(phone)phone.style.display='none';if(pc)pc.style.display='none';
- document.querySelectorAll('#stage [data-page="phone-library"],#stage [data-page="pc-library"]').forEach(x=>x.remove());
+ document.querySelectorAll('[data-page="phone-library"],[data-page="pc-library"]').forEach(x=>x.style.display='');
+ if(phone)phone.style.display='';
+ if(pc)pc.style.display='';
+ const addPlatformNav=(nav)=>{
+  if(!nav)return;
+  if(!nav.querySelector('[data-page="phone-library"]')){
+   const b=document.createElement('button');b.dataset.page='phone-library';b.innerHTML='<span>📱</span><span>Telefon o‘yinlari</span>';nav.append(b);
+  }
+  if(!nav.querySelector('[data-page="pc-library"]')){
+   const b=document.createElement('button');b.dataset.page='pc-library';b.innerHTML='<span>💻</span><span>Kompyuter o‘yinlari</span>';nav.append(b);
+  }
+ };
+ document.querySelectorAll('.nav').forEach(addPlatformNav);
+ if(phone&&!phone.querySelector('#fp-apkvision-info')){
+  const info=document.createElement('div');info.id='fp-apkvision-info';info.className='panel glass';info.style.cssText='margin:14px 0;padding:15px';
+  info.innerHTML='<b>Android o‘yinlari — alohida katalog</b><p class="muted" style="font-size:13px;margin:7px 0 0">APK fayllar FivePlay brauzer emulyatorida ishga tushmaydi. Bu bo‘limda brauzer o‘yinlari ochiladi; APK fayllari esa alohida Android ilovasi hisoblanadi. Tashqi APK manbalaridagi fayllar mustaqil tekshirilmagan bo‘lishi mumkin.</p>';
+  const search=phone.querySelector('.search');if(search)search.before(info);else phone.append(info);
+ }
  document.documentElement.dataset.fpCuratedDownloads='ready';
 })();
 </script>
