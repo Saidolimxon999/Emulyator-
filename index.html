@@ -899,7 +899,7 @@ function fpStageRender(){
 }
 function fpStageSelect(){
  const x=fpAllGames().find(g=>g.id===fpStageSelected)||fpAllGames()[0];if(!x)return;
- const f=$('sFeat');if(f){f.innerHTML='<div class="frame"><img alt="" src="assets/covers/'+encodeURIComponent(x.id)+'.svg" onerror="this.remove()"></div><div class="neon">'+esc(x.name)+'</div><div class="sub">'+esc(x.platform||'FIVEPLAY GAME')+'</div>';f.classList.remove('swap');void f.offsetWidth;f.classList.add('swap')}
+ const f=$('sFeat');if(f){f.innerHTML='<div class="frame"><img alt="" src="assets/covers/'+encodeURIComponent(x.cover||x.id)+'.svg" onerror="this.remove()"></div><div class="neon">'+esc(x.name)+'</div><div class="sub">'+esc(x.platform||'FIVEPLAY GAME')+'</div>';f.classList.remove('swap');void f.offsetWidth;f.classList.add('swap')}
  $('sName').textContent=x.name;$('sTrophy').textContent='🏆 Yangi o‘yin';$('sPlayed').textContent='0 soat 0 daq';$('sPct').textContent='0%';$('sBar').style.width='0%';
  document.querySelectorAll('#sShelf [data-rom]').forEach(el=>el.classList.toggle('sel',el.dataset.rom===x.id));
 }
