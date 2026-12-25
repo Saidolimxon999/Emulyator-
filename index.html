@@ -893,6 +893,7 @@ function fpAllGames(){return premiumGames}
 function fpStageRender(){
  const shelf=$('sShelf'),count=$('sCount');if(!shelf||!count)return;
  const games=fpAllGames();count.textContent=games.length;
+ shelf.setAttribute('aria-label','Tanlash uchun '+games.length+' ta o‘yin');
  shelf.innerHTML=games.map((x,i)=>'<button class="sc'+(x.id===fpStageSelected?' sel':'')+'" style="--i:'+i+';--c1:'+(x.c1||'#14506d')+';--c2:'+(x.c2||'#211744')+'" data-rom="'+esc(x.id)+'" aria-label="'+esc(x.name)+'"><img alt="" src="assets/covers/'+encodeURIComponent(x.cover||x.id)+'.svg" onerror="this.remove()"><span>'+esc(x.name)+'</span></button>').join('');
  // Main console shows only the four selected games; library import remains on its own page.
  fpStageSelect();
@@ -922,7 +923,7 @@ go=function(id){fpBaseGo(id);fpStageLayout();};
 addEventListener('resize',fpStageLayout);
 document.addEventListener('click',e=>{
  const add=e.target.closest('#sShelf [data-add]');if(add){$('romInput').click();return}
- const card=e.target.closest('#sShelf [data-rom]');if(card){e.preventDefault();e.stopImmediatePropagation();fpStageSelected=card.dataset.rom;fpStageSelect();const game=fpAllGames().find(g=>g.id===fpStageSelected);if(game){if(game.path)launchLocal(game);else if(game.infoUrl)launchInfo(game);else if(game.url)launchWasm(game);else if(game.kind)launchBuiltin(game);else if(game.blob)launch(game);else toast('O‘yin fayli topilmadi.')}return}
+ const card=e.target.closest('#sShelf [data-rom]');if(card){e.preventDefault();e.stopImmediatePropagation();const id=card.dataset.rom;if(fpAllGames().some(g=>g.id===id)){fpStageSelected=id;fpStageSelect();$('sNews').textContent='Tanlandi: '+(fpAllGames().find(g=>g.id===id)?.name||'o‘yin')+'. Endi O‘YINNI BOSHLASH tugmasini bosing.';}return}
  const launch=e.target.closest('#sLaunch');if(launch){const x=fpAllGames().find(g=>g.id===fpStageSelected);if(x){if(x.path)launchLocal(x);else if(x.infoUrl)launchInfo(x);else if(x.url)launchWasm(x);else launch(x)}return}
 },true);
 /* Reliable console navigation: show the selected app page instead of leaving it hidden behind the console shell. */
@@ -954,7 +955,7 @@ const fpOriginalRenderLibrary=renderLibrary;
 renderLibrary=function(){fpOriginalRenderLibrary();fpStageRender();};
 const fpClock=()=>{const d=new Date();if($('sTime'))$('sTime').textContent=$('time')?.textContent||d.toLocaleTimeString();if($('sDate'))$('sDate').textContent=d.toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'})};
 fpClock();setInterval(fpClock,10000);fpStageRender();fpStageLayout();
-$('sLaunch').addEventListener('click',()=>{const item=fpAllGames().find(g=>g.id===fpStageSelected);if(item)launchLocal(item)});
+$('sLaunch').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const item=fpAllGames().find(g=>g.id===fpStageSelected);if(!item){toast('Avval o‘yinni tanlang');return}launchLocal(item)});
 
 function detect(file){const ext='.'+(file.name.split('.').pop()||'').toLowerCase();return systems.find(s=>s.ok&&s.ext&&s.ext.includes(ext))||null}
 $('addGame').onclick=()=>$('romInput').click();
