@@ -1060,59 +1060,40 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  const app=document.querySelector('.app');
  if(!app || document.getElementById('apkvision-library')) return;
  const games=[
-  {id:'re0',name:'Resident Evil 0',version:'BETA 1.0',type:'Action · Android port',icon:'🧟',color:'#632d38',description:'Android uchun norasmiy port. Manba e’lonida sensorli boshqaruv borligi va ilova kerakli qo‘shimcha ma’lumotlarni o‘zi yuklashi aytilgan.',source:'https://apkvision.org/games/action/resident-evil-0-136601/'},
-  {id:'truck2',name:'World Truck 2 - America',version:'v0.389',type:'Simulation',icon:'🚛',color:'#315c72',description:'Yuk mashinasi simulyatori. Manba e’lonida ushbu versiya uchun qo‘shimcha ochilgan imkoniyatlar haqida ma’lumot berilgan.',source:'https://apkvision.org/games/simulation/world-truck-2-america-136592/'},
-  {id:'wobbly',name:'Wobbly Life',version:'v1.1.0.8',type:'Adventure',icon:'🧸',color:'#78602d',description:'Sarguzasht janridagi o‘yin. Ko‘rsatilgan versiya APKVision’ning ommaviy e’lonida uchraydi.',source:'https://apkvision.org/games/adventure/wobbly-life-134054/'},
-  {id:'dice',name:'Dice A Million',version:'v1.1.4',type:'Strategy',icon:'🎲',color:'#5b4383',description:'Strategiya janridagi o‘yin. Versiya manbaning ommaviy e’lonidagi ma’lumot asosida ko‘rsatildi.',source:'https://apkvision.org/games/strategy/dice-a-million-134493/'},
-  {id:'shoe',name:'Shoe it All!',version:'v0.3.4',type:'Casual',icon:'👟',color:'#426b53',description:'Casual janridagi o‘yin. Versiya katalogdagi avvalgi yozuvdan olingan; manba sahifasida yangilangan bo‘lishi mumkin.',source:'https://apkvision.org/games/adventure/shoe-it-all-134196/'}
+  {id:'re0',name:'Resident Evil 0',version:'BETA 1.0',type:'Action · Android port',icon:'🧟',color:'#632d38',description:'Android uchun norasmiy port. E’lon tavsifida sensorli boshqaruv va qo‘shimcha o‘yin ma’lumotlari ilova ichida yuklanishi aytilgan.',source:'https://apkvision.org/games/action/resident-evil-0-136601/'},
+  {id:'truck2',name:'World Truck 2 - America',version:'v0.389',type:'Simulation',icon:'🚛',color:'#315c72',description:'Yuk mashinasi simulyatori. E’lon versiyasi: v0.389.',source:'https://apkvision.org/games/simulation/world-truck-2-america-136592/'},
+  {id:'wobbly',name:'Wobbly Life',version:'v1.1.0.8',type:'Adventure',icon:'🧸',color:'#78602d',description:'Sarguzasht janridagi o‘yin. E’lon versiyasi: v1.1.0.8.',source:'https://apkvision.org/games/adventure/wobbly-life-134054/'},
+  {id:'dice',name:'Dice A Million',version:'v1.1.4',type:'Strategy',icon:'🎲',color:'#5b4383',description:'Strategiya janridagi o‘yin. E’lon versiyasi: v1.1.4.',source:'https://apkvision.org/games/strategy/dice-a-million-134493/'},
+  {id:'shoe',name:'Shoe it All!',version:'v0.3.4',type:'Casual',icon:'👟',color:'#426b53',description:'Casual janridagi o‘yin. E’lon versiyasi: v0.3.4.',source:'https://apkvision.org/games/adventure/shoe-it-all-134196/'}
  ];
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const page=document.createElement('section');page.className='page';page.id='apkvision-library';
- page.innerHTML=`
-  <div class="page-head"><div class="eyebrow">FIVEPLAY · ANDROID CATALOG</div><h2>Android o‘yinlar katalogi</h2><p class="muted">O‘yinni tanlang — FivePlay ichida ma’lumot oynasi ochiladi.</p></div>
-  <div class="panel glass" style="margin:14px 0;padding:14px">
-   <input id="fp-apk-search" type="search" placeholder="O‘yin nomini qidirish…" aria-label="O‘yin qidirish" style="width:100%;padding:13px;border-radius:12px">
-   <p class="muted" style="font-size:12px;margin:9px 0 0">Katalog ma’lumotlari va manba sahifalari APKVision’ga tegishli. FivePlay yashirin yuklash havolalarini olmaydi.</p>
-  </div>
-  <div id="fp-apk-cards" class="fp-apk-grid"></div>
-  <div id="fp-apk-detail" class="fp-apk-detail" hidden></div>
- `;
+ page.innerHTML=`<div class="page-head"><div class="eyebrow">FIVEPLAY · ANDROID CATALOG</div><h2>Android o‘yinlar</h2><p class="muted">O‘yinni tanlang — ma’lumotlari FivePlay ichida ochiladi.</p></div>
+ <div class="panel glass" style="margin:14px 0;padding:14px"><input id="fp-apk-search" type="search" placeholder="O‘yin nomini qidirish…" aria-label="O‘yin qidirish" style="width:100%;padding:13px;border-radius:12px"><p class="muted" style="font-size:12px;margin:9px 0 0">Manba: APKVision. Sahifa FivePlay dizaynida mustaqil ko‘rsatiladi; asl sahifa nusxalanmaydi.</p></div>
+ <div id="fp-apk-cards" class="fp-apk-grid"></div><div id="fp-apk-detail" class="fp-apk-detail" hidden></div>`;
  app.appendChild(page);
  const style=document.createElement('style');style.textContent=`
  .fp-apk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
  .fp-apk-card{padding:0;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:17px;background:rgba(255,255,255,.045);overflow:hidden;min-width:0;cursor:pointer;text-align:left;color:inherit;width:100%;transition:.2s}
- .fp-apk-card:hover{transform:translateY(-3px);border-color:#72dfff;box-shadow:0 10px 28px #27bfff20}
+ .fp-apk-card:hover{transform:translateY(-3px);border-color:#72dfff}
  .fp-apk-art{height:124px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 20%,#ffffff30,transparent 50%),linear-gradient(135deg,var(--art),#111827)}
  .fp-apk-card-body{padding:12px}.fp-apk-card h3{margin:0 0 6px;font-size:15px}.fp-apk-meta{font-size:11px;color:var(--muted,#aaa)}
  .fp-apk-detail{margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.06)}
  .fp-apk-detail-head{display:flex;align-items:center;gap:14px}.fp-apk-detail-art{width:76px;height:76px;flex:none;border-radius:17px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,var(--art),#111827)}
- .fp-apk-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.fp-apk-action{border:1px solid #78dfff66;background:#ffffff0c;color:inherit;border-radius:12px;padding:11px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font:inherit}
- .fp-apk-action.primary{background:linear-gradient(110deg,#168fb5,#6456bd);color:white}.fp-apk-action[aria-disabled=true]{opacity:.48;cursor:not-allowed}
+ .fp-apk-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.fp-apk-action{border:1px solid #78dfff66;background:#ffffff0c;color:inherit;border-radius:12px;padding:11px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font:inherit;cursor:pointer}
+ .fp-apk-action.primary{background:linear-gradient(110deg,#168fb5,#6456bd);color:white}
  @media(max-width:520px){.fp-apk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fp-apk-art{height:100px}.fp-apk-card-body{padding:10px}}
  `;document.head.appendChild(style);
  const cards=page.querySelector('#fp-apk-cards'),search=page.querySelector('#fp-apk-search'),detail=page.querySelector('#fp-apk-detail');
- function showDetail(g){
-  detail.hidden=false;detail.style.setProperty('--art',g.color);
-  detail.innerHTML=`
-   <div class="fp-apk-detail-head"><div class="fp-apk-detail-art">${g.icon}</div><div><div class="eyebrow">APK MA’LUMOTI</div><h2 style="margin:4px 0">${esc(g.name)}</h2><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div></div></div>
-   <p style="margin:14px 0 8px">${esc(g.description)}</p>
-   <p class="fp-apk-meta">Fayl holati: FivePlay uchun tasdiqlangan bevosita APK manzili mavjud emas. Shu sabab yuklash tugmasi hozircha faol emas.</p>
-   <div class="fp-apk-actions">
-    <button class="fp-apk-action" type="button" id="fp-apk-close">Yopish</button>
-    <a class="fp-apk-action primary" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">APKVision manba sahifasi ↗</a>
-    <button class="fp-apk-action" type="button" aria-disabled="true" title="Tasdiqlangan bevosita APK fayl URL’i yo‘q">Yuklab olish — mavjud emas</button>
-   </div>`;
-  detail.querySelector('#fp-apk-close').addEventListener('click',()=>{detail.hidden=true;});
-  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
- }
- function render(q=''){
-  const query=q.trim().toLowerCase(),filtered=games.filter(g=>(g.name+' '+g.type).toLowerCase().includes(query));
-  cards.innerHTML=filtered.length?filtered.map(g=>`<button type="button" class="fp-apk-card" data-apk-id="${g.id}" style="--art:${g.color}"><div class="fp-apk-art">${g.icon}</div><div class="fp-apk-card-body"><h3>${esc(g.name)}</h3><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div><div class="fp-apk-meta" style="margin-top:8px;color:#9fe7ff">Ma’lumotni ko‘rish →</div></div></button>`).join(''):'<p class="muted">Mos o‘yin topilmadi.</p>';
- }
- cards.addEventListener('click',e=>{const card=e.target.closest('[data-apk-id]');if(!card)return;const game=games.find(g=>g.id===card.dataset.apkId);if(game)showDetail(game);});
- search.addEventListener('input',()=>render(search.value));render();
- const nav=document.querySelector('.topbar .nav, #stage .nav, .nav');
- if(nav&&!nav.querySelector('[data-page="apkvision-library"]')){const b=document.createElement('button');b.dataset.page='apkvision-library';b.type='button';b.innerHTML='<span>📦</span><span>Android katalog</span>';b.setAttribute('aria-label','Android o‘yinlar katalogi');nav.appendChild(b);}
+ function showDetail(g){detail.hidden=false;detail.style.setProperty('--art',g.color);detail.innerHTML=`
+ <div class="fp-apk-detail-head"><div class="fp-apk-detail-art">${g.icon}</div><div><div class="eyebrow">APK MA’LUMOTI</div><h2 style="margin:4px 0">${esc(g.name)}</h2><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div></div></div>
+ <p style="margin:14px 0 8px">${esc(g.description)}</p>
+ <div class="panel glass" style="padding:12px;margin-top:12px"><b>Yuklab olish</b><p class="fp-apk-meta" style="margin:7px 0 0">APKVision e’lonida tasdiqlangan bevosita APK fayl URL’i ochiq berilmagan. Tugma manba sahifasini ochadi; u bevosita fayl yuklash deb ko‘rsatilmaydi.</p></div>
+ <div class="fp-apk-actions"><button class="fp-apk-action" type="button" id="fp-apk-close">Yopish</button><a class="fp-apk-action primary" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Yuklash sahifasini ochish ↗</a></div>`;
+ detail.querySelector('#fp-apk-close').addEventListener('click',()=>detail.hidden=true);detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ function render(q=''){const query=q.trim().toLowerCase(),filtered=games.filter(g=>(g.name+' '+g.type).toLowerCase().includes(query));cards.innerHTML=filtered.length?filtered.map(g=>`<button type="button" class="fp-apk-card" data-apk-id="${g.id}" style="--art:${g.color}"><div class="fp-apk-art">${g.icon}</div><div class="fp-apk-card-body"><h3>${esc(g.name)}</h3><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div><div class="fp-apk-meta" style="margin-top:8px;color:#9fe7ff">Batafsil ko‘rish →</div></div></button>`).join(''):'<p class="muted">Mos o‘yin topilmadi.</p>';}
+ cards.addEventListener('click',e=>{const card=e.target.closest('[data-apk-id]');if(!card)return;const g=games.find(x=>x.id===card.dataset.apkId);if(g)showDetail(g);});search.addEventListener('input',()=>render(search.value));render();
+ const nav=document.querySelector('.topbar .nav, #stage .nav, .nav');if(nav&&!nav.querySelector('[data-page="apkvision-library"]')){const btn=document.createElement('button');btn.dataset.page='apkvision-library';btn.type='button';btn.innerHTML='<span>📦</span><span>Android katalog</span>';nav.appendChild(btn);}
 })();
 </script>
 
