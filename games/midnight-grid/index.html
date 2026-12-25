@@ -58,7 +58,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--text);font-fami
 /* FivePlay mobile controls: additive overlay; original game rendering/logic remains intact */
 #touch-ui{display:none;position:fixed;inset:0;z-index:30;pointer-events:none;user-select:none;-webkit-user-select:none}
 body.fp-started #touch-ui{display:block}
-.touch-pad{position:absolute;bottom:calc(148px + env(safe-area-inset-bottom));display:grid;gap:6px;pointer-events:auto}
+.touch-pad{position:absolute;bottom:calc(170px + env(safe-area-inset-bottom));display:grid;gap:6px;pointer-events:auto}
 #touch-steer{left:12px;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}
 #touch-steer button[data-code="KeyW"]{grid-column:2;grid-row:1}
 #touch-steer button[data-code="KeyA"]{grid-column:1;grid-row:2}
@@ -69,18 +69,18 @@ body.fp-started #touch-ui{display:block}
 #touch-ui button:active,#touch-ui button.down{background:linear-gradient(145deg,#e8a900,#a64e18);transform:scale(.95);border-color:#fff}
 #touch-drive button[data-code="KeyW"]{background:linear-gradient(145deg,#167e69,#14533f)}
 #touch-drive button[data-code="KeyS"]{background:linear-gradient(145deg,#8b4933,#542b2b)}
-#touch-extra{position:absolute;right:12px;bottom:calc(254px + env(safe-area-inset-bottom));display:flex;gap:5px;pointer-events:auto}
+#touch-extra{position:absolute;right:12px;bottom:calc(270px + env(safe-area-inset-bottom));display:flex;gap:5px;pointer-events:auto}
 #touch-extra button{width:42px;height:38px;font-size:11px;border-radius:11px}
 @media(min-width:981px){#touch-ui{display:none!important}}
 @media(max-width:640px){
- #touch-steer{left:8px;bottom:calc(145px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px);gap:5px}
- #touch-drive{right:8px;bottom:calc(145px + env(safe-area-inset-bottom));grid-template-columns:repeat(2,64px);grid-template-rows:repeat(2,48px);gap:5px}
- #touch-extra{right:8px;bottom:calc(246px + env(safe-area-inset-bottom));gap:4px}
+ #touch-steer{left:8px;bottom:calc(170px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px);gap:5px}
+ #touch-drive{right:8px;bottom:calc(170px + env(safe-area-inset-bottom));grid-template-columns:repeat(2,64px);grid-template-rows:repeat(2,48px);gap:5px}
+ #touch-extra{right:8px;bottom:calc(270px + env(safe-area-inset-bottom));gap:4px}
  #touch-extra button{width:38px;height:34px;font-size:10px}
 }
 @media(orientation:landscape) and (max-height:500px){
- #touch-steer,#touch-drive{bottom:calc(132px + env(safe-area-inset-bottom))}
- #touch-extra{bottom:calc(228px + env(safe-area-inset-bottom))}
+ #touch-steer,#touch-drive{bottom:calc(170px + env(safe-area-inset-bottom))}
+ #touch-extra{bottom:calc(270px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
