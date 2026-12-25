@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153b55"/><stop offset="1" stop-color="#10152e"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8efff" stop-opacity=".9"/><stop offset="1" stop-color="#397d9f" stop-opacity=".35"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="640" height="420" fill="url(#bg)"/>
+<circle cx="500" cy="110" r="95" fill="#7de0ff" opacity=".12" filter="url(#glow)"/>
+<path d="M0 310L100 245 180 282 270 180 350 260 435 145 520 250 640 190V420H0Z" fill="#071321" opacity=".65"/>
+<g stroke="#8fe7ff" stroke-width="3" fill="url(#glass)">
+ <path d="M70 270V180l50-30 50 30v90z"/><path d="M190 300V125l58-35 58 35v175z"/>
+ <path d="M335 285V175l48-28 48 28v110z"/><path d="M455 300V105l62-38 62 38v195z"/>
+</g>
+<g fill="#d9f7ff" opacity=".75">
+ <path d="M88 195h12v16H88zm28-18h12v16h-12zm-28 43h12v16H88zm112-70h14v18h-14zm32-20h14v18h-14zm32 20h14v18h-14zm-64 42h14v18h-14zm32 0h14v18h-14zm32 0h14v18h-14z"/>
+ <path d="M350 190h12v15h-12zm24-15h12v15h-12zm24 15h12v15h-12zm76-54h14v18h-14zm32-20h14v18h-14zm32 20h14v18h-14zm-64 42h14v18h-14zm32 0h14v18h-14zm32 0h14v18h-14z"/>
+</g>
+<path d="M0 315Q160 280 320 320T640 305" fill="none" stroke="#73dfff" stroke-opacity=".65" stroke-width="3"/>
+<text x="32" y="52" fill="#9feaff" font-family="Arial,sans-serif" font-size="18" letter-spacing="7">FIVEPLAY • CITY SIM</text>
+<text x="32" y="380" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="3">3D CITY BUILDER</text>
+</svg>
