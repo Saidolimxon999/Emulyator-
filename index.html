@@ -1296,6 +1296,24 @@ footer{color:#778276}
 }
 @media(prefers-reduced-motion:reduce){.page.active{animation:none}}
 </style>
+<script id="fiveplay-android-cloud-status">
+(()=> {
+ const b=document.getElementById('fp-cloud-check');
+ if(!b || b.dataset.bound) return;
+ b.dataset.bound='1';
+ b.addEventListener('click',async()=>{
+   const out=document.getElementById('fp-android-cloud-status');
+   const api=(window.FIVEPLAY_CLOUD_API||'').trim().replace(/\/$/,'');
+   if(!api){out.textContent='Backend manzili sozlanmagan. Android host va API manzili ulangach, bu tugma server holatini tekshiradi.';return;}
+   out.textContent='Server tekshirilmoqda…';
+   try{
+     const r=await fetch(api+'/health',{headers:{'Accept':'application/json'}});
+     const d=await r.json();
+     out.textContent=r.ok && d.status==='ok' ? 'Backend javob berdi. Android host holati: '+(d.androidHost||'ulanmagan') : 'Backend javob berdi, lekin Android host hali tayyor emas.';
+   }catch(e){out.textContent='Serverga ulanib bo‘lmadi. API manzili, internet yoki backend holatini tekshiring.';}
+ });
+})();
+</script>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
@@ -1672,19 +1690,19 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
   if(!document.getElementById("cloud")){
     const cloudPage =
       '<section id="cloud" class="page">' +
-      '<div class="eyebrow">CLOUD GAMING · PHASE 1</div><h1>Cloud Gaming</h1>' +
-      '<p class="muted">FivePlay’ning bulutli o‘yinlar bo‘limi. Avval bepul asos, keyin GPU server.</p>' +
+      '<div class="eyebrow">FIVEPLAY · ANDROID CLOUD</div><h1>Android Cloud</h1>' +
+      '<p class="muted">APK o‘yinlar masofaviy Android qurilmada ishlaydi; telefoningda esa o‘yin tasviri va boshqaruv ko‘rinadi.</p>' +
       '<div class="cloud-hero glass"><div class="cloud-icon">☁️</div><div>' +
-      '<span class="tag">BEPUL BOSQICH</span><h2>Cloud PC serveri hali ulanmagan</h2>' +
-      '<p class="muted">Hozircha mavjud 3D o‘yinlar brauzer orqali ochiladi. Haqiqiy PC cloud streaming uchun alohida GPU server va video uzatish xizmati kerak bo‘ladi. Server ulanmaguncha bu bo‘lim mavjud bo‘lmagan xizmatni ishlayapti deb ko‘rsatmaydi.</p>' +
+      '<span class="tag">TAYYORLANMOQDA</span><h2>Android server ulanmagan</h2>' +
+      '<p class="muted">Haqiqiy APK ishga tushishi uchun alohida Android emulator yoki VM xosti, boshqaruv backend’i va WebRTC video oqimi kerak. Server ulanmaguncha bu bo‘lim mavjud bo‘lmagan xizmatni ishlayapti deb ko‘rsatmaydi.</p>' +
       '<div class="cloud-state"><span></span> Server holati: ulanmagan</div></div></div>' +
       '<div class="cloud-grid">' +
-      '<div class="cloud-card glass"><div class="cloud-card-icon">🎮</div><b>Brauzer o‘yinlari</b><p class="muted">Hozir mavjud: brauzerda ishlaydigan 3D loyihalar va telefon boshqaruvi.</p><span class="tag">HOZIR ISHLAYDI</span></div>' +
-      '<div class="cloud-card glass"><div class="cloud-card-icon">🖥️</div><b>PC cloud server</b><p class="muted">Keyingi bosqich: qonuniy o‘yin nusxalari ishlaydigan GPU server.</p><span class="tag">REJADA</span></div>' +
-      '<div class="cloud-card glass"><div class="cloud-card-icon">📺</div><b>Telefon + TV</b><p class="muted">Telefon joystick, televizor esa o‘yin ekrani bo‘lishi uchun mavjud ulanish tizimini kengaytiramiz.</p><span class="tag">ASOS TAYYOR</span></div>' +
-      '</div><div class="panel glass" style="margin-top:14px"><h2>Cloud gaming qanday ishlaydi?</h2>' +
-      '<p class="muted">GPU server o‘yinni ishga tushiradi → WebRTC orqali video uzatiladi → telefon yoki TV tasvirni ko‘rsatadi → boshqaruv signallari serverga qaytadi.</p>' +
-      '<div class="row" style="margin-top:12px"><button class="primary" data-page="library">Brauzer o‘yinlarini ochish</button><button class="btn" data-page="connect">Telefon / TV ulash</button></div></div></section>';
+      '<div class="cloud-card glass"><div class="cloud-card-icon">📱</div><b>APK o‘yinlar</b><p class="muted">Mos va ruxsat etilgan APK serverdagi Android muhitida ochiladi. Telefoningga APK o‘rnatish shart bo‘lmaydi.</p><span class="tag">SERVER KERAK</span></div>' +
+      '<div class="cloud-card glass"><div class="cloud-card-icon">🎥</div><b>Jonli video + boshqaruv</b><p class="muted">WebRTC tasvirni uzatadi; sensorli boshqaruv serverdagi Android qurilmaga yuboriladi.</p><span class="tag">SERVER KERAK</span></div>' +
+      '<div class="cloud-card glass"><div class="cloud-card-icon">🕒</div><b>24 soatlik saqlash</b><p class="muted">Vaqtinchalik o‘yin fayllari 24 soatdan keyin avtomatik o‘chiriladigan qilib rejalashtiriladi.</p><span class="tag">SAQLASH QOIDASI</span></div>' +
+      '</div><div class="panel glass" style="margin-top:14px;padding:18px"><h2>Seans holati</h2><p id="fp-android-cloud-status" class="muted">Android host ulanmagan. Hozircha seans ochib bo‘lmaydi.</p>' +
+      '<div class="row" style="margin-top:12px;gap:10px;flex-wrap:wrap"><button class="primary" id="fp-cloud-check" type="button">Serverni tekshirish</button><button class="btn" data-page="library">Brauzer o‘yinlarini ochish</button><button class="btn" data-page="connect">Telefon / TV ulash</button></div>' +
+      '<p class="muted" style="font-size:12px;margin-top:12px">APK fayllari brauzer o‘yini emas. Ularni FivePlay ichida ishga tushirish uchun Android host va streaming infratuzilmasi shart.</p></div></section>';
     document.getElementById("settings")?.insertAdjacentHTML("beforebegin",cloudPage);
   }
 
