@@ -1192,6 +1192,110 @@ button:disabled{opacity:.48;cursor:not-allowed}
 }
 </style>
 
+
+<style id="fiveplay-new-console-design">
+/* NEW VISUAL DIRECTION: matte console / editorial game launcher */
+:root{--bg:#0b0d0c;--panel:#151916;--line:#303a32;--txt:#f4f6ef;--muted:#a0aa9e;--a:#c7f36b;--b:#ff9c55;--blur:0px}
+html{background:#0b0d0c}
+body{background:radial-gradient(ellipse at 88% 0%,#253322 0,transparent 34%),linear-gradient(180deg,#0b0d0c,#101411 58%,#0b0d0c)!important;color:#f4f6ef;font-family:Inter,system-ui,sans-serif}
+body:before,body:after{display:none!important}
+.app{max-width:1440px;padding:0 22px 30px;gap:0}
+.topbar{position:sticky;top:0;z-index:40;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;padding:13px 18px;margin:0 -22px 22px;background:#111612;border:0;border-bottom:1px solid #354034;box-shadow:0 12px 32px #0007}
+.brand{font-family:Inter,system-ui,sans-serif;font-size:17px;letter-spacing:.2em;font-weight:900;color:#f7f8f3}
+.logo{filter:none}
+.nav{justify-content:center;gap:5px;min-width:0}
+.nav button{border:0;border-radius:10px;padding:8px 12px;min-width:68px;color:#a6b0a2;font-size:10px;letter-spacing:.04em}
+.nav button.active{background:#c7f36b;color:#10150d;border:0;text-shadow:none;box-shadow:0 4px 18px #c7f36b30}
+.nav button.active svg{filter:none}
+.nav button:hover:not(.active){background:#222b23;color:#f4f6ef}
+.nav .bump{border:1px solid #3b463b;border-radius:8px;margin:0 2px;color:#c7f36b}
+.clock{font-family:ui-monospace,monospace;color:#f2f5e9}
+.clock small{color:#c7f36b}
+main{padding-top:0}
+.page.active{animation:consoleIn .28s ease both}
+@keyframes consoleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{color:#c7f36b;font-family:ui-monospace,monospace;letter-spacing:.18em}
+h1{font-weight:850;letter-spacing:-.035em}
+h2{font-weight:800;letter-spacing:-.02em}
+.muted{color:#a0aa9e}
+.dash{grid-template-columns:minmax(0, .9fr) minmax(0,1.4fr);grid-template-areas:"feat lib" "feat deck";gap:18px 22px}
+.feature{padding:14px;background:#151a16;border:1px solid #303a32;border-radius:22px;text-align:left;perspective:none}
+.poster{width:100%;aspect-ratio:16/11;border:0;border-radius:14px;box-shadow:none;background:#222b22}
+.poster:after{display:none}
+.poster-art{left:7%;bottom:8%;text-shadow:0 4px 18px #000}
+.poster-art strong{font-family:Inter,system-ui,sans-serif;font-weight:950;letter-spacing:-.04em;font-size:clamp(34px,5vw,62px)}
+.poster-art small{letter-spacing:.16em;color:#d3f48c}
+.launch{width:100%;margin-top:12px;border:0;border-radius:12px;background:#c7f36b;color:#11170d;font:900 13px Inter,system-ui,sans-serif;letter-spacing:.12em;box-shadow:none;animation:none;padding:14px 18px}
+.launch:hover{background:#d7ff83;box-shadow:0 8px 24px #c7f36b25}
+.libwrap{padding:3px 0}
+.rule{color:#c7f36b}
+.rule:after{background:#303a32}
+.shelf{gap:12px;padding:8px 2px 13px}
+.shelf .game{flex-basis:clamp(126px,15vw,165px);border:1px solid #303a32;border-radius:13px;background:#151a16}
+.shelf .game:hover{border-color:#c7f36b;transform:translateY(-3px)}
+.shelf .cover{aspect-ratio:5/4;border-radius:0}
+.deck{border-top:1px solid #303a32;gap:14px;padding-top:14px}
+.deck h1{font-size:clamp(24px,3vw,34px)}
+.stats{border-color:#303a32}
+.stats b{color:#c7f36b}
+.ticker{border-color:#303a32;color:#a0aa9e}
+.ticker svg{color:#c7f36b;filter:none}
+.glass,.panel.glass,.panel{background:#151a16!important;border:1px solid #303a32!important;border-radius:16px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 12px 30px #0003!important}
+.game{background:#151a16;border:1px solid #303a32;border-radius:14px;box-shadow:none}
+.game:hover{border-color:#c7f36b;box-shadow:0 10px 28px #0005;transform:translateY(-3px)}
+.game.sel{border-color:#c7f36b;box-shadow:0 0 0 1px #c7f36b55}
+.cover{background:linear-gradient(145deg,var(--c1),var(--c2));}
+.gameinfo b{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+.btn,.tab{background:#1b221c;border:1px solid #354034;color:#d4ddcf;border-radius:10px}
+.btn:hover,.tab:hover{border-color:#c7f36b;color:#fff}
+.tab.active{background:#c7f36b;color:#11170d;border-color:#c7f36b}
+.primary{background:#c7f36b;color:#11170d;border:0;border-radius:10px;box-shadow:none}
+.primary:hover{background:#d7ff83}
+.field,input,select{background:#101511!important;color:#f4f6ef!important;border:1px solid #394438!important;border-radius:10px}
+.field:focus,input:focus,select:focus{border-color:#c7f36b!important;outline:none}
+.search{background:#151a16!important;border:1px solid #303a32!important}
+.gamearea{border:1px solid #303a32;border-radius:14px;background:#050705}
+.modalback{background:#050705dd}
+.modal{background:#151a16;border:1px solid #465342;border-radius:18px}
+.close{background:#202820;border-color:#3c493a}
+#toast{background:#1a2319;border:1px solid #c7f36b;color:#f4f6ef}
+footer{color:#778276}
+@media(max-width:850px){
+ .app{padding:0 12px 22px}
+ .topbar{margin:0 -12px 16px;grid-template-columns:1fr auto;gap:8px;padding:10px 12px}
+ .brand{grid-column:1;grid-row:1}
+ .clock{grid-column:2;grid-row:1}
+ .nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;min-width:62px}
+ .dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"feat" "lib" "deck";gap:14px}
+ .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.75fr);align-items:center;gap:12px}
+ .poster{aspect-ratio:5/4}
+ .launch{margin:0;align-self:center}
+}
+@media(max-width:520px){
+ .app{padding:0 8px 18px}
+ .topbar{margin:0 -8px 13px;padding:9px 9px}
+ .brand{font-size:15px;letter-spacing:.14em}
+ .logo{width:29px;height:29px}
+ .clock{font-size:13px}
+ .nav button{padding:7px 9px;min-width:56px;font-size:9px}
+ .nav svg{width:19px;height:19px}
+ .feature{grid-template-columns:1fr;gap:10px;padding:10px;border-radius:16px}
+ .poster{aspect-ratio:16/9}
+ .poster-art strong{font-size:36px}
+ .launch{padding:12px}
+ .shelf{gap:9px}
+ .shelf .game{flex-basis:124px}
+ .deck{grid-template-columns:1fr;gap:10px}
+ .stats{border-left:0;border-top:1px solid #303a32;padding:10px 0 0;gap:22px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sectionhead{gap:8px}
+ .spread{align-items:flex-start}
+ .gamearea{min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+</style>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
