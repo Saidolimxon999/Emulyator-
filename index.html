@@ -1103,6 +1103,95 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
 })();
 </script>
 
+
+<style id="fiveplay-design-repair-20261225">
+/* FivePlay: compact, consistent responsive layout repair */
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{overflow-x:hidden}
+.app{width:min(100%,1600px);min-height:100svh;align-items:start;gap:clamp(10px,1.5vw,20px);padding:clamp(8px,1.4vw,20px)}
+.sidebar{z-index:12;min-width:0;overflow-y:auto;overscroll-behavior:contain}
+main{min-width:0;width:100%;padding-bottom:24px}
+.page{min-width:0;width:100%}
+.page>*{min-width:0}
+h1,h2,h3,p{overflow-wrap:anywhere}
+.top{min-width:0;flex-wrap:wrap}
+.search{min-width:0}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));align-items:stretch}
+.game{min-width:0}
+.gameinfo{min-width:0}
+.gameinfo b,.gameinfo small{overflow-wrap:anywhere}
+.cover{height:clamp(96px,12vw,150px)}
+.sectionhead{flex-wrap:wrap}
+.tabs{max-width:100%}
+.field,input,select,textarea{max-width:100%}
+.panel{min-width:0}
+.platforms{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.gamearea{height:min(72svh,820px);min-height:300px}
+.gamearea iframe{display:block;width:100%;height:100%;background:#030712}
+#player.page.active{min-height:calc(100svh - 30px)}
+#player .gamearea{height:calc(100svh - 190px);min-height:320px;max-height:none;border-radius:18px}
+button,.btn,.tab,.nav button{min-height:42px;touch-action:manipulation}
+button:disabled{opacity:.48;cursor:not-allowed}
+.modalback{z-index:100}
+.modal{max-height:min(88svh,760px);overflow:auto}
+@media(max-width:900px){
+ .app{display:flex;flex-direction:column;gap:12px;padding:8px}
+ .sidebar{position:sticky;top:0;width:100%;height:auto;max-height:none;flex-direction:column;align-items:stretch;gap:8px;padding:9px;border-radius:17px;overflow:visible}
+ .brand{padding:2px 5px;font-size:18px}
+ .brand .logo{width:34px;height:34px}
+ .nav{display:flex;width:100%;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;white-space:nowrap;padding:9px 11px;font-size:12px;min-height:39px}
+ main{width:100%}
+ .top{margin:2px 0 12px}
+ .dash-main{grid-template-columns:minmax(0,1fr)}
+ .featured-art{height:clamp(180px,38vw,300px)}
+ .game-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .app{padding:6px;gap:9px}
+ .sidebar{padding:8px;border-radius:15px}
+ .brand{font-size:16px}
+ .nav button{font-size:11px;padding:8px 10px;min-height:37px}
+ .top{gap:8px}
+ .search{order:3;flex-basis:100%;max-width:none;padding:9px 11px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cover{height:clamp(82px,25vw,112px);font-size:38px}
+ .gameinfo{padding:8px}
+ .gameinfo b{font-size:12px;line-height:1.3}
+ .gameinfo small{font-size:10px;line-height:1.3}
+ .hero{min-height:190px;padding:18px}
+ .hero:after{right:2%;font-size:88px}
+ .panel{padding:13px;border-radius:16px}
+ .sectionhead{margin:17px 1px 9px}
+ .sectionhead h2{font-size:17px}
+ .game-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .featured-info{align-items:flex-start;flex-direction:column;padding:13px}
+ .featured-info .primary{width:100%}
+ .dash-topline{align-items:flex-start;flex-wrap:wrap}
+ .dash-live{font-size:9px}
+ .neon-dashboard{padding:10px;border-radius:19px;gap:13px}
+ .platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gamearea{height:65svh;min-height:280px}
+ #player.page.active{min-height:calc(100svh - 12px)}
+ #player .gamearea{height:calc(100svh - 170px);min-height:260px}
+ .remote-pad{gap:8px;max-width:100%;padding:0 4px}
+ .dpad,.abpad{grid-template-columns:repeat(3,minmax(38px,46px));grid-template-rows:repeat(3,44px);gap:4px}
+ .setting{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .cards{gap:6px}
+ .cover{height:78px}
+ .gameinfo b{font-size:11px}
+ .nav button{padding:7px 8px;font-size:10px}
+ .platforms{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .page{animation:none}
+}
+</style>
+
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
