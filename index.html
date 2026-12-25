@@ -896,7 +896,9 @@ const premiumGames=[
 {id:'fp-harbor-run',cover:'pg-harbor-run',name:'HARBOR RUN 1.9.1',platform:'3D · Arcade Racing',group:'3D',emoji:'🏎️',c1:'#0d6079',c2:'#25164c',size:'5 original mashina · 3 muhit · poyga',path:'harbor-run.html'},
 {id:'fp-dhaka-streets',cover:'pg-dhaka-streets',name:'DHAKA STREETS',platform:'3D · Open World',group:'3D',emoji:'🌆',c1:'#1a766f',c2:'#17284b',size:'Demo tayyorlanmoqda',path:'dhaka-streets.html'},
 {id:'fp-orbit-07',cover:'pg-orbit',name:'ORBIT / 07',platform:'3D · Gravity Puzzle',group:'3D',emoji:'🪐',c1:'#285a8e',c2:'#15152c',size:'24 bosqich · sensorli boshqaruv',path:'https://jaydemks.github.io/orbit_game/'},
-{id:'fp-3d-city-builder',cover:'pg-3d-city',name:'3D CITY BUILDER',platform:'3D · City Builder',group:'3D',emoji:'🏙️',c1:'#426b80',c2:'#172b40',size:'Brauzerda 3D shahar qurish · WebGL',path:'https://lo-th.github.io/3d.city/index.html'}
+{id:'fp-3d-city-builder',cover:'pg-3d-city',name:'3D CITY BUILDER',platform:'3D · City Builder',group:'3D',emoji:'🏙️',c1:'#426b80',c2:'#172b40',size:'Brauzerda 3D shahar qurish · WebGL',path:'https://lo-th.github.io/3d.city/index.html'},
+{id:'fp-tetetennis',cover:'pg-tetetennis',name:'TETETENNIS',platform:'3D · Tennis',group:'3D',emoji:'🎾',c1:'#276b68',c2:'#182c48',size:'Bir set · CPU raqib · sensorli boshqaruv',path:'https://ryogrid.github.io/tetetennis/'},
+{id:'fp-open-clutch-xi',cover:'pg-open-clutch-xi',name:'OPEN CLUTCH XI',platform:'3D · Football',group:'3D',emoji:'⚽',c1:'#286c52',c2:'#142d35',size:'3v3 · 5v5 · 11v11 · sensorli boshqaruv',path:'https://fc.chrisguindon.com/'}
 ];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
