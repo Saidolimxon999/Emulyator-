@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b16"><meta name="fiveplay-build" content="fp-20261225-curated-games-1"><title>FivePlay — Universal Game Hub</title>
+<meta name="theme-color" content="#080b16"><meta name="fiveplay-build" content="fp-20261225-apkvision-viewer-2"><title>FivePlay — Universal Game Hub</title>
 <link rel="icon" type="image/svg+xml" href="./assets/fiveplay-icon.svg">
 <link rel="apple-touch-icon" href="./assets/fiveplay-icon.svg">
 <style>
@@ -1071,7 +1071,7 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  page.innerHTML=`<div class="page-head"><div class="eyebrow">FIVEPLAY · ANDROID CATALOG</div><h2>Android o‘yinlar</h2><p class="muted">O‘yinni tanlang — ma’lumotlari FivePlay ichida ochiladi.</p></div>
  <div class="panel glass" style="margin:14px 0;padding:14px"><input id="fp-apk-search" type="search" placeholder="O‘yin nomini qidirish…" aria-label="O‘yin qidirish" style="width:100%;padding:13px;border-radius:12px"><p class="muted" style="font-size:12px;margin:9px 0 0">Manba: APKVision. Sahifa FivePlay dizaynida mustaqil ko‘rsatiladi; asl sahifa nusxalanmaydi.</p></div>
  <div id="fp-apk-cards" class="fp-apk-grid"></div><div id="fp-apk-detail" class="fp-apk-detail" hidden></div>`;
- app.appendChild(page);
+ const pageHost=app.querySelector('main')||document.querySelector('main')||app;\n pageHost.appendChild(page);
  const style=document.createElement('style');style.textContent=`
  .fp-apk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
  .fp-apk-card{padding:0;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:17px;background:rgba(255,255,255,.045);overflow:hidden;min-width:0;cursor:pointer;text-align:left;color:inherit;width:100%;transition:.2s}
@@ -1108,7 +1108,7 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
 }
  function render(q=''){const query=q.trim().toLowerCase(),filtered=games.filter(g=>(g.name+' '+g.type).toLowerCase().includes(query));cards.innerHTML=filtered.length?filtered.map(g=>`<button type="button" class="fp-apk-card" data-apk-id="${g.id}" style="--art:${g.color}"><div class="fp-apk-art">${g.icon}</div><div class="fp-apk-card-body"><h3>${esc(g.name)}</h3><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div><div class="fp-apk-meta" style="margin-top:8px;color:#9fe7ff">Batafsil ko‘rish →</div></div></button>`).join(''):'<p class="muted">Mos o‘yin topilmadi.</p>';}
  cards.addEventListener('click',e=>{const card=e.target.closest('[data-apk-id]');if(!card)return;const g=games.find(x=>x.id===card.dataset.apkId);if(g)showDetail(g);});search.addEventListener('input',()=>render(search.value));render();
- const nav=document.querySelector('.topbar .nav, #stage .nav, .nav');if(nav&&!nav.querySelector('[data-page="apkvision-library"]')){const btn=document.createElement('button');btn.dataset.page='apkvision-library';btn.type='button';btn.innerHTML='<span>📦</span><span>Android katalog</span>';nav.appendChild(btn);}
+ document.querySelectorAll('.nav').forEach(nav=>{if(!nav.querySelector('[data-page="apkvision-library"]')){const btn=document.createElement('button');btn.dataset.page='apkvision-library';btn.type='button';btn.innerHTML='<span>📦</span><span>Android katalog</span>';nav.appendChild(btn);}});
 })();
 </script>
 
