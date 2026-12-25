@@ -32,13 +32,13 @@ iframe{display:block;width:100%;height:100%;border:0;background:#030811}
  <a class="action" href="https://starknightt.github.io/ocean-drive/" target="_blank" rel="noopener noreferrer">Alohida ochish ↗</a>
 </header>
 <main>
- <iframe id="game" src="https://starknightt.github.io/ocean-drive/?quality=medium" title="Ocean Drive — Three.js open-world game" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
- <div class="note">Grafika: Balanced. High kuchli qurilmalarda; telefonda qizish yoki FPS pasayishi mumkin. Ovoz o‘yin ichidagi Start bosilganda faollashadi; M — ovozni o‘chirish/yoqish.</div>
+ <iframe id="game" src="https://starknightt.github.io/ocean-drive/?quality=medium&hud=1" title="Ocean Drive — Three.js open-world game" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ <div class="note">FPS hisoblagichi yoqilgan (HUD). High kuchli qurilmalarda; telefonda qizish yoki FPS pasayishi mumkin. Ovoz o‘yin ichidagi Start bosilganda faollashadi; M — ovozni o‘chirish/yoqish.</div>
 </main>
 <script>
 const frame=document.getElementById('game');
 const quality=document.getElementById('quality');
-quality.addEventListener('change',()=>{const q=quality.value;frame.src='https://starknightt.github.io/ocean-drive/?quality='+encodeURIComponent(q);});
+quality.addEventListener('change',()=>{const q=quality.value;frame.src='https://starknightt.github.io/ocean-drive/?quality='+encodeURIComponent(q)+'&hud=1';});
 document.getElementById('full').addEventListener('click',async()=>{try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen();}catch(e){window.open('https://starknightt.github.io/ocean-drive/','_blank','noopener');}});
 </script>
 </body>
