@@ -1063,11 +1063,791 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
   const b=document.createElement('button');b.className='btn';b.dataset.page='fp-downloads';b.textContent='⬇ Katta o‘yinlar';top.append(b);
  }
  const games=[
+  {id:'fp-elderglen',name:'ELDERGLEN',desc:'3D ochiq dunyo bo‘ylab sayohat.',emoji:'🌲'},
+  {id:'fp-island',name:'ISLAND',desc:'3D orol va jungle sarguzashti.',emoji:'🏝️'},
+  {id:'fp-city-legends',name:'CITY LEGENDS',desc:'FivePlay ichidagi 3D shahar haydash demosi.',emoji:'🚘'},
+  {id:'fp-tinyworld',name:'TINYWORLD',desc:'Ikki orolli 3D mini-dunyo va diqqatga sazovor joylar.',emoji:'🌍'},
+  {id:'pg-hexgl',name:'HEXGL RACING',desc:'WebGL futuristik poyga o‘yini.',emoji:'🏎️',url:'https://hexgl.bkcore.com/play/'},
+  {id:'pg-ocean',name:'OCEAN ADVENTURE',desc:'Three.js asosidagi suv osti tajribasi.',emoji:'🌊',url:'https://commjoen.github.io/3dgame/previews.html'},
+  {id:'pg-orbit',name:'ORBIT',desc:'Three.js 3D boshqotirma loyihasi.',emoji:'🪐',url:'https://jaydemks.github.io/orbit_game/'}
+ ];
+ const grid=document.getElementById('fpd-games');
+ if(grid)grid.innerHTML=games.map(g=>'<article class="fpd-card"><div style="font-size:30px">'+g.emoji+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="fpd-actions">'+(g.url?'<a class="btn" href="'+g.url+'" target="_blank" rel="noopener">O‘yinni ochish ↗</a>':'<button class="primary" data-rom="'+g.id+'">FivePlay’da o‘ynash</button>')+'</div></article>').join('');
+ document.getElementById('fpd-add-file')?.addEventListener('click',()=>document.getElementById('addGame')?.click());
+ // Keep platform libraries visible and independently navigable.
+ const phone=document.getElementById('phone-library'),pc=document.getElementById('pc-library');
+ document.querySelectorAll('[data-page="phone-library"],[data-page="pc-library"]').forEach(x=>x.style.display='');
+ if(phone)phone.style.display='';
+ if(pc)pc.style.display='';
+ const addPlatformNav=(nav)=>{
+  if(!nav)return;
+  if(!nav.querySelector('[data-page="phone-library"]')){
+   const b=document.createElement('button');b.dataset.page='phone-library';b.innerHTML='<span>📱</span><span>Telefon o‘yinlari</span>';nav.append(b);
+  }
+  if(!nav.querySelector('[data-page="pc-library"]')){
+   const b=document.createElement('button');b.dataset.page='pc-library';b.innerHTML='<span>💻</span><span>Kompyuter o‘yinlari</span>';nav.append(b);
+  }
+ };
+ document.querySelectorAll('.nav').forEach(addPlatformNav);
+ if(phone&&!phone.querySelector('#fp-apkvision-info')){
+  const info=document.createElement('div');info.id='fp-apkvision-info';info.className='panel glass';info.style.cssText='margin:14px 0;padding:15px';
+  info.innerHTML='<b>Android o‘yinlari — alohida katalog</b><p class="muted" style="font-size:13px;margin:7px 0 0">APK fayllar FivePlay brauzer emulyatorida ishga tushmaydi. Bu bo‘limda brauzer o‘yinlari ochiladi; APK fayllari esa alohida Android ilovasi hisoblanadi. Tashqi APK manbalaridagi fayllar mustaqil tekshirilmagan bo‘lishi mumkin.</p>';
+  const search=phone.querySelector('.search');if(search)search.before(info);else phone.append(info);
+ }
+ document.documentElement.dataset.fpCuratedDownloads='ready';
+})();
+</script>
+
+<script id="fiveplay-apkvision-catalog">
+(()=> {
+ const app=document.querySelector('.app');
+ if(!app || document.getElementById('apkvision-library')) return;
+ const games=[
+  {id:'re0',name:'Resident Evil 0',version:'BETA 1.0',type:'Action · Android port',icon:'🧟',color:'#632d38',description:'Android uchun norasmiy port. E’lon tavsifida sensorli boshqaruv va qo‘shimcha o‘yin ma’lumotlari ilova ichida yuklanishi aytilgan.',source:'https://apkvision.org/games/action/resident-evil-0-136601/'},
+  {id:'truck2',name:'World Truck 2 - America',version:'v0.389',type:'Simulation',icon:'🚛',color:'#315c72',description:'Yuk mashinasi simulyatori. E’lon versiyasi: v0.389.',source:'https://apkvision.org/games/simulation/world-truck-2-america-136592/'},
+  {id:'wobbly',name:'Wobbly Life',version:'v1.1.0.8',type:'Adventure',icon:'🧸',color:'#78602d',description:'Sarguzasht janridagi o‘yin. E’lon versiyasi: v1.1.0.8.',source:'https://apkvision.org/games/adventure/wobbly-life-134054/'},
+  {id:'dice',name:'Dice A Million',version:'v1.1.4',type:'Strategy',icon:'🎲',color:'#5b4383',description:'Strategiya janridagi o‘yin. E’lon versiyasi: v1.1.4.',source:'https://apkvision.org/games/strategy/dice-a-million-134493/'},
+  {id:'shoe',name:'Shoe it All!',version:'v0.3.4',type:'Casual',icon:'👟',color:'#426b53',description:'Casual janridagi o‘yin. E’lon versiyasi: v0.3.4.',source:'https://apkvision.org/games/adventure/shoe-it-all-134196/'},
+  {id:'gta6-mobile-fan',name:'GTA 6 (Offline fan game)',version:'APKVision e’loni',type:'Action · Offline Android',icon:'🚘',color:'#8a4b35',description:'Siz o‘rnatib ko‘rganingizdek, internet talab qilmaydigan sodda GTA-uslubidagi mobil o‘yin. Bu Rockstar’ning rasmiy GTA 6 versiyasi emas. APKVision sahifasidan ochiladi.',source:'https://apkvision.org/games/action/grand-theft-auto-6-22742/'}
+ ];
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const page=document.createElement('section');page.className='page';page.id='apkvision-library';
+ page.innerHTML=`<div class="page-head"><div class="eyebrow">FIVEPLAY · ANDROID CATALOG</div><h2>Android o‘yinlar</h2><p class="muted">O‘yinni tanlang — ma’lumotlari FivePlay ichida ochiladi.</p></div>
+ <div class="panel glass" style="margin:14px 0;padding:14px"><input id="fp-apk-search" type="search" placeholder="O‘yin nomini qidirish…" aria-label="O‘yin qidirish" style="width:100%;padding:13px;border-radius:12px"><p class="muted" style="font-size:12px;margin:9px 0 0">Manba: APKVision. Sahifa FivePlay dizaynida mustaqil ko‘rsatiladi; asl sahifa nusxalanmaydi.</p></div>
+ <div id="fp-apk-cards" class="fp-apk-grid"></div><div id="fp-apk-detail" class="fp-apk-detail" hidden></div>`;
+ const pageHost=app.querySelector('main')||document.querySelector('main')||app;
+ pageHost.appendChild(page);
+ const style=document.createElement('style');style.textContent=`
+ .fp-apk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+ #apkvision-library pre,#apkvision-library code,#apkvision-library .debug,#apkvision-library [data-debug]{display:none!important}
+ #apkvision-library .fp-apk-viewer iframe{color-scheme:light}
+ #apkvision-library .fp-apk-viewer{isolation:isolate}
+
+ .fp-apk-card{padding:0;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:17px;background:rgba(255,255,255,.045);overflow:hidden;min-width:0;cursor:pointer;text-align:left;color:inherit;width:100%;transition:.2s}
+ .fp-apk-card:hover{transform:translateY(-3px);border-color:#72dfff}
+ .fp-apk-art{height:124px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 20%,#ffffff30,transparent 50%),linear-gradient(135deg,var(--art),#111827)}
+ .fp-apk-card-body{padding:12px}.fp-apk-card h3{margin:0 0 6px;font-size:15px}.fp-apk-meta{font-size:11px;color:var(--muted,#aaa)}
+ .fp-apk-detail{margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.06)}
+ .fp-apk-detail-head{display:flex;align-items:center;gap:14px}.fp-apk-detail-art{width:76px;height:76px;flex:none;border-radius:17px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,var(--art),#111827)}
+ .fp-apk-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.fp-apk-action{border:1px solid #78dfff66;background:#ffffff0c;color:inherit;border-radius:12px;padding:11px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font:inherit;cursor:pointer}
+ .fp-apk-action.primary{background:linear-gradient(110deg,#168fb5,#6456bd);color:white}
+ @media(max-width:520px){.fp-apk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fp-apk-art{height:100px}.fp-apk-card-body{padding:10px}}
+ `;document.head.appendChild(style);
+ const cards=page.querySelector('#fp-apk-cards'),search=page.querySelector('#fp-apk-search'),detail=page.querySelector('#fp-apk-detail');
+ function showDetail(g){
+ detail.hidden=false;detail.style.setProperty('--art',g.color);
+ detail.innerHTML=`
+ <div class="fp-apk-detail-head"><div class="fp-apk-detail-art">${g.icon}</div><div><div class="eyebrow">APK MA’LUMOTI</div><h2 style="margin:4px 0">${esc(g.name)}</h2><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div></div></div>
+ <p style="margin:14px 0 8px">${esc(g.description)}</p>
+ <div class="fp-apk-viewer" style="margin-top:12px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#080d18">
+  <div class="fp-apk-viewer-bar" style="padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#101a2d">
+   <b style="font-size:13px">APKVision · ${esc(g.name)}</b>
+   <a class="fp-apk-action" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">APKVision’ni alohida ochish ↗</a>
+  </div>
+  <iframe title="${esc(g.name)} — APKVision" src="${esc(g.source)}" loading="eager" allow="fullscreen" style="display:block;width:100%;height:calc(100svh - 250px);min-height:480px;border:0;background:#fff"></iframe>
+  <div style="position:sticky;bottom:8px;padding:12px;background:#101a2d;border-top:1px solid #7bdfff44;display:flex;align-items:center;justify-content:center">
+   <a class="fp-apk-action primary" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:420px;font-weight:700">⬇ O‘yinni yuklab olish</a>
+  </div>
+ </div>
+ <div class="fp-apk-actions"><button class="fp-apk-action" type="button" id="fp-apk-close">Yopish</button></div>`;
+ detail.querySelector('#fp-apk-close').addEventListener('click',()=>detail.hidden=true);
+ detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+ function render(q=''){const query=q.trim().toLowerCase(),filtered=games.filter(g=>(g.name+' '+g.type).toLowerCase().includes(query));cards.innerHTML=filtered.length?filtered.map(g=>`<button type="button" class="fp-apk-card" data-apk-id="${g.id}" style="--art:${g.color}"><div class="fp-apk-art">${g.icon}</div><div class="fp-apk-card-body"><h3>${esc(g.name)}</h3><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div><div class="fp-apk-meta" style="margin-top:8px;color:#9fe7ff">Batafsil ko‘rish →</div></div></button>`).join(''):'<p class="muted">Mos o‘yin topilmadi.</p>';}
+ cards.addEventListener('click',e=>{const card=e.target.closest('[data-apk-id]');if(!card)return;const g=games.find(x=>x.id===card.dataset.apkId);if(g)showDetail(g);});search.addEventListener('input',()=>render(search.value));render();
+ document.querySelectorAll('.nav').forEach(nav=>{if(!nav.querySelector('[data-page="apkvision-library"]')){const btn=document.createElement('button');btn.dataset.page='apkvision-library';btn.type='button';btn.innerHTML='<span>📦</span><span>Android katalog</span>';nav.appendChild(btn);}});
+})();
+</script>
+
+
+<style id="fiveplay-design-repair-20261225">
+/* FivePlay: compact, consistent responsive layout repair */
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{overflow-x:hidden}
+.app{width:min(100%,1600px);min-height:100svh;align-items:start;gap:clamp(10px,1.5vw,20px);padding:clamp(8px,1.4vw,20px)}
+.sidebar{z-index:12;min-width:0;overflow-y:auto;overscroll-behavior:contain}
+main{min-width:0;width:100%;padding-bottom:24px}
+.page{min-width:0;width:100%}
+.page>*{min-width:0}
+h1,h2,h3,p{overflow-wrap:anywhere}
+.top{min-width:0;flex-wrap:wrap}
+.search{min-width:0}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));align-items:stretch}
+.game{min-width:0}
+.gameinfo{min-width:0}
+.gameinfo b,.gameinfo small{overflow-wrap:anywhere}
+.cover{height:clamp(96px,12vw,150px)}
+.sectionhead{flex-wrap:wrap}
+.tabs{max-width:100%}
+.field,input,select,textarea{max-width:100%}
+.panel{min-width:0}
+.platforms{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.gamearea{height:min(72svh,820px);min-height:300px}
+.gamearea iframe{display:block;width:100%;height:100%;background:#030712}
+#player.page.active{min-height:calc(100svh - 30px)}
+#player .gamearea{height:calc(100svh - 190px);min-height:320px;max-height:none;border-radius:18px}
+button,.btn,.tab,.nav button{min-height:42px;touch-action:manipulation}
+button:disabled{opacity:.48;cursor:not-allowed}
+.modalback{z-index:100}
+.modal{max-height:min(88svh,760px);overflow:auto}
+@media(max-width:900px){
+ .app{display:flex;flex-direction:column;gap:12px;padding:8px}
+ .sidebar{position:sticky;top:0;width:100%;height:auto;max-height:none;flex-direction:column;align-items:stretch;gap:8px;padding:9px;border-radius:17px;overflow:visible}
+ .brand{padding:2px 5px;font-size:18px}
+ .brand .logo{width:34px;height:34px}
+ .nav{display:flex;width:100%;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;white-space:nowrap;padding:9px 11px;font-size:12px;min-height:39px}
+ main{width:100%}
+ .top{margin:2px 0 12px}
+ .dash-main{grid-template-columns:minmax(0,1fr)}
+ .featured-art{height:clamp(180px,38vw,300px)}
+ .game-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .app{padding:6px;gap:9px}
+ .sidebar{padding:8px;border-radius:15px}
+ .brand{font-size:16px}
+ .nav button{font-size:11px;padding:8px 10px;min-height:37px}
+ .top{gap:8px}
+ .search{order:3;flex-basis:100%;max-width:none;padding:9px 11px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cover{height:clamp(82px,25vw,112px);font-size:38px}
+ .gameinfo{padding:8px}
+ .gameinfo b{font-size:12px;line-height:1.3}
+ .gameinfo small{font-size:10px;line-height:1.3}
+ .hero{min-height:190px;padding:18px}
+ .hero:after{right:2%;font-size:88px}
+ .panel{padding:13px;border-radius:16px}
+ .sectionhead{margin:17px 1px 9px}
+ .sectionhead h2{font-size:17px}
+ .game-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .featured-info{align-items:flex-start;flex-direction:column;padding:13px}
+ .featured-info .primary{width:100%}
+ .dash-topline{align-items:flex-start;flex-wrap:wrap}
+ .dash-live{font-size:9px}
+ .neon-dashboard{padding:10px;border-radius:19px;gap:13px}
+ .platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gamearea{height:65svh;min-height:280px}
+ #player.page.active{min-height:calc(100svh - 12px)}
+ #player .gamearea{height:calc(100svh - 170px);min-height:260px}
+ .remote-pad{gap:8px;max-width:100%;padding:0 4px}
+ .dpad,.abpad{grid-template-columns:repeat(3,minmax(38px,46px));grid-template-rows:repeat(3,44px);gap:4px}
+ .setting{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .cards{gap:6px}
+ .cover{height:78px}
+ .gameinfo b{font-size:11px}
+ .nav button{padding:7px 8px;font-size:10px}
+ .platforms{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .page{animation:none}
+}
+</style>
+
+
+<style id="fiveplay-new-console-design">
+/* NEW VISUAL DIRECTION: matte console / editorial game launcher */
+:root{--bg:#0b0d0c;--panel:#151916;--line:#303a32;--txt:#f4f6ef;--muted:#a0aa9e;--a:#c7f36b;--b:#ff9c55;--blur:0px}
+html{background:#0b0d0c}
+body{background:radial-gradient(ellipse at 88% 0%,#253322 0,transparent 34%),linear-gradient(180deg,#0b0d0c,#101411 58%,#0b0d0c)!important;color:#f4f6ef;font-family:Inter,system-ui,sans-serif}
+body:before,body:after{display:none!important}
+.app{max-width:1440px;padding:0 22px 30px;gap:0}
+.topbar{position:sticky;top:0;z-index:40;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;padding:13px 18px;margin:0 -22px 22px;background:#111612;border:0;border-bottom:1px solid #354034;box-shadow:0 12px 32px #0007}
+.brand{font-family:Inter,system-ui,sans-serif;font-size:17px;letter-spacing:.2em;font-weight:900;color:#f7f8f3}
+.logo{filter:none}
+.nav{justify-content:center;gap:5px;min-width:0}
+.nav button{border:0;border-radius:10px;padding:8px 12px;min-width:68px;color:#a6b0a2;font-size:10px;letter-spacing:.04em}
+.nav button.active{background:#c7f36b;color:#10150d;border:0;text-shadow:none;box-shadow:0 4px 18px #c7f36b30}
+.nav button.active svg{filter:none}
+.nav button:hover:not(.active){background:#222b23;color:#f4f6ef}
+.nav .bump{border:1px solid #3b463b;border-radius:8px;margin:0 2px;color:#c7f36b}
+.clock{font-family:ui-monospace,monospace;color:#f2f5e9}
+.clock small{color:#c7f36b}
+main{padding-top:0}
+.page.active{animation:consoleIn .28s ease both}
+@keyframes consoleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{color:#c7f36b;font-family:ui-monospace,monospace;letter-spacing:.18em}
+h1{font-weight:850;letter-spacing:-.035em}
+h2{font-weight:800;letter-spacing:-.02em}
+.muted{color:#a0aa9e}
+.dash{grid-template-columns:minmax(0, .9fr) minmax(0,1.4fr);grid-template-areas:"feat lib" "feat deck";gap:18px 22px}
+.feature{padding:14px;background:#151a16;border:1px solid #303a32;border-radius:22px;text-align:left;perspective:none}
+.poster{width:100%;aspect-ratio:16/11;border:0;border-radius:14px;box-shadow:none;background:#222b22}
+.poster:after{display:none}
+.poster-art{left:7%;bottom:8%;text-shadow:0 4px 18px #000}
+.poster-art strong{font-family:Inter,system-ui,sans-serif;font-weight:950;letter-spacing:-.04em;font-size:clamp(34px,5vw,62px)}
+.poster-art small{letter-spacing:.16em;color:#d3f48c}
+.launch{width:100%;margin-top:12px;border:0;border-radius:12px;background:#c7f36b;color:#11170d;font:900 13px Inter,system-ui,sans-serif;letter-spacing:.12em;box-shadow:none;animation:none;padding:14px 18px}
+.launch:hover{background:#d7ff83;box-shadow:0 8px 24px #c7f36b25}
+.libwrap{padding:3px 0}
+.rule{color:#c7f36b}
+.rule:after{background:#303a32}
+.shelf{gap:12px;padding:8px 2px 13px}
+.shelf .game{flex-basis:clamp(126px,15vw,165px);border:1px solid #303a32;border-radius:13px;background:#151a16}
+.shelf .game:hover{border-color:#c7f36b;transform:translateY(-3px)}
+.shelf .cover{aspect-ratio:5/4;border-radius:0}
+.deck{border-top:1px solid #303a32;gap:14px;padding-top:14px}
+.deck h1{font-size:clamp(24px,3vw,34px)}
+.stats{border-color:#303a32}
+.stats b{color:#c7f36b}
+.ticker{border-color:#303a32;color:#a0aa9e}
+.ticker svg{color:#c7f36b;filter:none}
+.glass,.panel.glass,.panel{background:#151a16!important;border:1px solid #303a32!important;border-radius:16px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 12px 30px #0003!important}
+.game{background:#151a16;border:1px solid #303a32;border-radius:14px;box-shadow:none}
+.game:hover{border-color:#c7f36b;box-shadow:0 10px 28px #0005;transform:translateY(-3px)}
+.game.sel{border-color:#c7f36b;box-shadow:0 0 0 1px #c7f36b55}
+.cover{background:linear-gradient(145deg,var(--c1),var(--c2));}
+.gameinfo b{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+.btn,.tab{background:#1b221c;border:1px solid #354034;color:#d4ddcf;border-radius:10px}
+.btn:hover,.tab:hover{border-color:#c7f36b;color:#fff}
+.tab.active{background:#c7f36b;color:#11170d;border-color:#c7f36b}
+.primary{background:#c7f36b;color:#11170d;border:0;border-radius:10px;box-shadow:none}
+.primary:hover{background:#d7ff83}
+.field,input,select{background:#101511!important;color:#f4f6ef!important;border:1px solid #394438!important;border-radius:10px}
+.field:focus,input:focus,select:focus{border-color:#c7f36b!important;outline:none}
+.search{background:#151a16!important;border:1px solid #303a32!important}
+.gamearea{border:1px solid #303a32;border-radius:14px;background:#050705}
+.modalback{background:#050705dd}
+.modal{background:#151a16;border:1px solid #465342;border-radius:18px}
+.close{background:#202820;border-color:#3c493a}
+#toast{background:#1a2319;border:1px solid #c7f36b;color:#f4f6ef}
+footer{color:#778276}
+@media(max-width:850px){
+ .app{padding:0 12px 22px}
+ .topbar{margin:0 -12px 16px;grid-template-columns:1fr auto;gap:8px;padding:10px 12px}
+ .brand{grid-column:1;grid-row:1}
+ .clock{grid-column:2;grid-row:1}
+ .nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;min-width:62px}
+ .dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"feat" "lib" "deck";gap:14px}
+ .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.75fr);align-items:center;gap:12px}
+ .poster{aspect-ratio:5/4}
+ .launch{margin:0;align-self:center}
+}
+@media(max-width:520px){
+ .app{padding:0 8px 18px}
+ .topbar{margin:0 -8px 13px;padding:9px 9px}
+ .brand{font-size:15px;letter-spacing:.14em}
+ .logo{width:29px;height:29px}
+ .clock{font-size:13px}
+ .nav button{padding:7px 9px;min-width:56px;font-size:9px}
+ .nav svg{width:19px;height:19px}
+ .feature{grid-template-columns:1fr;gap:10px;padding:10px;border-radius:16px}
+ .poster{aspect-ratio:16/9}
+ .poster-art strong{font-size:36px}
+ .launch{padding:12px}
+ .shelf{gap:9px}
+ .shelf .game{flex-basis:124px}
+ .deck{grid-template-columns:1fr;gap:10px}
+ .stats{border-left:0;border-top:1px solid #303a32;padding:10px 0 0;gap:22px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sectionhead{gap:8px}
+ .spread{align-items:flex-start}
+ .gamearea{min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+</style>
+<script id="fiveplay-android-cloud-status">
+(()=> {
+ const b=document.getElementById('fp-cloud-check');
+ if(!b || b.dataset.bound) return;
+ b.dataset.bound='1';
+ b.addEventListener('click',async()=>{
+   const out=document.getElementById('fp-android-cloud-status');
+   const api=(window.FIVEPLAY_CLOUD_API||'').trim().replace(/\/$/,'');
+   if(!api){out.textContent='Backend manzili sozlanmagan. Android host va API manzili ulangach, bu tugma server holatini tekshiradi.';return;}
+   out.textContent='Server tekshirilmoqda…';
+   try{
+     const r=await fetch(api+'/health',{headers:{'Accept':'application/json'}});
+     const d=await r.json();
+     out.textContent=r.ok && d.status==='ok' ? 'Backend javob berdi. Android host holati: '+(d.androidHost||'ulanmagan') : 'Backend javob berdi, lekin Android host hali tayyor emas.';
+   }catch(e){out.textContent='Serverga ulanib bo‘lmadi. API manzili, internet yoki backend holatini tekshiring.';}
+ });
+})();
+</script>
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+document.addEventListener('DOMContentLoaded',()=>{
+ const canvas=document.getElementById('fpCityCanvas'),wrap=document.getElementById('fpCityWrap');
+ if(!canvas||!wrap)return;
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x070b1a);scene.fog=new THREE.FogExp2(0x10152b,0.009);
+ const camera=new THREE.PerspectiveCamera(62,1,0.1,500);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.shadowMap.enabled=false;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0x9dcaff,0x171226,2.0));
+ const key=new THREE.DirectionalLight(0x8fdcff,1.2);key.position.set(30,60,20);scene.add(key);
+ const neon=new THREE.PointLight(0x7b35ff,45,100);neon.position.set(0,18,0);scene.add(neon);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.MeshStandardMaterial({color:0x101522,roughness:0.95}));ground.rotation.x=-Math.PI/2;ground.position.y=-0.08;scene.add(ground);
+ const grid=new THREE.GridHelper(240,48,0x27465e,0x1a2b42);grid.position.y=0.01;scene.add(grid);
+ const roadMat=new THREE.MeshStandardMaterial({color:0x090e19,roughness:0.9});
+ for(let k=-4;k<=4;k+=2){const road=new THREE.Mesh(new THREE.PlaneGeometry(240,10),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,0.02,k*12);scene.add(road);const cross=new THREE.Mesh(new THREE.PlaneGeometry(10,240),roadMat);cross.rotation.x=-Math.PI/2;cross.position.set(k*12,0.021,0);scene.add(cross);}
+ const buildingMats=[0x17223a,0x20203b,0x142d3b,0x29213d].map(c=>new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.65}));
+ const glowMats=[0x18dfff,0xff3fcf,0x8d6bff].map(c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:2.2}));
+ for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++){if(Math.abs(x)%2===0&&Math.abs(z)%2===0)continue;const h=8+((Math.abs(x*13+z*7)*17)%35),w=5+((Math.abs(x*9+z*3)*3)%5);const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),buildingMats[Math.abs(x*3+z)%buildingMats.length]);b.position.set(x*18,h/2,z*18);scene.add(b);const strip=new THREE.Mesh(new THREE.BoxGeometry(w*.82,.18,w*.82),glowMats[Math.abs(x+z)%3]);strip.position.set(b.position.x,h*.65,b.position.z);scene.add(strip);for(let yy=2;yy<h-1;yy+=3){const win=new THREE.Mesh(new THREE.BoxGeometry(w*.84,.12,.08),glowMats[(Math.abs(x+z+yy))%3]);win.position.set(b.position.x,yy,b.position.z+w/2+.05);scene.add(win);}}
+ // Low-poly player and pedestrians
+ const humanGeo=new THREE.CapsuleGeometry(.34,.85,3,6),headGeo=new THREE.SphereGeometry(.22,7,6);
+ const humanMats=[0x28d9ff,0xff4bd2,0x9b83ff,0xf3b85c,0x8ce6bd].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.8}));
+ function makePerson(mat){const g=new THREE.Group();const body=new THREE.Mesh(humanGeo,mat);body.position.y=.82;g.add(body);const head=new THREE.Mesh(headGeo,new THREE.MeshStandardMaterial({color:0xd8b6a1,roughness:1}));head.position.y=1.55;g.add(head);return g;}
+ const npcs=[];for(let i=0;i<60;i++){const p=makePerson(humanMats[i%humanMats.length]);const a=i*2.399,rad=8+(i%7)*5;p.position.set(Math.cos(a)*rad,0,Math.sin(a)*rad);p.userData={a,speed:.22+(i%5)*.035,r:rad,phase:i};scene.add(p);npcs.push(p);}
+ // Cars: lightweight box meshes, independently moving on city lanes
+ const cars=[],carMats=[0x14b9d2,0xe344a7,0x8a75ff,0xe7a84c,0x9ed5e5].map(c=>new THREE.MeshStandardMaterial({color:c,metalness:.55,roughness:.35,emissive:c,emissiveIntensity:.16}));
+ for(let i=0;i<36;i++){const g=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(2.0,.72,3.8),carMats[i%carMats.length]);shell.position.y=.72;g.add(shell);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.65,1.7),new THREE.MeshStandardMaterial({color:0x18263a,metalness:.6,roughness:.2}));cabin.position.set(0,1.35,-.15);g.add(cabin);const lightMat=new THREE.MeshBasicMaterial({color:0x4deaff});for(const x of [-.65,.65]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.35,.15,.08),lightMat);lamp.position.set(x,.72,1.94);g.add(lamp);}const lane=(i%4)*12-18;g.position.set(-105+(i*17)%210,.0,lane);g.rotation.y=(i%2)?Math.PI/2:0;g.userData={lane,speed:3+(i%6)*.45,axis:(i%2),dir:(i%3===0?-1:1)};scene.add(g);cars.push(g);}
+ const player=makePerson(new THREE.MeshStandardMaterial({color:0xf7f7ff,emissive:0x183a65,emissiveIntensity:.4}));player.position.set(0,0,0);scene.add(player);
+ const state={forward:false,back:false,left:false,right:false,gas:false,brake:false,driving:false,car:null,speed:0,mx:0,my:0,cx:0,cy:0};
+ let cameraYaw=0,cameraPitch=5.2;
+ function bindStick(id,knobId,onMove){const base=document.getElementById(id),knob=document.getElementById(knobId);if(!base||!knob)return;let pid=null;const move=e=>{if(pid!==e.pointerId)return;const r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,limit=r.width*.34;let x=(e.clientX-cx)/limit,y=(e.clientY-cy)/limit;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}knob.style.transform='translate('+x*limit+'px,'+y*limit+'px)';onMove(x,y);};const end=e=>{if(pid!==e.pointerId)return;pid=null;knob.style.transform='translate(0px,0px)';onMove(0,0);};base.addEventListener('pointerdown',e=>{pid=e.pointerId;base.setPointerCapture(pid);move(e);});base.addEventListener('pointermove',move);base.addEventListener('pointerup',end);base.addEventListener('pointercancel',end);}
+ bindStick('fpLeftStick','fpLeftKnob',(x,y)=>{state.mx=x;state.my=y;});
+ bindStick('fpRightStick','fpRightKnob',(x,y)=>{state.cx=x;state.cy=y;});
+ const hold=(id,k)=>{const el=document.getElementById(id);if(!el)return;let active=null;const release=e=>{if(active!==null&&e.pointerId!==active)return;active=null;state[k]=false;};el.addEventListener('pointerdown',e=>{e.preventDefault();active=e.pointerId;state[k]=true;try{el.setPointerCapture(active);}catch(_){}});el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',()=>{active=null;state[k]=false;});};
+ hold('fpCityGas','gas');hold('fpCityBrake','brake');
+ document.getElementById('fpCityAction').addEventListener('click',()=>{if(state.driving)state.speed*=.65;else state.mx=state.my=0;});
+
+ const camTarget=new THREE.Vector3(),camPos=new THREE.Vector3();
+ function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(wrap);resize();
+ function setMove(k,v){state[k]=v;}
+ document.querySelectorAll('[data-city-move]').forEach(b=>{const k=b.dataset.cityMove;const down=e=>{e.preventDefault();setMove(k,true);};const up=e=>{e.preventDefault();setMove(k,false);};b.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,up));});
+ const keyMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyE:'interact'};
+ window.addEventListener('keydown',e=>{const k=keyMap[e.code];if(k==='interact'){toggleCar();return;}if(k){e.preventDefault();state[k]=true;}});
+ window.addEventListener('keyup',e=>{const k=keyMap[e.code];if(k&&k!=='interact')state[k]=false;});
+ function toggleCar(){if(state.driving){state.driving=false;player.visible=true;if(state.car){player.position.copy(state.car.position);player.position.x+=2.8;}state.car=null;document.getElementById('fpCityMode').textContent='PIYODA';return;}let best=null,dist=5;for(const c of cars){const d=c.position.distanceTo(player.position);if(d<dist){best=c;dist=d;}}if(best){state.car=best;state.driving=true;player.visible=false;document.getElementById('fpCityMode').textContent='HAYDOVCHI';}}
+ document.getElementById('fpCityEnter').addEventListener('click',toggleCar);
+ document.getElementById('cityReset').addEventListener('click',()=>{state.driving=false;state.car=null;player.visible=true;player.position.set(0,0,0);state.speed=0;});
+ let last=performance.now();
+ function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
+  if(state.driving&&state.car){if(state.gas||state.forward)state.speed=Math.min(17,state.speed+12*dt);else if(state.brake||state.back)state.speed=Math.max(-5,state.speed-18*dt);else state.speed*=.96;if(state.left||state.mx<-.18)state.car.rotation.y+=1.6*dt;if(state.right||state.mx>.18)state.car.rotation.y-=1.6*dt;const dir=new THREE.Vector3(Math.sin(state.car.rotation.y),0,Math.cos(state.car.rotation.y));state.car.position.addScaledVector(dir,state.speed*dt);player.position.copy(state.car.position);}
+  else{const v=new THREE.Vector3((state.right?1:0)-(state.left?1:0)+state.mx,0,(state.back?1:0)-(state.forward?1:0)-state.my);if(v.lengthSq()){v.clampLength(0,1).applyAxisAngle(new THREE.Vector3(0,1,0),cameraYaw).multiplyScalar(5.5*dt);player.position.add(v);player.rotation.y=Math.atan2(v.x,v.z);}}
+  for(const p of npcs){p.userData.a+=p.userData.speed*dt*.12;p.position.x=Math.cos(p.userData.a)*p.userData.r;p.position.z=Math.sin(p.userData.a)*p.userData.r;p.rotation.y=-p.userData.a;}
+  for(const c of cars){if(c===state.car)continue;const d=c.userData.speed*dt*c.userData.dir;if(c.userData.axis===0){c.position.x+=d;if(c.position.x>112)c.position.x=-112;if(c.position.x< -112)c.position.x=112;}else{c.position.z+=d;if(c.position.z>112)c.position.z=-112;if(c.position.z< -112)c.position.z=112;}}
+  cameraYaw-=state.cx*dt*2.2;cameraPitch=Math.max(2.8,Math.min(9,cameraPitch+state.cy*dt*2));const focus=state.driving&&state.car?state.car:player;camTarget.set(focus.position.x,focus.position.y+1.1,focus.position.z);const yaw=focus.rotation.y+cameraYaw;camPos.set(focus.position.x-Math.sin(yaw)*8,cameraPitch,focus.position.z-Math.cos(yaw)*8);camera.position.lerp(camPos,.12);camera.lookAt(camTarget);renderer.render(scene,camera);
+ }
+ document.getElementById('fpCityLoading').style.display='none';requestAnimationFrame(animate);
+ window.addEventListener('pagehide',()=>renderer.dispose(),{once:true});
+});
+</script>
+</body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
+$('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
+$('search').addEventListener('input',renderLibrary);
+$('blur').addEventListener('change',e=>document.documentElement.style.setProperty('--blur',e.target.value+'px'));
+$('clearLibrary').onclick=async()=>{if(!confirm('Barcha saqlangan o‘yinlarni kutubxonadan o‘chirasizmi?'))return;library=[];try{const d=await db();d.transaction('games','readwrite').objectStore('games').clear()}catch(e){}renderLibrary();toast('Kutubxona tozalandi')};
+let remotePeer=null,remoteConn=null,remoteRole=null;
+function sendKey(key,action){if(remoteConn&&remoteConn.open)remoteConn.send({type:'key',key,action});if(friendConn&&friendConn.open)friendConn.send({type:'key',key,action})}
+function sendRain(enabled){if(remoteConn&&remoteConn.open)remoteConn.send({type:'rain',enabled});if(friendConn&&friendConn.open)friendConn.send({type:'rain',enabled})}
+const buttonLayoutDefaults={};let individualLayout={};let editButtons=false;function getPadButtons(){return [...document.querySelectorAll('#controllerPanel [data-key],#controllerPanel [data-keys]')]}function loadIndividualLayout(){try{individualLayout=JSON.parse(localStorage.getItem('fp-individual-button-layout')||'{}')}catch(e){individualLayout={}}const buttons=getPadButtons();buttons.forEach((b,i)=>{const id='padbtn-'+i;b.dataset.layoutKey=id;const v=individualLayout[id]||{};b.style.setProperty('--btn-x',(v.x||0)+'px');b.style.setProperty('--btn-y',(v.y||0)+'px');b.style.setProperty('--btn-size',String((v.size||100)/100));buttonLayoutDefaults[id]={x:0,y:0,size:100}});const sel=$('individualButtonSelect');sel.innerHTML=buttons.map((b,i)=>'<option value="'+b.dataset.layoutKey+'">'+(b.textContent.trim().replace(/\\s+/g,' ').slice(0,24)||('Tugma '+(i+1)))+'</option>').join('');updateIndividualSize()}function saveIndividualLayout(){localStorage.setItem('fp-individual-button-layout',JSON.stringify(individualLayout))}function updateIndividualSize(){const id=$('individualButtonSelect').value,v=individualLayout[id]||{size:100};$('individualButtonSize').value=v.size||100;getPadButtons().forEach(b=>b.classList.toggle('layout-selected',editButtons&&b.dataset.layoutKey===id))}function setButtonEditMode(on){editButtons=on;$('remotePad').classList.toggle('editing',on);updateIndividualSize()}function setupPad(){getPadButtons().forEach(b=>{const keys=(b.dataset.keys||b.dataset.key||'').split(',').filter(Boolean);let drag=null;b.addEventListener('pointerdown',e=>{if(editButtons){e.preventDefault();e.stopPropagation();const id=b.dataset.layoutKey,v=individualLayout[id]||{x:0,y:0,size:100};drag={x:e.clientX,y:e.clientY,baseX:v.x||0,baseY:v.y||0};b.setPointerCapture?.(e.pointerId);return}e.preventDefault();b.classList.add('pressed');keys.forEach(k=>sendKey(k,'down'))});b.addEventListener('pointermove',e=>{if(!drag)return;const id=b.dataset.layoutKey;individualLayout[id]={...(individualLayout[id]||{size:100}),x:Math.round(drag.baseX+e.clientX-drag.x),y:Math.round(drag.baseY+e.clientY-drag.y)};b.style.setProperty('--btn-x',individualLayout[id].x+'px');b.style.setProperty('--btn-y',individualLayout[id].y+'px')});const up=e=>{if(drag){drag=null;saveIndividualLayout();return}b.classList.remove('pressed');keys.forEach(k=>sendKey(k,'up'))};['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(t=>b.addEventListener(t,up))})}
+function applyPadSettings(){const pad=$('remotePad');if(!pad)return;const layout=localStorage.getItem('fp-pad-layout')||'left';const size=Number(localStorage.getItem('fp-pad-size')||100);const opacity=Number(localStorage.getItem('fp-pad-opacity')||90);pad.classList.toggle('layout-reversed',layout==='right');pad.style.setProperty('--pad-scale',String(size/100));pad.style.setProperty('--pad-opacity',String(opacity/100));$('padLayout').value=layout;$('padSize').value=size;$('padOpacity').value=opacity}
+function setRainEffect(enabled){const area=$('gameArea');if(!area)return;let overlay=area.querySelector('.fp-rain-overlay');if(enabled&&!overlay){overlay=document.createElement('div');overlay.className='fp-rain-overlay';overlay.setAttribute('aria-hidden','true');area.appendChild(overlay)}else if(!enabled&&overlay)overlay.remove()}
+function status(s){$('connectionStatus').textContent=s}
+function peerError(e){const code=e&&e.type||'unknown';status('Ulanish xatosi: '+code);toast(code==='peer-unavailable'?'TV kodi topilmadi. TV rejimini qayta yoqing.':code==='network'?'Internet yoki WebRTC tarmog‘ini tekshiring.':'Ulanish xatosi: '+code)}
+function closePeer(){if(remoteConn){try{remoteConn.close()}catch(e){}remoteConn=null}if(remotePeer){try{remotePeer.destroy()}catch(e){}remotePeer=null}}
+function dispatchGameKey(d){
+ if(!d||d.type!=='key')return;
+ const code=String(d.key||''),type=d.action==='down'?'keydown':'keyup';
+ const key=code==='Space'?' ':code==='ShiftLeft'?'Shift':code==='ControlLeft'?'Control':code==='AltLeft'?'Alt':code.startsWith('Key')?code.slice(3).toLowerCase():code.startsWith('Digit')?code.slice(5):code;
+ const init={key,code,bubbles:true,cancelable:true,composed:true,repeat:false};
+ const frame=$('gameArea').querySelector('iframe');
+ if(frame){
+  try{const doc=frame.contentDocument;if(doc){doc.dispatchEvent(new KeyboardEvent(type,init));doc.activeElement?.dispatchEvent(new KeyboardEvent(type,init));}}catch(e){}
+  try{frame.contentWindow.postMessage({type:'fiveplay-key',key,code,action:d.action},'*')}catch(e){}
+ }
+ window.dispatchEvent(new KeyboardEvent(type,init));
+ document.dispatchEvent(new KeyboardEvent(type,init));
+}
+function acceptController(c){if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d)return;if(d.type==='rain'){setRainEffect(!!d.enabled);return}if(d.type==='fps'){applyFPSPreference(d.fps,false);return}dispatchGameKey(d)});c.on('close',()=>{if(remoteConn===c)remoteConn=null;status('Telefon uzildi — qayta ulanish kutilmoqda')});c.on('error',peerError)}
+function startHost(){if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='host';showDeviceMode('tv');status('TV rejimi ochilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',id=>{const link=location.href.split('#')[0].split('?')[0]+'?fiveplay-pad='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('TV tayyor · telefonni ulang')});remotePeer.on('connection',acceptController);remotePeer.on('disconnected',()=>status('Server bilan aloqa uzildi — qayta urinilmoqda'));remotePeer.on('error',peerError)}
+function startPhone(id){
+ id=String(id||'').trim();
+ if(!id){toast('TV ulanish kodini kiriting');return}
+ if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}
+ closePeer();remoteRole='phone';showDeviceMode('phone');
+ $('controllerPanel').style.display='block';$('manualPeerId').value=id;
+ status('TV kodi tekshirilmoqda...');
+ remotePeer=new Peer(undefined,{debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});
+ remotePeer.on('open',()=>{
+  status('TV ga ulanmoqda...');
+  remoteConn=remotePeer.connect(id,{reliable:true,serialization:'json'});
+  remoteConn.on('open',()=>{
+   status('TV ga ulandi ✓');
+   $('controllerPanel').style.display='block';
+   const pad=$('remotePad');if(pad){pad.classList.add('fp-pad-ready');setTimeout(()=>pad.scrollIntoView({behavior:'smooth',block:'center'}),180)}
+  });
+  remoteConn.on('data',d=>{if(d&&d.type==='game-mode'){if(window.fpSetIslandPadMode)window.fpSetIslandPadMode(d.game==='island');else window.fpPendingGameMode=d.game}});remoteConn.on('close',()=>status('TV bilan aloqa uzildi'));
+  remoteConn.on('error',peerError);
+ });
+ remotePeer.on('disconnected',()=>status('Server aloqasi uzildi'));
+ remotePeer.on('error',peerError);
+}
+function showDeviceMode(mode){$('deviceModePicker').style.display='none';$('tvModePanel').style.display=mode==='tv'?'block':'none';$('phoneModePanel').style.display=mode==='phone'?'block':'none';if(mode==='phone')$('manualPeerId').focus()}$('selectTvMode').onclick=()=>showDeviceMode('tv');$('selectPhoneMode').onclick=()=>showDeviceMode('phone');$('backToModesTv').onclick=()=>{$('tvModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('backToModesPhone').onclick=()=>{$('phoneModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('hostMode').onclick=startHost;$('manualConnect').onclick=()=>startPhone($('manualPeerId').value);$('manualPeerId').addEventListener('keydown',e=>{if(e.key==='Enter')startPhone(e.target.value)});
+let friendPeer=null, friendConn=null, friendRoomId='';
+function friendSlug(value){
+ const raw=String(value||'').trim().toLowerCase();
+ return raw.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,14);
+}
+function closeFriendPeer(){
+ try{if(friendConn)friendConn.close()}catch(e){}
+ try{if(friendPeer)friendPeer.destroy()}catch(e){}
+ friendConn=null;friendPeer=null;
+}
+function createFriendRoom(){
+ const nickname=$('friendNick').value.trim(), slug=friendSlug(nickname);
+ if(!slug){toast('Avval taxallus kiriting');return}
+ if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}
+ closeFriendPeer();
+ const id='fp-'+slug+'-'+Math.random().toString(36).slice(2,6);
+ friendPeer=new Peer(id,{debug:1}); friendRoomId=id;
+ friendPeer.on('open',pid=>{
+  const invite=location.href.split('#')[0].split('?')[0]+'?friend='+encodeURIComponent(pid);
+  $('friendRoomCode').textContent=pid;
+  $('friendQr').innerHTML='<img alt="Do‘st taklif QR" style="width:132px;height:132px;background:white;padding:5px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(invite)+'">';
+  $('friendInvite').style.display='block';
+  $('friendRoomStatus').textContent=nickname+' xonasi ochiq · do‘st kutilmoqda';
+  $('friendResults').textContent='Xona yaratildi. Do‘stingiz taxallus orqali qidirishi yoki QR-kodni skanerlashi mumkin.';
+ });
+ friendPeer.on('connection',connection=>{
+  friendConn=connection;
+  connection.on('open',()=>{$('friendRoomStatus').textContent='Do‘st ulandi: '+(connection.metadata?.nickname||'mehmon')});
+  connection.on('data',data=>{if(data&&data.type==='key')dispatchGameKey(data);if(data&&data.type==='rain')setRainEffect(!!data.enabled);if(data&&data.type==='fps')applyFPSPreference(data.fps,false)}); connection.on('close',()=>{$('friendRoomStatus').textContent='Do‘st uzildi'});
+ });
+ friendPeer.on('error',error=>{ $('friendRoomStatus').textContent='Ulanish xatosi: '+error.type; });
+}
+function searchFriendRooms(){
+ const slug=friendSlug($('friendSearchName').value);
+ if(!slug){toast('Qidirish uchun taxallus kiriting');return}
+ if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}
+ const temp=new Peer(undefined,{debug:0});
+ $('friendResults').textContent='Xonalar qidirilmoqda…';
+ temp.on('open',()=>{
+  temp.listAllPeers(ids=>{
+   const matches=(ids||[]).filter(id=>id.indexOf('fp-'+slug+'-')===0);
+   if(matches.length){
+    $('friendResults').innerHTML=matches.map(id=>'<div class="row" style="justify-content:space-between;margin:7px 0;padding:9px;border:1px solid #ffffff22;border-radius:10px"><span>'+id+'</span><button class="primary" data-friend-join="'+id+'">Ulanish</button></div>').join('');
+   }else{$('friendResults').textContent='Bu taxallus bo‘yicha ochiq xona topilmadi.'}
+   temp.destroy();
+  });
+ });
+ temp.on('error',()=>{ $('friendResults').textContent='Qidiruv serveri javob bermadi.'; try{temp.destroy()}catch(e){} });
+}
+function joinFriendRoom(id){
+ if(!window.Peer)return;
+ closeFriendPeer();
+ friendPeer=new Peer(undefined,{debug:1});
+ friendPeer.on('open',()=>{
+  friendConn=friendPeer.connect(id,{reliable:true,metadata:{nickname:$('friendNick').value.trim()||'Mehmon'}});
+  friendConn.on('open',()=>{showDeviceMode('phone');$('controllerPanel').style.display='block';$('friendResults').textContent='Xonaga ulandingiz. Masofaviy pult orqali mezbon ekranidagi o‘yinni boshqarishingiz mumkin.'});
+  friendConn.on('close',()=>{$('friendResults').textContent='Xona aloqasi uzildi.'});
+ });
+ friendPeer.on('error',()=>toast('Do‘st xonasiga ulanib bo‘lmadi'));
+}
+$('createFriendRoom').addEventListener('click',createFriendRoom);
+$('searchFriendRooms').addEventListener('click',searchFriendRooms);
+$('friendResults').addEventListener('click',event=>{
+ const button=event.target.closest('[data-friend-join]');
+ if(button)joinFriendRoom(button.dataset.friendJoin);
+});
+$('copyFriendCode').addEventListener('click',()=>{
+ if(friendRoomId&&navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(friendRoomId).then(()=>toast('Xona kodi nusxalandi')).catch(()=>toast('Kodni qo‘lda nusxalang'));
+ }
+});
+const inviteParams=new URLSearchParams(location.search);
+const friendInviteId=inviteParams.get('fiveplay-friend');
+const controllerInviteId=inviteParams.get('fiveplay-pad');
+if(friendInviteId){
+ go('connect');
+ $('friendInvite').style.display='block';
+ $('friendRoomCode').textContent=friendInviteId;
+ $('friendRoomStatus').textContent='Taklif havolasi orqali xonaga ulanmoqda…';
+ joinFriendRoom(friendInviteId);
+}else if(controllerInviteId){
+ go('connect');
+ showDeviceMode('phone');
+ startPhone(controllerInviteId);
+}
+
+setupPad();loadIndividualLayout();
+// Ordinary visits always open Home; only explicit new QR parameters enter pairing.
+if(!controllerInviteId && !friendInviteId){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='home'));
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='home'));
+}
+/* FivePlay shared FPS target + TV controller sync */
+(function(){
+ const allowed=[20,30,40,60,70,90,120,190];
+ function validFPS(v){const n=Number(v);return allowed.includes(n)?n:60}
+ window.fpTargetFPS=validFPS(localStorage.getItem('fp-target-fps')||60);
+ function paintFPS(){
+  const s=$('fp-fps-select'),r=$('remoteFpsSelect'),v=window.fpTargetFPS;
+  if(s)s.value=String(v);if(r)r.value=String(v);
+  const note=$('fp-fps-status');
+  if(note)note.textContent=v+' FPS maqsadi tanlandi. Bu so‘rovni faqat FivePlay bilan integratsiyalashgan o‘yin yoki o‘yinning o‘z sozlamasi amalga oshiradi; tashqi iframe FPS’ini majburan o‘zgartirib bo‘lmaydi.';
+ }
+ window.applyFPSPreference=function(value,notify=true){
+  const fps=validFPS(value);window.fpTargetFPS=fps;
+  try{localStorage.setItem('fp-target-fps',String(fps))}catch(e){}
+  document.documentElement.style.setProperty('--fp-target-fps',String(fps));
+  window.dispatchEvent(new CustomEvent('fiveplay:fpschange',{detail:{fps}}));
+  const frame=$('gameArea')?.querySelector('iframe');
+  try{if(frame){frame.contentWindow.postMessage({type:'fiveplay-fps',fps},'*');const d=frame.contentDocument;if(d)d.dispatchEvent(new CustomEvent('fiveplay:fpschange',{detail:{fps},bubbles:true}))}}catch(e){}
+  if(notify&&remoteConn&&remoteConn.open)remoteConn.send({type:'fps',fps});
+  paintFPS();
+ };
+ const s=$('fp-fps-select'),r=$('remoteFpsSelect');
+ if(s)s.addEventListener('change',e=>{applyFPSPreference(e.target.value,true);toast('FPS maqsadi: '+window.fpTargetFPS)});
+ if(r)r.addEventListener('change',e=>{applyFPSPreference(e.target.value,true);toast('TV FPS maqsadi yuborildi: '+window.fpTargetFPS)});
+ paintFPS();
+ const l=$('settingsPadLayout'),z=$('settingsPadSize'),o=$('settingsPadOpacity');
+ function syncPadSettings(){
+  const layout=localStorage.getItem('fp-pad-layout')||'left',size=Number(localStorage.getItem('fp-pad-size')||100),opacity=Number(localStorage.getItem('fp-pad-opacity')||90);
+  if(l)l.value=layout;if(z)z.value=size;if(o)o.value=opacity;
+  if($('settingsPadSizeOut'))$('settingsPadSizeOut').textContent=size+'%';
+  if($('settingsPadOpacityOut'))$('settingsPadOpacityOut').textContent=opacity+'%';
+  const remote=$('remotePad');if(remote){remote.classList.toggle('layout-reversed',layout==='right');remote.style.setProperty('--pad-scale',String(size/100));remote.style.setProperty('--pad-opacity',String(opacity/100))}
+ }
+ if(l)l.addEventListener('change',()=>{localStorage.setItem('fp-pad-layout',l.value);syncPadSettings()});
+ if(z)z.addEventListener('input',()=>{localStorage.setItem('fp-pad-size',z.value);syncPadSettings()});
+ if(o)o.addEventListener('input',()=>{localStorage.setItem('fp-pad-opacity',o.value);syncPadSettings()});
+ $('settingsOpenJoystick')?.addEventListener('click',()=>{go('connect');showDeviceMode(remoteRole==='phone'?'phone':'tv')});
+ $('settingsResetJoystick')?.addEventListener('click',()=>{
+  ['fp-pad-layout','fp-pad-size','fp-pad-opacity','fp-target-fps'].forEach(k=>localStorage.removeItem(k));
+  applyFPSPreference(60,true);if(l)l.value='left';if(z)z.value='100';if(o)o.value='90';syncPadSettings();toast('Joystick va FPS sozlamalari tiklandi');
+ });
+ syncPadSettings();
+})();
+/* PLAYSTATION GLASS CONTROLLER HANDLERS v1 */
+(function(){
+ const byId=id=>document.getElementById(id);
+ const openController=()=>{
+  const panel=byId('controllerPanel');
+  if(panel)panel.style.display='block';
+  const pad=byId('remotePad');
+  if(pad){pad.scrollIntoView({behavior:'smooth',block:'center'});pad.classList.add('fp-pad-ready')}
+ };
+ const openEditor=()=>{
+  const panel=byId('controllerPanel');if(panel)panel.style.display='block';
+  const edit=byId('editIndividualButtons');if(edit){edit.checked=true;edit.dispatchEvent(new Event('change'))}
+  const pad=byId('remotePad');if(pad)pad.scrollIntoView({behavior:'smooth',block:'center'});
+ };
+ byId('fpOpenRemotePad')?.addEventListener('click',openController);
+ document.querySelectorAll('.fpOpenPadEditor').forEach(b=>b.addEventListener('click',openEditor));
+ byId('padEdit')?.addEventListener('click',openEditor);
+ byId('padClose')?.addEventListener('click',()=>{const p=byId('controllerPanel');if(p)p.style.display='none'});
+ byId('settingsPadLayout')?.addEventListener('change',e=>{localStorage.setItem('fp-pad-layout',e.target.value);applyPadSettings()});
+ byId('settingsPadSize')?.addEventListener('input',e=>{localStorage.setItem('fp-pad-size',e.target.value);byId('settingsPadSizeOut').textContent=e.target.value+'%';if(byId('padSize'))byId('padSize').value=e.target.value;applyPadSettings()});
+ byId('settingsPadOpacity')?.addEventListener('input',e=>{localStorage.setItem('fp-pad-opacity',e.target.value);byId('settingsPadOpacityOut').textContent=e.target.value+'%';if(byId('padOpacity'))byId('padOpacity').value=e.target.value;applyPadSettings()});
+ byId('settingsOpenJoystick')?.addEventListener('click',()=>{go('connect');showDeviceMode('phone');openController()});
+ byId('settingsResetJoystick')?.addEventListener('click',()=>{localStorage.removeItem('fp-pad-layout');localStorage.removeItem('fp-pad-size');localStorage.removeItem('fp-pad-opacity');localStorage.removeItem('fp-individual-button-layout');if(byId('padLayout'))byId('padLayout').value='left';if(byId('padSize'))byId('padSize').value=100;if(byId('padOpacity'))byId('padOpacity').value=90;if(byId('settingsPadLayout'))byId('settingsPadLayout').value='left';if(byId('settingsPadSize'))byId('settingsPadSize').value=100;if(byId('settingsPadOpacity'))byId('settingsPadOpacity').value=90;if(byId('settingsPadSizeOut'))byId('settingsPadSizeOut').textContent='100%';if(byId('settingsPadOpacityOut'))byId('settingsPadOpacityOut').textContent='90%';applyPadSettings();toast('Joystick sozlamalari tiklandi')});
+ const sync=()=>{if(!byId('settingsPadLayout'))return;byId('settingsPadLayout').value=localStorage.getItem('fp-pad-layout')||'left';byId('settingsPadSize').value=localStorage.getItem('fp-pad-size')||100;byId('settingsPadOpacity').value=localStorage.getItem('fp-pad-opacity')||90;byId('settingsPadSizeOut').textContent=byId('settingsPadSize').value+'%';byId('settingsPadOpacityOut').textContent=byId('settingsPadOpacity').value+'%'};
+ sync();
+})();
+$('editIndividualButtons').addEventListener('change',e=>setButtonEditMode(e.target.checked));$('individualButtonSelect').addEventListener('change',updateIndividualSize);$('individualButtonSize').addEventListener('input',e=>{const id=$('individualButtonSelect').value;if(!id)return;individualLayout[id]={...(individualLayout[id]||{x:0,y:0}),size:Number(e.target.value)};const b=getPadButtons().find(x=>x.dataset.layoutKey===id);if(b)b.style.setProperty('--btn-size',String(Number(e.target.value)/100));saveIndividualLayout()});$('resetIndividualButton').onclick=()=>{const id=$('individualButtonSelect').value;if(!id)return;delete individualLayout[id];const b=getPadButtons().find(x=>x.dataset.layoutKey===id);if(b){b.style.setProperty('--btn-x','0px');b.style.setProperty('--btn-y','0px');b.style.setProperty('--btn-size','1')}saveIndividualLayout();updateIndividualSize()};$('resetAllIndividualButtons').onclick=()=>{individualLayout={};loadIndividualLayout();saveIndividualLayout();toast('Barcha tugmalar tiklandi')};applyPadSettings();$('padLayout').addEventListener('change',e=>{localStorage.setItem('fp-pad-layout',e.target.value);applyPadSettings()});$('padSize').addEventListener('input',e=>{localStorage.setItem('fp-pad-size',e.target.value);applyPadSettings()});$('padOpacity').addEventListener('input',e=>{localStorage.setItem('fp-pad-opacity',e.target.value);applyPadSettings()});let rainOn=false;$('rainToggle').addEventListener('click',()=>{rainOn=!rainOn;$('rainToggle').setAttribute('aria-pressed',String(rainOn));$('rainToggle').textContent=rainOn?'🌧 YOMG‘IR: YOQILDI':'🌧 YOMG‘IR: O‘CHIQ';sendRain(rainOn)});// Legacy ?controller= links are ignored. Only the current fiveplay-pad QR opens the joystick.
+renderLibrary();loadDB();
+
+/* FivePlay interaction audio and animated particle layer */
+(()=>{const $=id=>document.getElementById(id);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ctx=null,level=65;try{level=Number(localStorage.getItem('fp-ui-volume')??65)}catch(e){}
+const slider=$('fp-volume');if(slider){slider.value=level;slider.addEventListener('input',()=>{level=+slider.value;try{localStorage.setItem('fp-ui-volume',level)}catch(e){}})}
+function tone(freq,end,dur=.075){if(!level)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11*level/100,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur+.01)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button,.game,[data-page]');if(b)tone(b.matches('.primary,#launchBtn')?430:680,b.matches('.primary,#launchBtn')?920:1050,.065)},true);
+const cv=$('fp-glass-fx'),c=cv&&cv.getContext('2d');if(cv&&c&&!reduce){let w,h,pts=[];const resize=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight;pts=Array.from({length:Math.min(65,Math.floor(w*h/18000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.5,v:Math.random()*.28+.08,p:Math.random()*6.28}))};resize();addEventListener('resize',resize);(function draw(){c.clearRect(0,0,w,h);for(const p of pts){p.y-=p.v;p.p+=.018;if(p.y<0){p.y=h;p.x=Math.random()*w}c.globalAlpha=.18+Math.sin(p.p)*.13;c.fillStyle=p.p%2?'#58d9ff':'#c17aff';c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.fill()}requestAnimationFrame(draw)})()}
+const intro=$('fp-intro'),introCanvas=$('fp-intro-fx');if(introCanvas&&!reduce){const ic=introCanvas.getContext('2d');let iw,ih,stars=[];const fit=()=>{iw=introCanvas.width=innerWidth;ih=introCanvas.height=innerHeight;stars=Array.from({length:Math.min(150,Math.floor(iw*ih/6500))},()=>({x:Math.random()*iw,y:Math.random()*ih,z:Math.random()*1.7+.25,sp:Math.random()*1.8+.35}))};fit();addEventListener('resize',fit);(function fly(){if(!introCanvas.isConnected)return;ic.clearRect(0,0,iw,ih);for(const p of stars){p.y-=p.sp*1.6;p.x+=(p.x-iw/2)*.0005;if(p.y<0){p.y=ih;p.x=Math.random()*iw}ic.globalAlpha=.2+p.z*.3;ic.fillStyle=p.z>1.2?'#ff58c2':'#65dcff';ic.fillRect(p.x,p.y,p.z,p.z*4)}requestAnimationFrame(fly)})()}if(intro){let introClosed=false;const close=(e)=>{if(introClosed)return;if(e){e.preventDefault();e.stopPropagation()}introClosed=true;intro.classList.add('out');try{tone(150,980,.62)}catch(e){}setTimeout(()=>{if(intro.isConnected)intro.remove();document.body.classList.add('stage-on');if(typeof go==='function')go('home');if(typeof fpStageLayout==='function')fpStageLayout()},250)};intro.addEventListener('pointerup',close,{passive:false,once:true});intro.addEventListener('click',close,{once:true});intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){close(e)} });setTimeout(()=>{if(!introClosed)close()},7000)}
+const launch=$('launchBtn'),boot=$('fp-boot');if(launch&&boot){launch.addEventListener('click',()=>{boot.classList.add('show');try{tone(160,760,.48)}catch(e){}setTimeout(()=>boot.classList.remove('show'),950)},{capture:true})}
+})();
+
+
+/* PlayStation Glass controller overlay restored from donor UI */
+(()=>{
+ const pad=$('pad'); if(!pad)return;
+ const KEYMAP={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',cross:'Space',circle:'ShiftLeft',square:'KeyE',triangle:'KeyC',l1:'KeyQ',r1:'KeyF',l2:'KeyR',r2:'ShiftLeft',select:'Tab',start:'Enter'};
+ const groups=['dpad','face','shoulder','center'];
+ const defaults={size:{dpad:100,face:100,shoulder:100,center:100},alpha:86,one:{},pos:{landscape:{},portrait:{}}};
+ const clone=()=>JSON.parse(JSON.stringify(defaults));
+ let cfg=clone(),mode=null,editing=false,picked=null,drag=null;
+ try{const saved=JSON.parse(localStorage.getItem('fp-gamepad-v2')||'null');if(saved)cfg={...clone(),...saved,size:{...defaults.size,...saved.size},pos:{...defaults.pos,...saved.pos}}}catch(e){}
+ const buttons=[...pad.querySelectorAll('[data-b]')],orientation=()=>innerWidth>innerHeight?'landscape':'portrait';
+ const q=sel=>pad.querySelector(sel);
+ function save(){try{localStorage.setItem('fp-gamepad-v2',JSON.stringify(cfg))}catch(e){}}
+ function apply(){pad.style.setProperty('--op',editing?1:cfg.alpha/100);pad.querySelectorAll('.g').forEach(g=>g.style.setProperty('--s',(cfg.size[g.dataset.g]||100)/100));buttons.forEach(b=>{const id=b.dataset.b,p=cfg.pos[orientation()][id]||[0,0];b.style.setProperty('--i',(cfg.one[id]||100)/100);b.style.setProperty('--x',p[0]+'px');b.style.setProperty('--y',p[1]+'px');b.classList.toggle('picked',editing&&picked===id)});pad.querySelectorAll('.p-panel input[type=range]').forEach(r=>{const v=r.dataset.size?cfg.size[r.dataset.size]:r.id==='padAlpha'?cfg.alpha:(cfg.one[picked]||100);r.value=v;const out=r.parentNode.querySelector('output');if(out)out.textContent=v+'%' });const one=q('#oneSize');if(one)one.disabled=!picked}
+ function send(btn,down){
+ const code=KEYMAP[btn];if(!code)return;
+ if(mode==='remote'){if(remoteConn&&remoteConn.open)remoteConn.send({type:'key',key:code,action:down?'down':'up'});return}
+ const frame=$('gameArea').querySelector('iframe');
+ const key=code==='Space'?' ':code==='ShiftLeft'?'Shift':code.startsWith('Key')?code.slice(3).toLowerCase():code;
+ const init={key,code,bubbles:true,cancelable:true,composed:true};
+ try{
+  if(frame&&frame.contentDocument){frame.contentDocument.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',init));frame.contentDocument.activeElement?.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',init));}
+  else document.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',init));
+ }catch(e){}
+ try{if(frame&&frame.contentWindow)frame.contentWindow.postMessage({type:'fiveplay-key',key,code,action:down?'down':'up'},'*')}catch(e){}
+}
+ const active=new Map(),counts={};
+ function touch(id,btn){const old=active.get(id);if(old===btn)return;if(old&&!--counts[old]){send(old,false);q('[data-b="'+old+'"]')?.classList.remove('on')}if(btn){counts[btn]=(counts[btn]||0)+1;if(counts[btn]===1){send(btn,true);q('[data-b="'+btn+'"]')?.classList.add('on');if(navigator.vibrate)navigator.vibrate(10)}active.set(id,btn)}else active.delete(id)}
+ function release(){[...active.keys()].forEach(id=>touch(id,null))}
+ function open(which){release();mode=which;const host=which==='play'?$ ('gameArea') : document.body;if(pad.parentNode!==host)host.appendChild(pad);pad.hidden=false;apply()}
+ function hide(){release();editing=false;mode=null;pad.classList.remove('editing');pad.hidden=true}
+ let previous=null;
+ function edit(){previous=mode;if(!mode)open('remote');release();editing=true;picked=null;q('#oneName').textContent='Tugmani tanlang';pad.classList.add('editing');apply()}
+ function done(){editing=false;pad.classList.remove('editing');save();if(previous){mode=previous;apply()}else hide()}
+ pad.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-b]');if(!b)return;e.preventDefault();e.stopPropagation();if(editing){picked=b.dataset.b;const p=cfg.pos[orientation()][picked]||[0,0];drag={id:e.pointerId,x:e.clientX-p[0],y:e.clientY-p[1]};q('#oneName').textContent=(b.getAttribute('aria-label')||b.textContent)+' tugmasi';apply();return}touch(e.pointerId,b.dataset.b)});
+ addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){cfg.pos[orientation()][picked]=[Math.round(e.clientX-drag.x),Math.round(e.clientY-drag.y)];apply();return}if(active.has(e.pointerId)){const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pad [data-b]');if(b)touch(e.pointerId,b.dataset.b)}});
+ ['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(drag&&drag.id===e.pointerId){drag=null;save()}touch(e.pointerId,null)}));addEventListener('blur',release);
+ q('#padEdit').onclick=edit;q('#padDone').onclick=done;q('#padClose').onclick=hide;
+ q('#padReset').onclick=()=>{cfg=clone();picked=null;save();apply();toast('PlayStation pulti sozlamalari tiklandi')};
+ pad.addEventListener('input',e=>{const r=e.target,v=+r.value;if(r.dataset.size)cfg.size[r.dataset.size]=v;else if(r.id==='padAlpha')cfg.alpha=v;else if(picked)cfg.one[picked]=v;save();apply()});
+ document.querySelectorAll('.fpOpenPadEditor').forEach(b=>b.addEventListener('click',edit));
+ $('fpOpenRemotePad')?.addEventListener('click',()=>{if(!remoteConn||!remoteConn.open){toast('Avval televizorga ulaning');return}open('remote')});
+ $('fpPadToggle')?.addEventListener('click',()=>{if(mode==='play')hide();else if($('gameArea').querySelector('iframe'))open('play');else toast('Avval o‘yinni ishga tushiring')});
+ addEventListener('resize',()=>{if(!pad.hidden)apply()});
+})();
+
+
+</script><script>
+/* FivePlay PWA refresh and GitHub Pages update check */
+(()=>{const btn=document.getElementById('fpRefreshPage');if(btn)btn.addEventListener('click',()=>location.reload());
+if(!('serviceWorker' in navigator))return;
+let pending=false;
+const safeReload=()=>{if(document.querySelector('#gameArea iframe')){pending=true;return}location.reload()};
+navigator.serviceWorker.addEventListener('controllerchange',safeReload);
+document.getElementById('stopGame')?.addEventListener('click',()=>{if(pending)setTimeout(()=>location.reload(),300)});
+window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});const check=()=>reg.update().catch(()=>{});check();setInterval(check,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(pending)safeReload()}})}catch(e){console.warn('FivePlay update check unavailable',e)}});
+})();
+</script>
+<script id="fiveplay-github-status">
+/* Actual GitHub commit and Pages build status */
+(()=> {
+ const out=document.querySelector('#fp-update-info span');if(!out)return;
+ const current=document.querySelector('meta[name="fiveplay-build"]')?.content||'unknown';
+ const raw='https://raw.githubusercontent.com/Saidolimxon999/Emulyator-/main/index.html';
+ const api='https://api.github.com/repos/Saidolimxon999/Emulyator-/commits/main';
+ const set=(msg,ok=true)=>{out.textContent=msg;const b=document.getElementById('fp-update-info');if(b){b.classList.toggle('fp-new',!ok);b.title=msg}};
+ const check=async()=>{try{
+  const [rr,ar]=await Promise.all([fetch(raw+'?t='+Date.now(),{cache:'no-store'}),fetch(api+'?t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}})]);
+  if(!rr.ok||!ar.ok)throw Error('HTTP '+rr.status+'/'+ar.status);
+  const [source,c]=await Promise.all([rr.text(),ar.json()]);
+  const remote=source.match(/name=["']fiveplay-build["'] content=["']([^"']+)/i)?.[1];
+  const short=(c.sha||'').slice(0,7);
+  const when=c.commit?.committer?.date?new Date(c.commit.committer.date).toLocaleString('uz-UZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  if(remote&&remote!==current)set('GitHub: yangi versiya bor · '+short,false);
+  else if(remote)set('GitHub: oxirgi versiya · '+short+(when?' · '+when:''),true);
+  else set('GitHub: commit '+short,true);
+ }catch(e){set('GitHub: tekshirib bo‘lmadi · qayta urinib ko‘ring',false)}};
+ check();setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+})();
+</script>
+</main></div><script id="fiveplay-entry-recovery">
+(()=> {
+ const intro=document.getElementById('fp-intro');
+ let entered=false;
+ const enter=()=>{
+  if(entered)return;
+  entered=true;
+  /* Keep the normal PlayStation Glass homepage visible.
+     The legacy stage-on class hides .app and was trapping users in console mode. */
+  document.body.classList.remove('stage-on');
+  const stage=document.getElementById('stage');
+  if(stage)stage.style.display='none';
+  if(intro){
+   intro.classList.add('out');
+   setTimeout(()=>intro.remove(),700);
+  }
+ };
+ if(intro){
+  intro.addEventListener('pointerdown',enter,{capture:true,once:true});
+  intro.addEventListener('click',enter,{capture:true,once:true});
+  intro.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}
+  });
+  /* Fail-safe: don't leave the intro covering the homepage indefinitely. */
+  setTimeout(enter,6500);
+ }
+})();
+</script>
+<script id="fiveplay-game-library-recovery">
+(()=> {
+ try {
+  const games=[
+   {id:'fp-ocean-drive',cover:'pg-ocean',name:'OCEAN DRIVE',platform:'3D · Open World',group:'3D',emoji:'🌴',c1:'#087b8c',c2:'#102b49',size:'Open-world · FPS HUD',path:'ocean-drive.html'},
+   {id:'fp-midnight-grid',cover:'pg-midnight-grid',name:'MIDNIGHT GRID',platform:'3D · Open City Driving',group:'3D',emoji:'🌃',c1:'#153c5d',c2:'#14142c',size:'64 shahar kvartali · sensorli boshqaruv',path:'games/midnight-grid/index.html'},
+   {id:'fp-harbor-run',cover:'pg-harbor-run',name:'HARBOR RUN 1.9.1',platform:'3D · Arcade Racing',group:'3D',emoji:'🏎️',c1:'#0d6079',c2:'#25164c',size:'5 original mashina · 3 muhit',path:'harbor-run.html'},
+   {id:'fp-dhaka-streets',cover:'pg-dhaka-streets',name:'DHAKA STREETS',platform:'3D · Open World',group:'3D',emoji:'🌆',c1:'#1a766f',c2:'#17284b',size:'Demo tayyorlanmoqda',path:'dhaka-streets.html'}
+  ];
+  ];
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const card=x=>'<article class="game glass" data-rom="'+x.id+'" style="--c1:'+x.c1+';--c2:'+x.c2+'"><div class="cover"><div class="cover-emoji">'+x.emoji+'</div><img src="assets/covers/'+(x.cover||x.id)+'.svg" alt="" loading="lazy" onerror="this.remove()"><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+' · '+esc(x.size)+'</small></div></article>';
+  const library=document.getElementById('libraryCards'),recent=document.getElementById('recentCards'),shelf=document.getElementById('sShelf');
+  if(library){library.innerHTML=games.map(card).join('');const count=document.getElementById('gameCount');if(count)count.textContent=games.length+' ta o‘yin'}
+  if(recent)recent.innerHTML=games.map(card).join('');
+  if(shelf&&!shelf.children.length)shelf.innerHTML=games.map((x,i)=>'<button class="sc'+(i===0?' sel':'')+'" data-rom="'+x.id+'" style="--i:'+i+';--c1:'+x.c1+';--c2:'+x.c2+'"><img alt="" src="assets/covers/'+(x.cover||x.id)+'.svg" onerror="this.remove()"><span>'+esc(x.name)+'</span></button>').join('');
+  if(typeof renderLibrary==='function')try{renderLibrary()}catch(e){}
+  if(typeof fpStageRender==='function')try{fpStageRender()}catch(e){}
+  document.documentElement.dataset.fpGamesRestored='4';
+ }catch(e){console.error('FivePlay game-library recovery failed',e)}
+})();
+</script>
+
+<script id="fiveplay-phase1-cloud">
+(()=>{
+
+
+  const systemsNav=document.querySelector('#stage .nav [data-page="systems"]');
+  if(systemsNav&&!document.querySelector('#stage .nav [data-page="cloud"]')){
+    const button=document.createElement("button");
+    button.dataset.page="cloud";
+    button.setAttribute("aria-label","Cloud Gaming");
+    button.innerHTML="<span>☁️</span><span>Cloud</span>";
+    systemsNav.before(button);
+  }
+
+  if(!document.getElementById("cloud")){
+    const cloudPage =
+      '<section id="cloud" class="page">' +
+      '<div class="eyebrow">FIVEPLAY · ANDROID CLOUD</div><h1>Android Cloud</h1>' +
+      '<p class="muted">APK o‘yinlar masofaviy Android qurilmada ishlaydi; telefoningda esa o‘yin tasviri va boshqaruv ko‘rinadi.</p>' +
+      '<div class="cloud-hero glass"><div class="cloud-icon">☁️</div><div>' +
+      '<span class="tag">TAYYORLANMOQDA</span><h2>Android server ulanmagan</h2>' +
+      '<p class="muted">Haqiqiy APK ishga tushishi uchun alohida Android emulator yoki VM xosti, boshqaruv backend’i va WebRTC video oqimi kerak. Server ulanmaguncha bu bo‘lim mavjud bo‘lmagan xizmatni ishlayapti deb ko‘rsatmaydi.</p>' +
+      '<div class="cloud-state"><span></span> Server holati: ulanmagan</div></div></div>' +
+      '<div class="cloud-grid">' +
+      '<div class="cloud-card glass"><div class="cloud-card-icon">📱</div><b>APK o‘yinlar</b><p class="muted">Mos va ruxsat etilgan APK serverdagi Android muhitida ochiladi. Telefoningga APK o‘rnatish shart bo‘lmaydi.</p><span class="tag">SERVER KERAK</span></div>' +
+      '<div class="cloud-card glass"><div class="cloud-card-icon">🎥</div><b>Jonli video + boshqaruv</b><p class="muted">WebRTC tasvirni uzatadi; sensorli boshqaruv serverdagi Android qurilmaga yuboriladi.</p><span class="tag">SERVER KERAK</span></div>' +
+      '<div class="cloud-card glass"><div class="cloud-card-icon">🕒</div><b>24 soatlik saqlash</b><p class="muted">Vaqtinchalik o‘yin fayllari 24 soatdan keyin avtomatik o‘chiriladigan qilib rejalashtiriladi.</p><span class="tag">SAQLASH QOIDASI</span></div>' +
+      '</div><div class="panel glass" style="margin-top:14px;padding:18px"><h2>Seans holati</h2><p id="fp-android-cloud-status" class="muted">Android host ulanmagan. Hozircha seans ochib bo‘lmaydi.</p>' +
+      '<div class="row" style="margin-top:12px;gap:10px;flex-wrap:wrap"><button class="primary" id="fp-cloud-check" type="button">Serverni tekshirish</button><button class="btn" data-page="library">Brauzer o‘yinlarini ochish</button><button class="btn" data-page="connect">Telefon / TV ulash</button></div>' +
+      '<p class="muted" style="font-size:12px;margin-top:12px">APK fayllari brauzer o‘yini emas. Ularni FivePlay ichida ishga tushirish uchun Android host va streaming infratuzilmasi shart.</p></div></section>';
+    document.getElementById("settings")?.insertAdjacentHTML("beforebegin",cloudPage);
+  }
+
+  const style=document.createElement("style");
+  style.textContent =
+    ".cloud-hero{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:center;padding:clamp(18px,3vw,28px);margin:16px 0;background:linear-gradient(120deg,rgba(18,89,126,.28),rgba(92,58,143,.22))}" +
+    ".cloud-icon{width:82px;height:82px;display:grid;place-items:center;border:1px solid #7adfff88;border-radius:24px;background:linear-gradient(145deg,#64dfff30,#b18cff30);font-size:42px;box-shadow:0 0 30px #51dfff28}" +
+    ".cloud-hero h2{margin:10px 0 6px}.cloud-hero p{max-width:760px}" +
+    ".cloud-state{display:inline-flex;align-items:center;gap:8px;color:#ffc98a;font-size:12px;padding:8px 11px;border:1px solid #ffc98a55;border-radius:12px;background:#ffc98a0d}" +
+    ".cloud-state span{width:8px;height:8px;border-radius:50%;background:#ffbd72;box-shadow:0 0 10px #ffbd72}" +
+    ".cloud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.cloud-card{padding:18px;min-width:0}" +
+    ".cloud-card b{display:block;margin:8px 0}.cloud-card p{font-size:13px;min-height:58px}.cloud-card-icon{font-size:30px}" +
+    "@media(max-width:560px){.cloud-hero{grid-template-columns:1fr}.cloud-icon{width:64px;height:64px;font-size:32px}.cloud-card p{min-height:0}}";
+  document.head.appendChild(style);
+
+  if(typeof renderLibrary==="function")renderLibrary();
+  if(typeof fpStageRender==="function")fpStageRender();
+  document.documentElement.dataset.fpPhase1="ready";
+})();
+</script>
+
+<script id="fiveplay-3d-library">
+(()=>{
+ const games=[
   {id:"fp-ocean-drive",name:"OCEAN DRIVE",platform:"3D · Open World",group:"3D",emoji:"🌴",c1:"#087b8c",c2:"#102b49",size:"Open-world · FPS HUD",path:"ocean-drive.html"},
   {id:"fp-midnight-grid",name:"MIDNIGHT GRID",platform:"3D · Open City Driving",group:"3D",emoji:"🌃",c1:"#153c5d",c2:"#14142c",size:"64 shahar kvartali · sensorli boshqaruv",path:"games/midnight-grid/index.html"},
   {id:"fp-harbor-run",name:"HARBOR RUN 1.9.1",platform:"3D · Arcade Racing",group:"3D",emoji:"🏎️",c1:"#0d6079",c2:"#25164c",size:"5 original mashina · 3 muhit",path:"harbor-run.html"},
   {id:"fp-dhaka-streets",name:"DHAKA STREETS",platform:"3D · Open World",group:"3D",emoji:"🌆",c1:"#1a766f",c2:"#17284b",size:"Demo tayyorlanmoqda",path:"dhaka-streets.html"}
- ]; ];
+ ];
+ ];
  const ids=new Set(premiumGames.map(x=>x.id));
  games.forEach(g=>{if(!ids.has(g.id))premiumGames.push(g)});
  const filters=document.getElementById("filters");
