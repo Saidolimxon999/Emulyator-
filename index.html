@@ -981,6 +981,64 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  },{capture:true});
 })();
 </script>
+
+<!-- FivePlay curated games + safe download/import hub -->
+<script id="fiveplay-curated-downloads">
+(()=>{
+ if(document.getElementById('fp-downloads')) return;
+ const style=document.createElement('style');
+ style.textContent=`
+ #fp-downloads .fpd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:16px}
+ #fp-downloads .fpd-card{padding:17px;border:1px solid rgba(150,210,255,.2);border-radius:18px;background:rgba(14,26,49,.55);min-width:0}
+ #fp-downloads .fpd-card h3{margin:8px 0 5px;font-size:17px}
+ #fp-downloads .fpd-card p{font-size:13px;color:var(--muted);min-height:42px}
+ #fp-downloads .fpd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ #fp-downloads .fpd-note{padding:14px;border:1px solid rgba(255,190,100,.3);border-radius:14px;background:rgba(120,75,20,.12);color:#ffe0ad;font-size:13px;margin-top:14px}
+ #fp-downloads .fpd-card .tag{display:inline-flex}
+ @media(max-width:560px){#fp-downloads .fpd-grid{grid-template-columns:1fr}}
+ `;
+ document.head.appendChild(style);
+ const page=document.createElement('section');
+ page.id='fp-downloads';page.className='page';
+ page.innerHTML=`
+ <div class="spread"><div><div class="eyebrow">FIVEPLAY · GAME LIBRARY</div><h1>Katta o‘yinlar</h1><p class="muted">Sodda mini-o‘yinlar o‘rniga 3D va brauzerda ishlaydigan yirik loyihalar.</p></div><button class="btn" data-page="library">← Kutubxona</button></div>
+ <div class="fpd-note"><b>GTA 6 haqida:</b> APKVision sahifasidagi “GTA 6 APK” rasmiy Android versiyasi sifatida tasdiqlanmagan. FivePlay bu faylni soxta yoki xavfli bo‘lishi mumkinligi sababli yuklab bermaydi. GTA 6’ning rasmiy Android ilovasi mavjudligi tasdiqlanmagan.</div>
+ <div class="fpd-grid" id="fpd-games"></div>
+ <div class="panel glass" style="margin-top:16px;padding:17px">
+  <h2>O‘zingizdagi o‘yin faylini qo‘shish</h2>
+  <p class="muted">Faqat o‘zingizga tegishli yoki tarqatishga ruxsat berilgan o‘yin fayllarini tanlang. Brauzer HTML/WebGL o‘yinlarini ochishi mumkin; APK faylini esa FivePlay ichidagi brauzer emulyatori Android ilovasi sifatida ishga tushira olmaydi.</p>
+  <div class="row"><button class="primary" id="fpd-add-file">＋ O‘yin faylini tanlash</button><span class="muted" style="font-size:12px">Mavjud kutubxona import oynasi</span></div>
+ </div>`;
+ const settings=document.getElementById('settings');
+ if(settings)settings.before(page);else document.querySelector('main')?.append(page);
+ const nav=document.querySelector('#stage .nav');
+ if(nav&&!nav.querySelector('[data-page="fp-downloads"]')){
+  const b=document.createElement('button');b.dataset.page='fp-downloads';b.innerHTML='<span>⬇️</span><span>Katta o‘yinlar</span>';nav.append(b);
+ }
+ const top=document.querySelector('.topbar');
+ if(top&&!top.querySelector('[data-page="fp-downloads"]')){
+  const b=document.createElement('button');b.className='btn';b.dataset.page='fp-downloads';b.textContent='⬇ Katta o‘yinlar';top.append(b);
+ }
+ const games=[
+  {id:'fp-elderglen',name:'ELDERGLEN',desc:'3D ochiq dunyo bo‘ylab sayohat.',emoji:'🌲'},
+  {id:'fp-island',name:'ISLAND',desc:'3D orol va jungle sarguzashti.',emoji:'🏝️'},
+  {id:'fp-city-legends',name:'CITY LEGENDS',desc:'FivePlay ichidagi 3D shahar haydash demosi.',emoji:'🚘'},
+  {id:'fp-tinyworld',name:'TINYWORLD',desc:'Ikki orolli 3D mini-dunyo va diqqatga sazovor joylar.',emoji:'🌍'},
+  {id:'pg-hexgl',name:'HEXGL RACING',desc:'WebGL futuristik poyga o‘yini.',emoji:'🏎️',url:'https://hexgl.bkcore.com/play/'},
+  {id:'pg-ocean',name:'OCEAN ADVENTURE',desc:'Three.js asosidagi suv osti tajribasi.',emoji:'🌊',url:'https://commjoen.github.io/3dgame/previews.html'},
+  {id:'pg-orbit',name:'ORBIT',desc:'Three.js 3D boshqotirma loyihasi.',emoji:'🪐',url:'https://jaydemks.github.io/orbit_game/'}
+ ];
+ const grid=document.getElementById('fpd-games');
+ if(grid)grid.innerHTML=games.map(g=>'<article class="fpd-card"><div style="font-size:30px">'+g.emoji+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="fpd-actions">'+(g.url?'<a class="btn" href="'+g.url+'" target="_blank" rel="noopener">O‘yinni ochish ↗</a>':'<button class="primary" data-rom="'+g.id+'">FivePlay’da o‘ynash</button>')+'</div></article>').join('');
+ document.getElementById('fpd-add-file')?.addEventListener('click',()=>document.getElementById('addGame')?.click());
+ // Keep the main curated 3D collection visible; hide the old low-quality mini-game catalogs.
+ document.querySelectorAll('[data-page="phone-library"],[data-page="pc-library"]').forEach(x=>x.style.display='none');
+ const phone=document.getElementById('phone-library'),pc=document.getElementById('pc-library');
+ if(phone)phone.style.display='none';if(pc)pc.style.display='none';
+ document.querySelectorAll('#stage [data-page="phone-library"],#stage [data-page="pc-library"]').forEach(x=>x.remove());
+ document.documentElement.dataset.fpCuratedDownloads='ready';
+})();
+</script>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
