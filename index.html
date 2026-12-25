@@ -1059,46 +1059,49 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
 (()=> {
  const app=document.querySelector('.app');
  if(!app || document.getElementById('apkvision-library')) return;
+ const games=[
+  {name:'Resident Evil 0',version:'BETA 1.0',type:'Android port',source:'https://apkvision.org/games/action/resident-evil-0-136601/'},
+  {name:'World Truck 2 - America',version:'v0.389',type:'Simulation',source:'https://apkvision.org/games/simulation/world-truck-2-america-136592/'},
+  {name:'Wobbly Life',version:'v1.1.0.8',type:'Adventure',source:'https://apkvision.org/games/adventure/wobbly-life-134054/'},
+  {name:'Dice A Million',version:'v1.1.4',type:'Strategy',source:'https://apkvision.org/games/strategy/dice-a-million-134493/'},
+  {name:'Shoe it All!',version:'v0.3.4',type:'Casual',source:'https://apkvision.org/games/adventure/shoe-it-all-134196/'}
+ ];
  const page=document.createElement('section');
- page.className='page';
- page.id='apkvision-library';
+ page.className='page';page.id='apkvision-library';
  page.innerHTML=`
-  <div class="page-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-   <div><h2 style="margin:0">APKVision o‘yinlari</h2><p class="muted" style="margin:6px 0 0">Android o‘yinlar katalogi · tashqi manba</p></div>
-   <a href="https://apkvision.org/games/" target="_blank" rel="noopener noreferrer" class="btn primary" style="text-decoration:none">APKVision’da ochish ↗</a>
+  <div class="page-head"><div class="eyebrow">FIVEPLAY · ANDROID CATALOG</div><h2>Telefon o‘yinlari</h2><p class="muted">Katalog FivePlay ichida ko‘rinadi. Tashqi sayt oynasi va reklama iframe’i olib tashlandi.</p></div>
+  <div class="panel glass" style="margin:14px 0;padding:14px">
+   <input id="fp-apk-search" type="search" placeholder="O‘yin nomini qidirish…" aria-label="O‘yin qidirish" style="width:100%;padding:13px;border-radius:12px">
+   <p class="muted" style="font-size:12px;margin:9px 0 0">Eslatma: manba sahifasida reklama ko‘rsatilishi mumkin. FivePlay bu reklamalarni chetlab o‘tmaydi yoki yashirin fayl manzillarini ajratib olmaydi.</p>
   </div>
-  <div class="panel glass" style="margin:14px 0;padding:12px">
-   <b>Yuklab olish</b>
-   <p class="muted" style="margin:6px 0 10px">O‘yin kartasidagi havola APKVision’ning asl sahifasiga olib boradi. Yuklab olish va faylni tekshirish tashqi saytda amalga oshadi.</p>
-   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a href="https://apkvision.org/games/" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none">Barcha Android o‘yinlari ↗</a>
-    <a href="https://apkvision.org/top-100-games/" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none">Top 100 ↗</a>
-   </div>
-  </div>
-  <div class="panel glass" style="padding:8px;overflow:hidden">
-   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 12px;flex-wrap:wrap">
-    <b>APKVision katalogi</b><span class="muted" style="font-size:12px">Sayt ichida ko‘rish</span>
-   </div>
-   <iframe title="APKVision Android games catalogue" src="https://apkvision.org/games/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:min(74vh,900px);min-height:520px;border:0;border-radius:12px;background:#fff"></iframe>
-   <p class="muted" style="padding:8px;margin:0;font-size:12px">Agar katalog oynasi ochilmasa, yuqoridagi “APKVision’da ochish” tugmasidan foydalaning. Ayrim saytlar boshqa sahifa ichida ko‘rsatilishni cheklaydi.</p>
-  </div>
-  <div class="panel glass" style="margin-top:12px;padding:12px">
-   <b>Telefon va kompyuter kataloglari alohida</b>
-   <p class="muted" style="margin:6px 0 0">APKVision bo‘limi Android uchun. Brauzerda ishlaydigan telefon va PC o‘yinlari esa o‘z bo‘limlarida qoladi. APK fayllari FivePlay brauzer emulyatorida ishga tushmaydi.</p>
-   <p style="margin:8px 0 0;color:#f0c779;font-size:12px">Eslatma: uchinchi tomon fayllari xavfsizligi kafolatlanmaydi. Yuklab olishdan oldin manba, ruxsatlar va qurilma mosligini tekshiring.</p>
+  <div id="fp-apk-cards" class="fp-apk-grid"></div>
+  <div class="panel glass" style="margin-top:14px;padding:14px">
+   <b>To‘g‘ridan-to‘g‘ri yuklab olish</b>
+   <p class="muted" style="margin:6px 0 0">Hozirgi manba ma’lumotlarida o‘yin sahifalari bor, lekin FivePlay ishlatishi mumkin bo‘lgan tasdiqlangan bevosita APK fayl URL’lari yo‘q. Shuning uchun noto‘g‘ri yoki reklama havolasini yuklab olish tugmasi qilib qo‘ymadim. Ruxsat etilgan bevosita fayl URL’i bo‘lsa, FivePlay ichidan yuklashni ulash mumkin.</p>
   </div>`;
  app.appendChild(page);
- const nav=document.querySelector('.topbar .nav, #stage .nav, .nav');
- if(nav && !nav.querySelector('[data-page="apkvision-library"]')){
-  const b=document.createElement('button');
-  b.dataset.page='apkvision-library';b.type='button';
-  b.innerHTML='<span>📦</span><span>APKVision</span>';
-  b.setAttribute('aria-label','APKVision Android o‘yinlari');
-  nav.appendChild(b);
+ const style=document.createElement('style');
+ style.textContent=`
+  .fp-apk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .fp-apk-card{padding:15px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:16px;background:var(--panel,rgba(255,255,255,.04));min-width:0}
+  .fp-apk-card h3{margin:0 0 7px;font-size:16px}
+  .fp-apk-card .meta{font-size:12px;color:var(--muted,#aaa);margin-bottom:12px}
+  .fp-apk-card .state{font-size:12px;color:#e7bd72}
+  @media(max-width:520px){.fp-apk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fp-apk-card{padding:12px}}
+ `;
+ document.head.appendChild(style);
+ const cards=page.querySelector('#fp-apk-cards');
+ const search=page.querySelector('#fp-apk-search');
+ function render(q=''){
+  const query=q.trim().toLowerCase();
+  const filtered=games.filter(g=>(g.name+' '+g.type).toLowerCase().includes(query));
+  cards.innerHTML=filtered.length?filtered.map(g=>`<article class="fp-apk-card"><h3>${g.name}</h3><div class="meta">${g.type} · ${g.version}</div><div class="state">Bevosita APK fayl manzili tasdiqlanmagan</div></article>`).join(''):'<p class="muted">Mos o‘yin topilmadi.</p>';
  }
- const search=document.querySelector('#phone-library input, #phoneSearch');
- if(search && !document.getElementById('apkvisionQuickLink')){
-  const link=document.createElement('a');link.id='apkvisionQuickLink';link.href='https://apkvision.org/games/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='APKVision katalogi ↗';
+ search.addEventListener('input',()=>render(search.value));render();
+ const nav=document.querySelector('.topbar .nav, #stage .nav, .nav');
+ if(nav&&!nav.querySelector('[data-page="apkvision-library"]')){
+  const b=document.createElement('button');b.dataset.page='apkvision-library';b.type='button';
+  b.innerHTML='<span>📦</span><span>Android katalog</span>';b.setAttribute('aria-label','Android o‘yinlar katalogi');nav.appendChild(b);
  }
 })();
 </script>
