@@ -890,11 +890,13 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
-/* FIVEPLAY MAIN MENU — only the four selected open-world/racing games */
+/* FIVEPLAY MAIN MENU — original games plus verified browser-playable selections */
 {id:'fp-ocean-drive',cover:'pg-ocean',name:'OCEAN DRIVE',platform:'3D · Open World',group:'3D',emoji:'🌴',c1:'#087b8c',c2:'#102b49',size:'Tayyor open-world · Medium/High · FPS HUD',path:'ocean-drive.html'},
 {id:'fp-midnight-grid',cover:'pg-midnight-grid',name:'MIDNIGHT GRID',platform:'3D · Open City Driving',group:'3D',emoji:'🌃',c1:'#153c5d',c2:'#14142c',size:'64 shahar kvartali · 60 AI mashina · telefon boshqaruvi',path:'games/midnight-grid/index.html'},
 {id:'fp-harbor-run',cover:'pg-harbor-run',name:'HARBOR RUN 1.9.1',platform:'3D · Arcade Racing',group:'3D',emoji:'🏎️',c1:'#0d6079',c2:'#25164c',size:'5 original mashina · 3 muhit · poyga',path:'harbor-run.html'},
-{id:'fp-dhaka-streets',cover:'pg-dhaka-streets',name:'DHAKA STREETS',platform:'3D · Open World',group:'3D',emoji:'🌆',c1:'#1a766f',c2:'#17284b',size:'Demo tayyorlanmoqda',path:'dhaka-streets.html'}
+{id:'fp-dhaka-streets',cover:'pg-dhaka-streets',name:'DHAKA STREETS',platform:'3D · Open World',group:'3D',emoji:'🌆',c1:'#1a766f',c2:'#17284b',size:'Demo tayyorlanmoqda',path:'dhaka-streets.html'},
+{id:'fp-orbit-07',cover:'pg-orbit',name:'ORBIT / 07',platform:'3D · Gravity Puzzle',group:'3D',emoji:'🪐',c1:'#285a8e',c2:'#15152c',size:'24 bosqich · sensorli boshqaruv',path:'https://jaydemks.github.io/orbit_game/'},
+{id:'fp-3d-city-builder',cover:'pg-3d-city',name:'3D CITY BUILDER',platform:'3D · City Builder',group:'3D',emoji:'🏙️',c1:'#426b80',c2:'#172b40',size:'Brauzerda 3D shahar qurish · WebGL',path:'https://lo-th.github.io/3d.city/index.html'}
 ];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
@@ -1827,22 +1829,15 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
 <script id="fiveplay-game-library-recovery">
 (()=> {
  try {
-  const games=[
-   {id:'fp-ocean-drive',cover:'pg-ocean',name:'OCEAN DRIVE',platform:'3D · Open World',group:'3D',emoji:'🌴',c1:'#087b8c',c2:'#102b49',size:'Open-world · FPS HUD',path:'ocean-drive.html'},
-   {id:'fp-midnight-grid',cover:'pg-midnight-grid',name:'MIDNIGHT GRID',platform:'3D · Open City Driving',group:'3D',emoji:'🌃',c1:'#153c5d',c2:'#14142c',size:'64 shahar kvartali · sensorli boshqaruv',path:'games/midnight-grid/index.html'},
-   {id:'fp-harbor-run',cover:'pg-harbor-run',name:'HARBOR RUN 1.9.1',platform:'3D · Arcade Racing',group:'3D',emoji:'🏎️',c1:'#0d6079',c2:'#25164c',size:'5 original mashina · 3 muhit',path:'harbor-run.html'},
-   {id:'fp-dhaka-streets',cover:'pg-dhaka-streets',name:'DHAKA STREETS',platform:'3D · Open World',group:'3D',emoji:'🌆',c1:'#1a766f',c2:'#17284b',size:'Demo tayyorlanmoqda',path:'dhaka-streets.html'}
-  ];
-  ];
+  const games=typeof premiumGames!=='undefined'?premiumGames:[];
+  if(!games.length)return;
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const card=x=>'<article class="game glass" data-rom="'+x.id+'" style="--c1:'+x.c1+';--c2:'+x.c2+'"><div class="cover"><div class="cover-emoji">'+x.emoji+'</div><img src="assets/covers/'+(x.cover||x.id)+'.svg" alt="" loading="lazy" onerror="this.remove()"><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+' · '+esc(x.size)+'</small></div></article>';
-  const library=document.getElementById('libraryCards'),recent=document.getElementById('recentCards'),shelf=document.getElementById('sShelf');
+  const card=x=>'<article class="game glass" data-rom="'+x.id+'" style="--c1:'+esc(x.c1||'#14506d')+';--c2:'+esc(x.c2||'#211744')+'"><div class="cover"><div class="cover-emoji">'+esc(x.emoji||'🎮')+'</div><img src="assets/covers/'+(x.cover||x.id)+'.svg" alt="" loading="lazy" onerror="this.remove()"><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+' · '+esc(x.size||'Brauzer o‘yini')+'</small></div></article>';
+  const library=document.getElementById('libraryCards'),recent=document.getElementById('recentCards');
   if(library){library.innerHTML=games.map(card).join('');const count=document.getElementById('gameCount');if(count)count.textContent=games.length+' ta o‘yin'}
   if(recent)recent.innerHTML=games.map(card).join('');
-  if(shelf&&!shelf.children.length)shelf.innerHTML=games.map((x,i)=>'<button class="sc'+(i===0?' sel':'')+'" data-rom="'+x.id+'" style="--i:'+i+';--c1:'+x.c1+';--c2:'+x.c2+'"><img alt="" src="assets/covers/'+(x.cover||x.id)+'.svg" onerror="this.remove()"><span>'+esc(x.name)+'</span></button>').join('');
-  if(typeof renderLibrary==='function')try{renderLibrary()}catch(e){}
   if(typeof fpStageRender==='function')try{fpStageRender()}catch(e){}
-  document.documentElement.dataset.fpGamesRestored='4';
+  document.documentElement.dataset.fpGamesRestored=String(games.length);
  }catch(e){console.error('FivePlay game-library recovery failed',e)}
 })();
 </script>
