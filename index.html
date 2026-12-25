@@ -1085,12 +1085,27 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  @media(max-width:520px){.fp-apk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fp-apk-art{height:100px}.fp-apk-card-body{padding:10px}}
  `;document.head.appendChild(style);
  const cards=page.querySelector('#fp-apk-cards'),search=page.querySelector('#fp-apk-search'),detail=page.querySelector('#fp-apk-detail');
- function showDetail(g){detail.hidden=false;detail.style.setProperty('--art',g.color);detail.innerHTML=`
+ function showDetail(g){
+ detail.hidden=false;detail.style.setProperty('--art',g.color);
+ detail.innerHTML=`
  <div class="fp-apk-detail-head"><div class="fp-apk-detail-art">${g.icon}</div><div><div class="eyebrow">APK MA’LUMOTI</div><h2 style="margin:4px 0">${esc(g.name)}</h2><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div></div></div>
  <p style="margin:14px 0 8px">${esc(g.description)}</p>
- <div class="panel glass" style="padding:12px;margin-top:12px"><b>Yuklab olish</b><p class="fp-apk-meta" style="margin:7px 0 0">APKVision e’lonida tasdiqlangan bevosita APK fayl URL’i ochiq berilmagan. Tugma manba sahifasini ochadi; u bevosita fayl yuklash deb ko‘rsatilmaydi.</p></div>
- <div class="fp-apk-actions"><button class="fp-apk-action" type="button" id="fp-apk-close">Yopish</button><a class="fp-apk-action primary" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Yuklash sahifasini ochish ↗</a></div>`;
- detail.querySelector('#fp-apk-close').addEventListener('click',()=>detail.hidden=true);detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ <div class="fp-apk-viewer" style="margin-top:12px;position:relative;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#080d18">
+  <div class="fp-apk-viewer-bar" style="padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#101a2d">
+   <b style="font-size:12px">APKVision sahifasi · FivePlay ichida</b>
+   <a class="fp-apk-action" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Alohida ochish ↗</a>
+  </div>
+  <iframe title="${esc(g.name)} — APKVision" src="${esc(g.source)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:min(68vh,680px);min-height:430px;border:0;background:#fff"></iframe>
+  <div class="fp-apk-download-overlay" style="position:sticky;bottom:0;padding:12px;background:linear-gradient(100deg,#101a2df2,#172545f5);border-top:1px solid #7bdfff55;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+   <span style="font-size:12px;color:#d5e8fa">Sahifa ichida yuklash tugmasi chiqsa, APKVision’ning o‘zida davom eting.</span>
+   <a class="fp-apk-action primary" href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">APKVision’da yuklashni davom ettirish ↗</a>
+  </div>
+ </div>
+ <p class="fp-apk-meta" style="margin-top:9px">Agar sahifa ichkarida ochilmasa, APKVision iframe’ni cheklagan bo‘lishi mumkin. Tashqi saytning yuklash havolasini FivePlay avtomatik o‘qiy olmaydi; tugma APK fayl yuklandi deb yolg‘on ko‘rsatmaydi.</p>
+ <div class="fp-apk-actions"><button class="fp-apk-action" type="button" id="fp-apk-close">Yopish</button></div>`;
+ detail.querySelector('#fp-apk-close').addEventListener('click',()=>detail.hidden=true);
+ detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
  function render(q=''){const query=q.trim().toLowerCase(),filtered=games.filter(g=>(g.name+' '+g.type).toLowerCase().includes(query));cards.innerHTML=filtered.length?filtered.map(g=>`<button type="button" class="fp-apk-card" data-apk-id="${g.id}" style="--art:${g.color}"><div class="fp-apk-art">${g.icon}</div><div class="fp-apk-card-body"><h3>${esc(g.name)}</h3><div class="fp-apk-meta">${esc(g.type)} · ${esc(g.version)}</div><div class="fp-apk-meta" style="margin-top:8px;color:#9fe7ff">Batafsil ko‘rish →</div></div></button>`).join(''):'<p class="muted">Mos o‘yin topilmadi.</p>';}
  cards.addEventListener('click',e=>{const card=e.target.closest('[data-apk-id]');if(!card)return;const g=games.find(x=>x.id===card.dataset.apkId);if(g)showDetail(g);});search.addEventListener('input',()=>render(search.value));render();
  const nav=document.querySelector('.topbar .nav, #stage .nav, .nav');if(nav&&!nav.querySelector('[data-page="apkvision-library"]')){const btn=document.createElement('button');btn.dataset.page='apkvision-library';btn.type='button';btn.innerHTML='<span>📦</span><span>Android katalog</span>';nav.appendChild(btn);}
