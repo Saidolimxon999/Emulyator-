@@ -872,15 +872,12 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
-/* FIVEPLAY 3D COLLECTION — phone + desktop browser */
-{id:'fp-elderglen',cover:'pg-elderglen',name:'ELDERGLEN',platform:'3D · Telefon + kompyuter',group:'3D',emoji:'🌲',c1:'#235b48',c2:'#102c42',size:'Open-world exploration · lokal fayllar',path:'games/elderglen/index.html'},
-{id:'fp-island',cover:'pg-island',name:'ISLAND',platform:'3D · Telefon + kompyuter',group:'3D',emoji:'🏝️',c1:'#087b8c',c2:'#102b49',size:'Jungle exploration · lokal fayllar',path:'games/island/index.html'},
-{id:'fp-city-legends',cover:'fp-city-legends',name:'CITY LEGENDS',platform:'3D · Telefon + kompyuter',group:'3D',emoji:'🚘',c1:'#31566b',c2:'#171c38',size:'Open city driving demo · lokal fayl',path:'games/gta-world/index.html'},
-{id:'fp-tinyworld',cover:'pg-tinyworld',name:'TINYWORLD',platform:'3D · Telefon + kompyuter',group:'3D',emoji:'🌍',c1:'#456e54',c2:'#18364a',size:'3D world · 2 islands · 18 landmarks',path:'games/tinyworld/index.html'},
-{id:'pg-hexgl',cover:'pg-hexgl',name:'HEXGL RACING',platform:'3D · Telefon + kompyuter',group:'3D',emoji:'🏎️',c1:'#075b75',c2:'#28134c',size:'WebGL futuristic racing',path:'https://hexgl.bkcore.com/play/'},
-{id:'pg-ocean',cover:'pg-ocean',name:'OCEAN ADVENTURE',platform:'3D · Telefon + kompyuter',group:'3D',emoji:'🌊',c1:'#087b8c',c2:'#102b49',size:'Underwater · Three.js',path:'https://commjoen.github.io/3dgame/previews.html'},
-{id:'pg-orbit',cover:'pg-orbit',name:'ORBIT',platform:'3D · Telefon + kompyuter',group:'3D',emoji:'🪐',c1:'#235f83',c2:'#34205d',size:'3D puzzle · Three.js',path:'https://jaydemks.github.io/orbit_game/'}
-];;;
+/* FIVEPLAY MAIN MENU — only the four selected open-world/racing games */
+{id:'fp-ocean-drive',cover:'pg-ocean',name:'OCEAN DRIVE',platform:'3D · Open World',group:'3D',emoji:'🌴',c1:'#087b8c',c2:'#102b49',size:'Tayyor open-world · Medium/High · FPS HUD',path:'ocean-drive.html'},
+{id:'fp-midnight-grid',cover:'pg-midnight-grid',name:'MIDNIGHT GRID',platform:'3D · Open City Driving',group:'3D',emoji:'🌃',c1:'#153c5d',c2:'#14142c',size:'64 shahar kvartali · 60 AI mashina · telefon boshqaruvi',path:'games/midnight-grid/index.html'},
+{id:'fp-harbor-run',cover:'pg-harbor-run',name:'HARBOR RUN 1.9.1',platform:'3D · Arcade Racing',group:'3D',emoji:'🏎️',c1:'#0d6079',c2:'#25164c',size:'5 original mashina · 3 muhit · poyga',path:'harbor-run.html'},
+{id:'fp-dhaka-streets',cover:'pg-dhaka-streets',name:'DHAKA STREETS',platform:'3D · Open World',group:'3D',emoji:'🌆',c1:'#1a766f',c2:'#17284b',size:'Demo tayyorlanmoqda',path:'dhaka-streets.html'}
+]
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
 document.addEventListener('click',e=>{let n=e.target.closest('[data-page]');if(n){go(n.dataset.page);return}let g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}let f=e.target.closest('[data-filter]');if(f){activeFilter=f.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===f));renderLibrary();return}let card=e.target.closest('[data-rom]');if(card){const item=[...premiumGames,...(library||[])].find(x=>x.id===card.dataset.rom);if(item){if(item.path)launchLocal(item);else if(item.infoUrl)launchInfo(item);else if(item.url)launchWasm(item);else if(item.kind)launchBuiltin(item);else if(item.blob)launch(item);else toast('O‘yin fayli topilmadi. Qayta qo‘shib ko‘ring.')}return}});
