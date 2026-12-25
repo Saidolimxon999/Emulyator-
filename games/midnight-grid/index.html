@@ -111,6 +111,7 @@ body.fp-started #touch-ui{display:block}
   <button data-code="KeyH" data-tap="1" aria-label="Signal">SIGNAL</button>
   <button data-code="KeyC" aria-label="Orqaga qarash">ORQA</button>
   <button data-code="KeyR" data-tap="1" aria-label="Radio">RADIO</button>
+  <button data-code="KeyT" aria-label="Vaqtni tezlashtirish">VAQT</button>
   <button data-code="Backspace" data-tap="1" aria-label="Yo‘lga qaytarish">RESET</button>
  </div>
 </div>
@@ -141,8 +142,10 @@ body.fp-started #touch-ui{display:block}
 /* FivePlay touch input bridge: maps held screen buttons to the game's original keyboard controls. */
 (function(){
  const root=document.getElementById('touch-ui');if(!root)return;
- const held=new Map();
+ const held=new Map(),counts=new Map();
  function keyEvent(code,type){window.dispatchEvent(new KeyboardEvent(type,{code:code,bubbles:true,cancelable:true,key:code==='Space'?' ':code==='Backspace'?'Backspace':code.replace(/^Key/,'' ).toLowerCase()}));}
+ function acquire(code){const n=(counts.get(code)||0)+1;counts.set(code,n);if(n===1)keyEvent(code,'keydown');}
+ function releaseCode(code){const n=(counts.get(code)||1)-1;if(n<=0){counts.delete(code);keyEvent(code,'keyup')}else counts.set(code,n);}
  root.addEventListener('pointerdown',function(e){
   const b=e.target.closest('button[data-code]');if(!b)return;
   e.preventDefault();e.stopPropagation();
@@ -151,16 +154,16 @@ body.fp-started #touch-ui{display:block}
   if(held.has(e.pointerId))return;
   held.set(e.pointerId,{code:code,button:b});b.classList.add('down');
   try{b.setPointerCapture(e.pointerId)}catch(_){}
-  keyEvent(code,'keydown');
+  acquire(code);
  },{passive:false});
  function release(e){
   const item=held.get(e.pointerId);if(!item)return;
-  held.delete(e.pointerId);item.button.classList.remove('down');keyEvent(item.code,'keyup');
+  held.delete(e.pointerId);item.button.classList.remove('down');releaseCode(item.code);
  }
  root.addEventListener('pointerup',release);
  root.addEventListener('pointercancel',release);
  root.addEventListener('lostpointercapture',release);
- window.addEventListener('blur',()=>{for(const [id,item] of held){item.button.classList.remove('down');keyEvent(item.code,'keyup');}held.clear();});
+ window.addEventListener('blur',()=>{for(const [id,item] of held){item.button.classList.remove('down');releaseCode(item.code);}held.clear();});
 })();
 </script>
 <script>
