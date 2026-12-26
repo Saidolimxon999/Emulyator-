@@ -3,35 +3,33 @@
 ## Working branch
 - Branch: `fiveplay-game-audit-and-covers`
 - Base: `main`
-- The live `main` branch has not been changed.
+- Live `main` remains unchanged; this is a draft PR.
 
-## Added to the existing catalogue on this branch
-- Pocket Peak — MIT; browser/WebGL 2; touch joystick and jump controls documented.
-- Cimulity — MIT; browser city builder; touch, drag and pinch zoom documented.
-- Night Run · PixiJS — browser game; touch controls documented; game-specific license scope should be rechecked before copying assets.
-- Fable Cities — MIT code; CC0 assets; desktop recommended; first load about 160 MB.
-- Petalwake — MIT; WebGL 2; desktop browser recommended; first load about 95 MB.
-- Aetherfall — MIT; hosted browser demo verified; keyboard controls only, so listed as PC-first until touch controls are added.
-- Screenshot URLs from upstream repositories are used for the five cards where matching images were identified. Aetherfall currently uses FivePlay's existing local cover fallback.
-- Existing catalogue screenshot URLs were added for Orbit / 07, 3D City Builder, Turbo Tour, Gökyüzü, Cayley Flight, San Verde, Meridian and Kestrel Head.
-- Library cards, home-console shelf and featured panel prefer screenshot URLs and retain the existing local cover as fallback.
+## Catalogue update
+- The existing catalogue now contains 35 entries (including the original FivePlay games).
+- Added browser-game candidates with source/demo information where available: Pocket Peak, Cimulity, Night Run · PixiJS, Fable Cities, Petalwake, Aetherfall, Flight Sim, OpenCity, HEXGL, Open City Streets, Hopper, Solar, Neon Racer 3D, Neon Rush 3D, Edelweiss, Turbo Kart Rally, SuperTuxKart Web, Luanti, Trigger Rally, Rigs of Rods and FlightGear.
+- Cards with unverified demos, unclear redistribution rights, native-only builds, or missing mobile input are explicitly marked as needing checks. Clicking those cards opens a status page instead of pretending the game launched.
+- Aetherfall is listed PC-first because touch controls are not documented.
+- Existing cards prefer upstream screenshot URLs where a matching image path was identified; local FivePlay cover art remains as fallback.
+- Current screenshot URLs were identified for Orbit / 07, 3D City Builder, Turbo Tour, Gökyüzü, Cayley Flight, San Verde, Meridian, Kestrel Head, Pocket Peak, Cimulity, Night Run · PixiJS, Fable Cities and Petalwake.
 
-## Candidates still needing checks before being marked ready
-- Flight Sim: browser source exists, but it is a Next.js server app; compatible hosted demo and mobile input need verification.
+## Not ready to launch until verified
+- Flight Sim: Next.js server project; hosted demo and mobile input need verification.
 - OpenCity: Godot project, not a static browser build.
 - HEXGL: browser game and MIT source; mobile touch controls are not verified.
-- Hopper: browser demo and touch support are described, but redistribution licensing is unclear.
-- Neon Racer 3D: MIT source and mobile touch controls are documented; a stable hosted demo URL has not been confirmed.
-- Neon Rush 3D: multiple similarly named projects exist; exact source and redistribution license need confirmation.
-- Edelweiss: CC0 source and hosted demo are documented, but an Android joystick-position issue is recorded and has not been fixed.
-- Luanti: official Android builds exist, but it is a native app rather than an embeddable browser game; web builds remain experimental.
-- Trigger Rally: browser source exists; current hosted demo and touch controls need verification.
-- SuperTuxKart browser port: experimental, with a large initial download and memory requirement; mobile performance is unverified.
-- Rigs of Rods and FlightGear: native simulators, not static browser games.
-- Solar and Open City Streets: exact source repositories and playable demos have not been verified.
+- Open City Streets and Solar: exact project source and playable demo are not confirmed.
+- Hopper: touch support is described, but redistribution license is unclear.
+- Neon Racer 3D: MIT source and touch controls documented; stable hosted demo URL not confirmed.
+- Neon Rush 3D: multiple similarly named projects; exact source and license need confirmation.
+- Edelweiss: CC0 source, but Android joystick positioning issue is documented.
+- Turbo Kart Rally: MIT source; keyboard/gamepad documented, touch controls not confirmed.
+- SuperTuxKart Web: experimental browser port; large download/memory needs make mobile performance uncertain.
+- Luanti, Rigs of Rods and FlightGear: native apps/simulators or experimental web builds, not confirmed as embeddable static browser games.
+- Trigger Rally: browser source exists; current demo and touch controls need verification.
 
 ## Validation still required
-- Open each hosted demo in a real browser and test it inside the FivePlay iframe.
-- Test touch input, fullscreen/landscape behavior, memory use and frame rate on a phone.
-- Visually verify screenshot loading in the deployed page.
-- No claim of device testing or complete integration is made in this audit.
+- Open every ready-marked demo in a real browser and test it inside the FivePlay iframe.
+- Test touch input, fullscreen/landscape, memory use and frame rate on a phone.
+- Visually verify screenshot loading.
+- No device test or complete live deployment is claimed yet.
+- Do not merge until the browser and device tests pass.
