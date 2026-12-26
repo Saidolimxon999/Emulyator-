@@ -1454,6 +1454,71 @@ document.addEventListener('DOMContentLoaded',()=>{
  window.addEventListener('pagehide',()=>renderer.dispose(),{once:true});
 });
 </script>
+
+<style id="fiveplay-repair-dec26">
+/* Responsive home layout and reliable navigation hit targets */
+html,body{width:100%;min-width:0;overflow-x:hidden}
+.app{width:100%;max-width:1480px;min-width:0}
+main,.page,#home,.dash,.feature,.libwrap{min-width:0;max-width:100%}
+.topbar{position:relative;z-index:30}
+.topbar .nav{position:relative;z-index:31;pointer-events:auto}
+.topbar .nav button{position:relative;z-index:32;pointer-events:auto;touch-action:manipulation}
+#recentCards.shelf{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;overflow:visible!important;height:auto!important;max-height:none!important}
+#recentCards.shelf .game{display:block!important;min-width:0!important;width:100%!important;max-width:none!important;flex:none!important}
+#recentCards.shelf .cover{width:100%;height:auto!important;aspect-ratio:16/10;min-height:0!important}
+#recentCards.shelf .gameinfo{display:block!important;min-width:0}
+#recentCards .gameinfo b,#recentCards .gameinfo small{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .app{display:block!important;padding:8px!important}
+ .sidebar{position:relative!important;top:auto!important;height:auto!important;max-width:100%;overflow:visible}
+ .topbar{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+ .topbar>.brand{flex:1 0 100%;justify-content:center}
+ .topbar>.nav{width:100%;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;scrollbar-width:thin}
+ .topbar .nav button{flex:0 0 auto!important;min-height:42px!important;padding:8px 10px!important}
+ #home .dash{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"feat" "lib" "deck"!important;gap:14px!important}
+ #recentCards.shelf{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #recentCards.shelf .cover{aspect-ratio:16/10}
+ .feature,.poster{width:100%;max-width:100%}
+}
+@media(min-width:761px) and (max-width:1100px){
+ #recentCards.shelf{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
+<script id="fiveplay-repair-dec26">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const ids=new Set([...document.querySelectorAll('.page[id]')].map(x=>x.id));
+ function open(id){
+  if(!ids.has(id)||!$(id))return false;
+  document.body.classList.remove('stage-on','fp-game-immersive');
+  const stage=$('stage');if(stage)stage.style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'instant'});
+  return true;
+ }
+ document.addEventListener('click',e=>{
+  const t=e.target instanceof Element?e.target:null;if(!t)return;
+  const nav=t.closest('[data-page]');
+  if(nav&&open(nav.dataset.page)){e.preventDefault();e.stopImmediatePropagation();return}
+  const go=t.closest('[data-go]');
+  if(go&&open(go.dataset.go)){e.preventDefault();e.stopImmediatePropagation();return}
+ },true);
+ function refresh(){
+  try{
+   if(typeof renderLibrary==='function')renderLibrary();
+   else if(typeof premiumGames!=='undefined'){
+    const shelf=$('recentCards'),library=$('libraryCards');
+    const card=x=>'<article class="game glass" data-rom="'+String(x.id).replace(/"/g,'&quot;')+'"><div class="cover"><img src="assets/covers/'+(x.cover||x.id)+'.svg" alt="" onerror="this.remove()"><span class="cover-label">'+x.name+'</span></div><div class="gameinfo"><b>'+x.name+'</b><small>'+x.platform+'</small></div></article>';
+    if(shelf)shelf.innerHTML=premiumGames.map(card).join('');
+    if(library)library.innerHTML=premiumGames.map(card).join('');
+   }
+  }catch(err){console.error('FivePlay home refresh',err)}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();
+ window.addEventListener('pageshow',refresh);
+})();
+</script>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
