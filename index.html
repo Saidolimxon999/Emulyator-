@@ -1540,8 +1540,8 @@ main,.page,#home,.dash,.feature,.libwrap{min-width:0;max-width:100%}
  const ids=['fp-night-run-dec26','fp-meridian','fp-kestrel-head','fp-overture-flight'];
  function draw(){
   const shelf=document.getElementById('recentCards');
-  if(!shelf || !Array.isArray(window.premiumGames))return false;
-  const games=ids.map(id=>window.premiumGames.find(g=>g.id===id)).filter(Boolean);
+  if(!shelf || typeof premiumGames==='undefined' || !Array.isArray(premiumGames))return false;
+  const games=ids.map(id=>premiumGames.find(g=>g.id===id)).filter(Boolean);
   if(!games.length)return false;
   shelf.innerHTML=games.map(g=>'<article class="game glass" data-rom="'+g.id+'" tabindex="0" role="button" aria-label="'+g.name+'"><div class="cover"><img src="assets/covers/'+encodeURIComponent(g.cover||g.id)+'.svg" alt="'+g.name+'" loading="eager"><span class="cover-label">'+g.name+'</span></div><div class="gameinfo"><b>'+g.name+'</b><small>'+g.platform+'</small></div></article>').join('');
   shelf.style.setProperty('display','grid','important');
