@@ -5,38 +5,33 @@
 - Base: `main`
 - The live `main` branch has not been changed.
 
-## Changes made on the working branch
-- Added five browser-game cards to the existing `premiumGames` catalogue:
-  - Pocket Peak — MIT; browser/WebGL 2; touch joystick and jump controls documented.
-  - Cimulity — MIT; browser city builder; touch, drag and pinch zoom documented.
-  - Night Run · PixiJS — MIT; browser game; touch controls documented.
-  - Fable Cities — MIT source; CC0 assets; desktop recommended; first load about 160 MB.
-  - Petalwake — MIT; WebGL 2; desktop browser recommended; first load about 95 MB.
-  - Aetherfall — MIT; browser 3D platformer; hosted demo verified; keyboard controls only, so it is listed as PC-first until touch controls are added.
-- Added screenshot URLs from each project's own repository for those five cards.
-- Added real repository screenshot URLs for existing cards where the upstream project supplies a suitable image: Orbit / 07, 3D City Builder, Turbo Tour, Gökyüzü, Cayley Flight, San Verde, Meridian and Kestrel Head.
-- Updated both the library cards and the home-console shelf/featured panel to prefer the screenshot URL, while retaining the existing local cover as fallback.
+## Added to the existing catalogue on this branch
+- Pocket Peak — MIT; browser/WebGL 2; touch joystick and jump controls documented.
+- Cimulity — MIT; browser city builder; touch, drag and pinch zoom documented.
+- Night Run · PixiJS — browser game; touch controls documented; game-specific license scope should be rechecked before copying assets.
+- Fable Cities — MIT code; CC0 assets; desktop recommended; first load about 160 MB.
+- Petalwake — MIT; WebGL 2; desktop browser recommended; first load about 95 MB.
+- Aetherfall — MIT; hosted browser demo verified; keyboard controls only, so listed as PC-first until touch controls are added.
+- Screenshot URLs from upstream repositories are used for the five cards where matching images were identified. Aetherfall currently uses FivePlay's existing local cover fallback.
+- Existing catalogue screenshot URLs were added for Orbit / 07, 3D City Builder, Turbo Tour, Gökyüzü, Cayley Flight, San Verde, Meridian and Kestrel Head.
+- Library cards, home-console shelf and featured panel prefer screenshot URLs and retain the existing local cover as fallback.
 
-## Not yet considered ready for integration
-- Flight Sim: browser-based source exists, but the project is a Next.js server app; a compatible hosted demo and mobile input still need verification.
-- OpenCity: source is a Godot project, not a static browser build.
-- HEXGL: browser game and MIT source, but mobile touch controls are not verified.
-- Hopper: browser demo and touch support are described, but a clear redistribution license file was not found.
-- Neon Racer 3D: MIT source and touch controls are documented; a live hosted demo URL still needs verification.
-- Neon Rush 3D: multiple similarly named projects exist; the exact intended source and redistribution license need confirmation.
-- Neon Racer 3D: MIT source and mobile touch controls are documented, but a stable hosted demo URL has not been confirmed; keep out of the launch catalogue until that is verified.
-- Edelweiss: CC0 source and a hosted demo are documented, but the README records an Android joystick-position issue; do not list as phone-ready until corrected.
-- Luanti: official Android builds exist, but it is a native app rather than an embeddable browser game.
-- Trigger Rally: browser source exists; current hosted demo and touch controls still need verification.
-- Edelweiss: CC0 source and mobile adaptation are documented, but a mobile joystick-position issue is recorded and has not been fixed.
-- SuperTuxKart: the browser port is experimental and has a very large first download and memory requirement; mobile performance is unverified.
-- Luanti: browser/WebAssembly builds are experimental; a supported, stable mobile demo is not verified.
-- Trigger Rally: browser source exists; mobile controls and current demo availability are not verified.
-- Rigs of Rods and FlightGear: native simulator projects, not ready to embed as static browser games.
+## Candidates still needing checks before being marked ready
+- Flight Sim: browser source exists, but it is a Next.js server app; compatible hosted demo and mobile input need verification.
+- OpenCity: Godot project, not a static browser build.
+- HEXGL: browser game and MIT source; mobile touch controls are not verified.
+- Hopper: browser demo and touch support are described, but redistribution licensing is unclear.
+- Neon Racer 3D: MIT source and mobile touch controls are documented; a stable hosted demo URL has not been confirmed.
+- Neon Rush 3D: multiple similarly named projects exist; exact source and redistribution license need confirmation.
+- Edelweiss: CC0 source and hosted demo are documented, but an Android joystick-position issue is recorded and has not been fixed.
+- Luanti: official Android builds exist, but it is a native app rather than an embeddable browser game; web builds remain experimental.
+- Trigger Rally: browser source exists; current hosted demo and touch controls need verification.
+- SuperTuxKart browser port: experimental, with a large initial download and memory requirement; mobile performance is unverified.
+- Rigs of Rods and FlightGear: native simulators, not static browser games.
 - Solar and Open City Streets: exact source repositories and playable demos have not been verified.
 
 ## Validation still required
-- The games' live demos must be opened in a real browser and tested in the FivePlay iframe.
-- Touch input, fullscreen/landscape behavior, memory use and frame rate must be tested on a phone.
-- Screenshot URLs must be visually checked in the deployed page.
-- No claim of device testing or full integration is made in this audit.
+- Open each hosted demo in a real browser and test it inside the FivePlay iframe.
+- Test touch input, fullscreen/landscape behavior, memory use and frame rate on a phone.
+- Visually verify screenshot loading in the deployed page.
+- No claim of device testing or complete integration is made in this audit.
