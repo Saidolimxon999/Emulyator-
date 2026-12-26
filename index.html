@@ -1551,6 +1551,74 @@ main,.page,#home,.dash,.feature,.libwrap{min-width:0;max-width:100%}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
+
+<style id="fiveplay-layout-polish-dec26">
+*{box-sizing:border-box}
+html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.app{width:100%!important;max-width:1440px!important;min-height:100dvh!important;margin-inline:auto!important;padding:clamp(8px,1.6vw,20px)!important;gap:clamp(10px,1.3vw,18px)!important}
+.app>main,.page,.dash,.feature,.libwrap,.panel,.card,.glass{min-width:0;max-width:100%}
+.topbar{position:relative;z-index:20;display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px!important}
+.topbar>.nav{display:flex!important;align-items:center;justify-content:center;gap:clamp(5px,.8vw,10px)!important;flex:1 1 100%;min-width:0;flex-wrap:wrap}
+.topbar .nav button{min-width:0!important;width:auto!important;min-height:42px!important;height:auto!important;padding:9px 12px!important;white-space:nowrap;touch-action:manipulation;cursor:pointer}
+.page{width:100%!important;min-width:0!important}
+.page.active{display:block!important}
+#home .dash{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:clamp(10px,1.4vw,18px)!important}
+#home .feature,#home .libwrap{width:100%!important;min-width:0!important}
+#home #recentCards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(8px,1vw,13px)!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#home #recentCards .game{width:100%!important;min-width:0!important;max-width:none!important}
+#home #recentCards .cover{width:100%!important;height:auto!important;aspect-ratio:16/10!important;min-height:80px!important}
+#home #recentCards .gameinfo{min-width:0!important;padding:9px!important}
+#home #recentCards .gameinfo b,#home #recentCards .gameinfo small{overflow-wrap:anywhere}
+button,[role=button],a{touch-action:manipulation}
+button:disabled{opacity:.5;cursor:not-allowed}
+#gameArea{position:relative;width:100%!important;max-width:100%!important;min-width:0!important;min-height:min(65vh,620px);overflow:hidden;border-radius:16px}
+#gameArea iframe{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:100%!important}
+@media(max-width:760px){
+ .app{padding:8px!important}
+ .topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+ .topbar>.brand{grid-column:1/-1!important;grid-row:1!important;justify-self:center}
+ .topbar>#fpRefreshPage{grid-column:1!important;grid-row:2!important;justify-self:start}
+ .topbar>#fp-update-info{grid-column:2!important;grid-row:2!important;justify-self:end}
+ .topbar>.nav{grid-column:1/-1!important;grid-row:3!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 1px 7px!important;scrollbar-width:thin}
+ .topbar .nav button{flex:0 0 auto!important;min-height:40px!important;padding:8px 10px!important;font-size:11px!important}
+ #home .dash{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"feat" "lib" "deck"!important}
+ #home #recentCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #gameArea{min-height:58vh}
+}
+@media(min-width:761px) and (max-width:1050px){
+ #home .dash{grid-template-columns:minmax(0,1fr)!important}
+ #home #recentCards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
+<script id="fiveplay-nav-reliable-dec26">
+(()=> {
+ const ids=new Set(['home','library','phone-library','pc-library','apkvision-library','player','connect','systems','settings','cloud','cybercity','fp-downloads']);
+ function go(id){
+  const page=document.getElementById(id);
+  if(!ids.has(id)||!page)return false;
+  document.body.classList.remove('stage-on');
+  const stage=document.getElementById('stage');if(stage)stage.style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===page));
+  document.querySelectorAll('.topbar [data-page]').forEach(b=>{
+   const active=b.dataset.page===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+  return true;
+ }
+ document.addEventListener('click',e=>{
+  const el=e.target instanceof Element?e.target.closest('.topbar [data-page], [data-go]'):null;
+  if(!el)return;
+  const id=el.dataset.page||el.dataset.go;
+  if(go(id)){e.preventDefault();e.stopImmediatePropagation();}
+ },{capture:true});
+ document.addEventListener('DOMContentLoaded',()=>{
+  const active=document.querySelector('.page.active')||document.getElementById('home');
+  if(active)go(active.id);
+ });
+})();
+</script>
+
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
@@ -1998,7 +2066,6 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
   {id:"fp-harbor-run",name:"HARBOR RUN 1.9.1",platform:"3D · Arcade Racing",group:"3D",emoji:"🏎️",c1:"#0d6079",c2:"#25164c",size:"5 original mashina · 3 muhit",path:"harbor-run.html"},
   {id:"fp-dhaka-streets",name:"DHAKA STREETS",platform:"3D · Open World",group:"3D",emoji:"🌆",c1:"#1a766f",c2:"#17284b",size:"Demo tayyorlanmoqda",path:"dhaka-streets.html"}
  ];
- ];
  const ids=new Set(premiumGames.map(x=>x.id));
  games.forEach(g=>{if(!ids.has(g.id))premiumGames.push(g)});
  const filters=document.getElementById("filters");
@@ -2246,7 +2313,7 @@ body.stage-on .app{display:flex!important;visibility:visible!important;opacity:1
 /* One top-level capture handler takes priority over the older overlapping handlers. */
 (()=>{
  const $=id=>document.getElementById(id);
- const pageIds=new Set(['home','library','phone-library','pc-library','apkvision-library','player','connect','systems','settings','cloud']);
+ const pageIds=new Set(['home','library','phone-library','pc-library','apkvision-library','player','connect','systems','settings','cloud','cybercity','fp-downloads']);
  function openPage(id){
   if(!pageIds.has(id)||!$(id))return false;
   document.body.classList.remove('stage-on');
