@@ -60,6 +60,124 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/games/tinyworld"
           cp -a dist/. "$GITHUB_WORKSPACE/games/tinyworld/"
 
+      - name: Set up Rust for Kestrel Head WebGPU build
+        uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Build Kestrel Head locally for FivePlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 https://github.com/SamG-Coder/solstice-racing.git /tmp/solstice-racing
+          cd /tmp/solstice-racing
+          bash scripts/build-web.sh
+          read -r scene release digest < <(grep -v '^#' scene.txt | grep .)
+          mkdir -p dist/assets
+          gh release download "$release" --repo SamG-Coder/solstice-racing --pattern "$scene" --dir dist/assets
+          echo "$digest  dist/assets/$scene" | sha256sum --check
+
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("dist/index.html")
+          s = p.read_text(encoding="utf-8")
+          style = """
+          /* FivePlay touch driving controls: only shown on touch-first devices. */
+          #touch-drive { position:fixed; inset:0; z-index:20; pointer-events:none; display:none;
+            touch-action:none; user-select:none; -webkit-user-select:none; }
+          #touch-drive .touch-cluster { position:absolute; bottom:max(18px,env(safe-area-inset-bottom));
+            display:flex; align-items:end; gap:12px; pointer-events:none; }
+          #touch-drive .touch-left { left:max(18px,env(safe-area-inset-left)); }
+          #touch-drive .touch-right { right:max(18px,env(safe-area-inset-right)); }
+          #touch-drive button { pointer-events:auto; touch-action:none; -webkit-tap-highlight-color:transparent;
+            width:clamp(58px,9vw,82px); height:clamp(58px,9vw,82px); border-radius:50%;
+            border:1px solid rgba(255,255,255,.38); color:#fff; font:700 14px/1 system-ui,sans-serif;
+            background:rgba(17,24,32,.66); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+            box-shadow:0 5px 22px rgba(0,0,0,.32); }
+          #touch-drive button:active, #touch-drive button.pressed {
+            background:rgba(232,163,90,.88); color:#17120d; transform:scale(.96); }
+          #touch-drive .wide { width:clamp(68px,10vw,92px); height:clamp(68px,10vw,92px);
+            background:rgba(190,95,45,.76); }
+          #touch-drive .handbrake { width:54px; height:54px; font-size:11px; }
+          @media (pointer:coarse) {
+            #touch-drive { display:block; }
+            #dash { bottom:calc(max(12px,env(safe-area-inset-bottom)) + 8px); transform:translateX(-50%) scale(.82); }
+            #laps { top:max(54px,env(safe-area-inset-top)); }
+            #scenes { display:none; }
+          }
+          @media (pointer:coarse) and (orientation:portrait) {
+            #touch-drive::before { content:"Telefonni yonboshlating"; position:absolute; top:50%; left:50%;
+              transform:translate(-50%,-50%); padding:10px 16px; border-radius:12px;
+              color:#fff; background:rgba(0,0,0,.72); font:600 14px system-ui; }
+            #touch-drive .touch-cluster { opacity:.45; }
+          }
+          @media (pointer:coarse) and (orientation:landscape) {
+            #touch-drive::before { display:none; }
+          }
+          """
+          if "</style>" not in s:
+              raise SystemExit("Kestrel page style insertion point not found")
+          s = s.replace("</style>", style + "\n</style>", 1)
+          canvas = '<canvas id="view" tabindex="0"></canvas>'
+          controls = canvas + """
+          <div id="touch-drive" aria-label="Touch driving controls">
+            <div class="touch-cluster touch-left">
+              <button type="button" data-key="ArrowLeft" aria-label="Steer left">◀</button>
+              <button type="button" data-key="ArrowRight" aria-label="Steer right">▶</button>
+              <button type="button" data-key="Space" class="handbrake" aria-label="Handbrake">HANDBRAKE</button>
+            </div>
+            <div class="touch-cluster touch-right">
+              <button type="button" data-key="ArrowDown" aria-label="Brake">BRAKE</button>
+              <button type="button" data-key="ArrowUp" class="wide" aria-label="Accelerate">GAS</button>
+            </div>
+          </div>
+          """
+          if s.count(canvas) != 1:
+              raise SystemExit("Kestrel canvas insertion point not unique")
+          s = s.replace(canvas, controls, 1)
+          anchor = '  addEventListener("blur", () => viewer.release_all());'
+          touch_js = """
+            // Touch buttons feed the game's own keyboard input, so they work with its real physics.
+            const touchDrive = document.getElementById("touch-drive");
+            const heldTouchKeys = new Map();
+            const releaseTouchKey = (button, pointerId) => {
+              const code = heldTouchKeys.get(pointerId);
+              if (!code) return;
+              heldTouchKeys.delete(pointerId);
+              button.classList.remove("pressed");
+              viewer.key(code, false);
+            };
+            touchDrive.querySelectorAll("button[data-key]").forEach((button) => {
+              button.addEventListener("pointerdown", (event) => {
+                event.preventDefault();
+                const code = button.dataset.key;
+                if (heldTouchKeys.has(event.pointerId)) return;
+                heldTouchKeys.set(event.pointerId, code);
+                button.classList.add("pressed");
+                try { button.setPointerCapture(event.pointerId); } catch {}
+                viewer.key(code, true);
+              });
+              for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+                button.addEventListener(type, (event) => releaseTouchKey(button, event.pointerId));
+              }
+              button.addEventListener("contextmenu", (event) => event.preventDefault());
+            });
+            addEventListener("blur", () => {
+              for (const [pointerId, code] of heldTouchKeys) viewer.key(code, false);
+              heldTouchKeys.clear();
+              touchDrive.querySelectorAll("button").forEach((button) => button.classList.remove("pressed"));
+            });
+          """
+          if s.count(anchor) != 1:
+              raise SystemExit("Kestrel input insertion point not unique")
+          s = s.replace(anchor, anchor + "\n" + touch_js, 1)
+          p.write_text(s, encoding="utf-8")
+          PY
+
+          mkdir -p "$GITHUB_WORKSPACE/games/kestrel-head"
+          cp -a dist/. "$GITHUB_WORKSPACE/games/kestrel-head/"
+          cp LICENSE "$GITHUB_WORKSPACE/games/kestrel-head/LICENSE.txt"
+
       - name: Preserve license notices
         run: |
           cp /tmp/island/LICENSE games/island/LICENSE.txt
@@ -70,10 +188,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games/island games/elderglen games/tinyworld
+          git add games/island games/elderglen games/tinyworld games/kestrel-head
           if git diff --cached --quiet; then
             echo "No generated game changes."
             exit 0
           fi
-          git commit -m "Add locally hosted open-source games"
+          git commit -m "Host Kestrel Head locally with touch driving controls"
           git push origin HEAD:main
