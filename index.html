@@ -2403,4 +2403,41 @@ body.stage-on .app{display:flex!important;visibility:visible!important;opacity:1
 })();
 </script>
 
+
+<style id="fp-landscape-fullscreen-style">
+#fp-landscape-fullscreen{position:fixed;z-index:2147483000;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:13px 17px;border:1px solid rgba(91,220,255,.65);border-radius:16px;background:rgba(7,15,32,.94);color:#fff;font:700 14px system-ui;box-shadow:0 8px 30px #0008;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);touch-action:manipulation}
+#fp-landscape-fullscreen:active{transform:scale(.97)}
+#fp-landscape-fullscreen[hidden]{display:none}
+@media(orientation:landscape){#fp-landscape-fullscreen{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(max-width:520px){#fp-landscape-fullscreen{font-size:13px;padding:12px 14px}}
+</style>
+<button id="fp-landscape-fullscreen" type="button" aria-label="Gorizontal to‘liq ekranga o‘tish">⛶ To‘liq ekranga o‘tish</button>
+<script id="fp-landscape-fullscreen-script">
+(()=>{
+ const btn=document.getElementById('fp-landscape-fullscreen');
+ if(!btn)return;
+ const isFullscreen=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const update=()=>{btn.hidden=isFullscreen();btn.textContent=matchMedia('(orientation:landscape)').matches?'⛶ To‘liq ekranga o‘tish':'↻ Yonboshlatib, to‘liq ekranga o‘tish';};
+ async function enter(){
+  try{
+   const root=document.documentElement;
+   if(!matchMedia('(orientation:landscape)').matches && screen.orientation?.lock){
+    try{await screen.orientation.lock('landscape');}catch(e){}
+   }
+   if(!isFullscreen()){
+    const request=root.requestFullscreen||root.webkitRequestFullscreen;
+    if(request)await request.call(root);
+   }
+  }catch(e){}
+  update();
+ }
+ btn.addEventListener('click',enter);
+ document.addEventListener('fullscreenchange',update);
+ document.addEventListener('webkitfullscreenchange',update);
+ window.addEventListener('orientationchange',update);
+ window.addEventListener('resize',update);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setTimeout(update,100);});
+ update();
+})();
+</script>
 </body></html>
