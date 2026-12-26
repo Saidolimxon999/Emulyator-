@@ -1523,6 +1523,34 @@ main,.page,#home,.dash,.feature,.libwrap{min-width:0;max-width:100%}
  window.addEventListener('pageshow',refresh);
 })();
 </script>
+
+<style id="fiveplay-home-cards-final">
+#home .libwrap{display:block!important;visibility:visible!important;min-width:0!important}
+#home #recentCards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#home #recentCards .game{display:block!important;min-width:0!important;width:100%!important;max-width:none!important;cursor:pointer}
+#home #recentCards .cover{display:block!important;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:16/10!important;min-height:90px!important;overflow:hidden!important}
+#home #recentCards .cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;position:absolute!important;inset:0!important}
+#home #recentCards .cover-emoji{display:none!important}
+#home #recentCards .gameinfo{display:block!important;padding:9px!important;min-width:0!important}
+#home #recentCards .gameinfo b,#home #recentCards .gameinfo small{display:block!important;overflow-wrap:anywhere}
+@media(max-width:650px){#home #recentCards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}}
+</style>
+<script id="fiveplay-home-cards-final-js">
+(()=> {
+ const ids=['fp-night-run-dec26','fp-meridian','fp-kestrel-head','fp-overture-flight'];
+ function draw(){
+  const shelf=document.getElementById('recentCards');
+  if(!shelf || !Array.isArray(window.premiumGames))return false;
+  const games=ids.map(id=>window.premiumGames.find(g=>g.id===id)).filter(Boolean);
+  if(!games.length)return false;
+  shelf.innerHTML=games.map(g=>'<article class="game glass" data-rom="'+g.id+'" tabindex="0" role="button" aria-label="'+g.name+'"><div class="cover"><img src="assets/covers/'+encodeURIComponent(g.cover||g.id)+'.svg" alt="'+g.name+'" loading="eager"><span class="cover-label">'+g.name+'</span></div><div class="gameinfo"><b>'+g.name+'</b><small>'+g.platform+'</small></div></article>').join('');
+  shelf.style.setProperty('display','grid','important');
+  return true;
+ }
+ function boot(){if(draw())return;let n=0;const timer=setInterval(()=>{n++;if(draw()||n>30)clearInterval(timer)},200)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
