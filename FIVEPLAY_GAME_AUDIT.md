@@ -12,6 +12,7 @@
   - Night Run · PixiJS — MIT; browser game; touch controls documented.
   - Fable Cities — MIT source; CC0 assets; desktop recommended; first load about 160 MB.
   - Petalwake — MIT; WebGL 2; desktop browser recommended; first load about 95 MB.
+  - Aetherfall — MIT; browser 3D platformer; hosted demo verified; keyboard controls only, so it is listed as PC-first until touch controls are added.
 - Added screenshot URLs from each project's own repository for those five cards.
 - Added real repository screenshot URLs for existing cards where the upstream project supplies a suitable image: Orbit / 07, 3D City Builder, Turbo Tour, Gökyüzü, Cayley Flight, San Verde, Meridian and Kestrel Head.
 - Updated both the library cards and the home-console shelf/featured panel to prefer the screenshot URL, while retaining the existing local cover as fallback.
@@ -23,7 +24,10 @@
 - Hopper: browser demo and touch support are described, but a clear redistribution license file was not found.
 - Neon Racer 3D: MIT source and touch controls are documented; a live hosted demo URL still needs verification.
 - Neon Rush 3D: multiple similarly named projects exist; the exact intended source and redistribution license need confirmation.
-- Aetherfall: a browser 3D platformer source exists under this name; mobile touch controls are not documented.
+- Neon Racer 3D: MIT source and mobile touch controls are documented, but a stable hosted demo URL has not been confirmed; keep out of the launch catalogue until that is verified.
+- Edelweiss: CC0 source and a hosted demo are documented, but the README records an Android joystick-position issue; do not list as phone-ready until corrected.
+- Luanti: official Android builds exist, but it is a native app rather than an embeddable browser game.
+- Trigger Rally: browser source exists; current hosted demo and touch controls still need verification.
 - Edelweiss: CC0 source and mobile adaptation are documented, but a mobile joystick-position issue is recorded and has not been fixed.
 - SuperTuxKart: the browser port is experimental and has a very large first download and memory requirement; mobile performance is unverified.
 - Luanti: browser/WebAssembly builds are experimental; a supported, stable mobile demo is not verified.
