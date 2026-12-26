@@ -2440,4 +2440,35 @@ body.stage-on .app{display:flex!important;visibility:visible!important;opacity:1
  update();
 })();
 </script>
+<style id="fiveplay-responsive-fix-20261226">
+html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidden}body{margin:0}
+.app{width:100%!important;max-width:none!important;min-width:0!important;min-height:100dvh!important;margin:0 auto!important;padding:clamp(7px,1.4vw,18px)!important;box-sizing:border-box!important}
+.app>main,main,.page,.page.active,.dash,.feature,.libwrap,.deck,.topbar,.nav,.shelf{min-width:0;max-width:100%;box-sizing:border-box}.page{width:100%;overflow-x:hidden}
+#home #recentCards{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))!important;gap:clamp(8px,1.2vw,14px)!important;width:100%!important}
+#home #recentCards>.game{min-width:0!important;width:100%!important;overflow:hidden!important;cursor:pointer!important}
+#home #recentCards .cover{position:relative!important;width:100%!important;aspect-ratio:16/9!important;min-height:0!important;overflow:hidden!important}
+#home #recentCards .cover img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#home #recentCards .gameinfo{min-width:0!important;padding:8px!important}#home #recentCards .gameinfo b,#home #recentCards .gameinfo small{display:block!important;overflow-wrap:anywhere!important}
+#libraryCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}#libraryCards>.game{min-width:0;max-width:100%;overflow:hidden}#libraryCards .cover{aspect-ratio:16/9;min-height:0;overflow:hidden}#libraryCards .cover img{width:100%;height:100%;object-fit:cover}
+#gameArea{width:100%;height:calc(100dvh - 110px);min-height:0;max-height:100%;overflow:hidden}#gameArea iframe,#gameArea canvas,#gameArea>div{max-width:100%;max-height:100%}
+:fullscreen, :-webkit-full-screen{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}:fullscreen body, :-webkit-full-screen body{width:100vw!important;height:100dvh!important;overflow:hidden!important}
+:fullscreen .app, :-webkit-full-screen .app{width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;margin:0!important;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;overflow:auto!important}
+@media(max-width:760px){.app{padding:8px!important}.topbar{gap:7px!important;align-items:center!important}.topbar .brand{font-size:clamp(14px,4vw,20px)!important}.nav{display:flex!important;flex-wrap:nowrap!important;max-width:100%!important;overflow-x:auto!important;gap:5px!important}.nav button{flex:0 0 auto!important;min-width:0!important;padding:7px 9px!important}.page{padding:clamp(8px,2vw,14px)!important}#home .feature{min-width:0!important}#home .poster{width:100%!important;max-width:100%!important}#home #recentCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}#gameArea{height:calc(100dvh - 88px)!important}}
+@media(orientation:landscape) and (max-height:600px){.app{padding:5px!important;gap:6px!important}.topbar{gap:5px!important;margin-bottom:5px!important}.nav button{min-height:30px!important;padding:4px 7px!important;font-size:11px!important}.page{padding:6px!important}#home #recentCards{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}#home #recentCards .cover{aspect-ratio:16/8!important}#home #recentCards .gameinfo{padding:5px!important}#gameArea{height:calc(100dvh - 48px)!important}}
+</style>
+<script id="fiveplay-home-render-final-20261226">
+(()=> {
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){
+  const shelf=document.getElementById('recentCards');
+  if(!shelf||typeof premiumGames==='undefined'||!Array.isArray(premiumGames)||!premiumGames.length)return false;
+  const games=premiumGames.slice(0,12);
+  shelf.innerHTML=games.map(g=>'<article class="game glass" data-rom="'+esc(g.id)+'" tabindex="0" role="button" aria-label="'+esc(g.name)+'"><div class="cover"><img src="assets/covers/'+encodeURIComponent(g.cover||g.id)+'.svg" alt="" loading="lazy" onerror="this.remove()"><span class="cover-label">'+esc(g.name)+'</span></div><div class="gameinfo"><b>'+esc(g.name)+'</b><small>'+esc(g.platform||'Brauzer o‘yini')+'</small></div></article>').join('');
+  shelf.style.setProperty('display','grid','important');shelf.dataset.fpRendered=String(games.length);return true;
+ }
+ let attempts=0;const timer=setInterval(()=>{attempts++;render();if(attempts>=24)clearInterval(timer)},250);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
+})();
+</script>
+
 </body></html>
