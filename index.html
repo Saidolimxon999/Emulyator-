@@ -925,6 +925,7 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
+{id:'fp-browser-skate3',cover:'pg-skate3',name:'SKATE 3 · BROWSER',platform:'3D · Skateboarding · Browser',group:'Browser',emoji:'🛹',c1:'#246a87',c2:'#17213c',size:'Mobil / PC · O‘yinning o‘ziga tegishli konvertatsiya qilingan fayllar talab qilinadi',path:'https://skate.aaddpp.lol/'},
 /* FIVEPLAY MAIN MENU — original games plus verified browser-playable selections */
 {id:'fp-ocean-drive',cover:'pg-ocean',name:'OCEAN DRIVE',platform:'3D · Open World',group:'3D',emoji:'🌴',c1:'#087b8c',c2:'#102b49',size:'Tayyor open-world · Medium/High · FPS HUD',path:'ocean-drive.html'},
 {id:'fp-midnight-grid',cover:'pg-midnight-grid',name:'MIDNIGHT GRID',platform:'3D · Open City Driving',group:'3D',emoji:'🌃',c1:'#153c5d',c2:'#14142c',size:'64 shahar kvartali · 60 AI mashina · telefon boshqaruvi',path:'games/midnight-grid/index.html'},
@@ -955,7 +956,7 @@ const premiumGames=[
 {id:'fp-overture-flight',cover:'pg-overture-flight',name:'OVERTURE FLIGHT',platform:'3D Flight Simulator · Telefon / PC',group:'Simulation',emoji:'🌍',c1:'#286b9a',c2:'#17243d',size:'Haqiqiy shaharlar · WebGPU / WebGL · virtual joystick',path:'https://brad-richardson.github.io/overture-flight/'},
 {id:'fp-city-architect',cover:'pg-3d-city',name:'CITY ARCHITECT',platform:'3D City Builder · WebGL',group:'Simulation',emoji:'🏙️',c1:'#426b80',c2:'#172b40',size:'Yo‘llar · transport · shahar boshqaruvi',path:'https://cityarc.se/'},
 {id:'fp-system-city',cover:'pg-3d-city',name:'SYSTEM CITY',platform:'3D City Builder · WebGL',group:'Simulation',emoji:'🌆',c1:'#426b80',c2:'#172b40',size:'Yo‘llar · zonalar · resurs boshqaruvi',path:'https://mattthebot.github.io/System-City/'},
-{id:'fp-browser-skate3',cover:'pg-skate3',name:'SKATE 3 · BROWSER',platform:'3D · Skateboarding · Browser',group:'Browser',emoji:'🛹',c1:'#246a87',c2:'#17213c',size:'Mobil / PC · O‘yinning o‘ziga tegishli konvertatsiya qilingan fayllar talab qilinadi',path:'https://skate.aaddpp.lol/'}
+
 ];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
@@ -1728,4 +1729,19 @@ html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidde
 </style>
 
 
+
+<style id="fiveplay-landscape-navigation-fix">
+/* Keep navigation readable and tappable in landscape on short phone screens. */
+@media (orientation:landscape) and (max-height:540px){
+ .topbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:6px 8px!important}
+ .topbar>.brand{font-size:16px!important;flex:0 0 auto!important}
+ .topbar>.nav{display:flex!important;flex:1 1 100%!important;order:5!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;min-width:0!important;padding:3px 2px 7px!important;scrollbar-width:thin!important}
+ .topbar .nav button{display:inline-flex!important;flex:0 0 auto!important;min-width:0!important;min-height:38px!important;padding:6px 9px!important;gap:5px!important;font-size:10px!important;white-space:nowrap!important}
+ .topbar .nav button span{display:inline!important;font-size:10px!important;visibility:visible!important}
+ .topbar .nav button svg{display:block!important;width:16px!important;height:16px!important}
+ .topbar .clock{display:none!important}
+ #home .dash{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"feat" "lib" "deck"!important}
+ #recentCards.shelf{grid-template-columns:repeat(4,minmax(125px,1fr))!important;overflow-x:auto!important}
+}
+</style>
 </body></html>
