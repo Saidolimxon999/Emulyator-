@@ -1,8 +1,8 @@
 {
   "id":"./",
-  "name":"FivePlay",
-  "short_name":"FivePlay",
-  "description":"PlayStation Glass game hub and phone controller",
+  "name":"PlayMax — Free Games Hub",
+  "short_name":"PlayMax",
+  "description":"PlayMax — free browser games for phone, computer and TV",
   "start_url":"./",
   "scope":"./",
   "display":"standalone",
