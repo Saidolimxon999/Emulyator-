@@ -855,12 +855,12 @@ body.fp-game-immersive #gameArea{height:100dvh!important;min-height:100dvh!impor
 <div class="row controller-actions"><button class="btn" data-key="Escape">PAUSE</button><button class="btn" data-key="Enter">START</button><button class="btn rain-toggle" id="rainToggle" aria-pressed="false">🌧 YOMG‘IR: O‘CHIQ</button></div></div></div>
 <div class="panel glass" id="friendRoomPanel" style="margin-top:18px">
  <div class="eyebrow">FIVEPLAY FRIEND ROOMS</div><h2>👥 Do‘stlar bilan ulanish</h2>
- <p class="muted">Taxallus orqali ochiq xonalarni qidiring yoki xona yarating. QR-kod orqali taklif yuborish ham mumkin.</p>
+ <p class="muted">Do‘stlaringiz bilan 8 kishigacha xona yarating. QR-kod yoki xona kodi orqali qo‘shiling; mos o‘yinlarda esa o‘yinning o‘z Online Multiplayer rejimidan foydalaning.</p>
  <div class="row" style="flex-wrap:wrap"><input id="friendNick" class="field" maxlength="18" placeholder="Taxallusingiz" style="flex:1;min-width:170px"><button class="primary" id="createFriendRoom">Xona yaratish</button></div>
  <div class="row" style="flex-wrap:wrap;margin-top:10px"><input id="friendSearchName" class="field" maxlength="18" placeholder="Do‘st taxallusini qidiring" style="flex:1;min-width:170px"><button class="btn" id="searchFriendRooms">Qidirish</button></div>
  <div id="friendResults" class="muted" style="margin-top:12px">Qidiruv hali bajarilmadi.</div>
  <div id="friendInvite" style="display:none;margin-top:14px"><div class="row" style="align-items:center;flex-wrap:wrap"><div id="friendQr"></div><div><div class="eyebrow">XONA KODI</div><b id="friendRoomCode">—</b><p class="muted" id="friendRoomStatus">Xona tayyorlanmoqda…</p><button class="btn" id="copyFriendCode">Kodni nusxalash</button></div></div><div style="margin-top:12px"><b>👥 Xonadagi o‘yinchilar</b><div id="friendPlayers" style="margin-top:7px"></div></div></div>
- <p class="muted" style="font-size:12px;margin-top:12px">Xona 8 kishigacha ulanish va mezbon o‘yiniga boshqaruv yuborishni qo‘llaydi. O‘yinda har bir o‘yinchini alohida ko‘rsatish uchun o‘yin ichida multiplayer integratsiyasi ham talab qilinadi.</p>
+ <p class="muted" style="font-size:12px;margin-top:12px">Xona mezbon bilan jami 8 kishigacha ulanishni va boshqaruvni mezbon qurilmasiga yuborishni qo‘llaydi. Haqiqiy birgalikdagi poyga uchun Browser GP, Project Endurance yoki Velocity Rush kabi o‘yinning o‘zidagi Online / Multiplayer xonasiga ham kiring. FivePlay xonasi barcha tashqi o‘yinlarda o‘yinchilar modelini avtomatik yaratmaydi.</p>
 </div>
 </section>
 <section id="systems" class="page"><div class="eyebrow">SUPPORTED SYSTEMS</div><h1>Platformalar</h1><p class="muted">Brauzer emulyatsiyasi qurilma kuchi va o‘yin formatiga bog‘liq.</p><div class="platforms" id="allPlatforms"></div><div class="panel glass" style="margin-top:15px"><b>Nega ayrim platformalar mavjud emas?</b><p class="muted">PS2, PS3, PS4, Xbox 360, Xbox One va 3DS kabi tizimlar uchun ushbu brauzer emulyatori mos emas yoki barqaror ishlash kafolati yo‘q. Ularni “qo‘llab-quvvatlaydi” deb ko‘rsatmaymiz. Keyinchalik alohida, ishonchli emulyator yoki PC streaming integratsiyasi kerak bo‘ladi.</p></div></section>
@@ -925,6 +925,14 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
+/* NEW · DEC 2026 — verified browser games; multiplayer is native only where the game supports it */
+{id:'fp-project-endurance',cover:'fp-project-endurance',name:'PROJECT ENDURANCE',platform:'3D · WebGPU Racing · Online',group:'Browser',emoji:'🏎️',c1:'#225c82',c2:'#10182c',size:'GT3 · yomg‘ir / akslanish · Free Drive · native multiplayer',path:'https://endurance-racing.vercel.app/',external:true},
+{id:'fp-browser-gp',cover:'fp-browser-gp',name:'BROWSER GP',platform:'3D · Formula Racing · Online Multiplayer',group:'Browser',emoji:'🏁',c1:'#1e4776',c2:'#12182e',size:'Telefon touch · xona kodi · onlayn poyga · 23+ trassa',path:'https://browsergp.com/',external:true},
+{id:'fp-velocity-rush-openwheel',cover:'fp-velocity-rush-openwheel',name:'VELOCITY RUSH · OPEN-WHEEL',platform:'3D · Racing · Online Multiplayer',group:'Browser',emoji:'🏎️',c1:'#74412e',c2:'#17152d',size:'Telefon touch · 10 trassa · do‘stlar bilan onlayn xona',path:'https://harshvardhan.itch.io/velocity-rush',external:true},
+{id:'fp-world-drive',cover:'fp-world-drive',name:'WORLD DRIVE',platform:'3D · Open Map Driving · Online Challenges',group:'Browser',emoji:'🌍',c1:'#246d82',c2:'#102238',size:'Haqiqiy joylar xaritasi · do‘stlar / challenge · ayrim xaritalar pullik',path:'https://worlddrive.app/google-maps-driving-simulator/',external:true},
+{id:'fp-city-car-driving-online',cover:'fp-city-car-driving-online',name:'CITY CAR DRIVING · ONLINE',platform:'3D · City Driving · Multiplayer',group:'Browser',emoji:'🚘',c1:'#5b4b7b',c2:'#141b31',size:'Mobil brauzer · onlayn shahar · do‘stlar bilan o‘ynash',path:'https://www.crazygames.com/game/city-car-driving-simulator-online',external:true},
+{id:'fp-openracer',cover:'fp-openracer',name:'OPENRACER',platform:'3D · Open-source Racing Simulator · PC',group:'PC',emoji:'🏎️',c1:'#416a70',c2:'#142337',size:'WebGL · AI raqiblar · klaviatura / gamepad · onlayn multiplayer emas',path:'https://openracer.eu/game',external:true},
+{id:'fp-aeroglide-3d',cover:'fp-aeroglide-3d',name:'AEROGLIDE 3D',platform:'3D · Glider Arcade · PC',group:'PC',emoji:'🪂',c1:'#316d89',c2:'#18203a',size:'Brauzer · klaviatura / sichqoncha · mobil touch tasdiqlanmagan',path:'https://futureguygames.itch.io/aero-glide-3d',external:true},
 {id:'fp-browser-afterlight',cover:'fp-browser-afterlight',name:'AFTERLIGHT',platform:'3D · WebGL 2 Racing',group:'Browser',emoji:'🏎️',c1:'#285c86',c2:'#101b35',size:'9 mashina · 7 rejim · mobil touch',path:'https://keymap.io/racing-game/',external:true},
 {id:'fp-browser-3d-tennis',cover:'fp-browser-3d-tennis',name:'3D TENNIS',platform:'3D · Sports · Touch',group:'Browser',emoji:'🎾',c1:'#277b4b',c2:'#17354a',size:'Sensorli boshqaruv · landscape · 1 o‘yinchi',path:'https://www.mismargames.com/games/3d-tennis',external:true},
 {id:'fp-browser-elite-football-3d',cover:'pg-football-3d',name:'ELITE FOOTBALL 3D',platform:'3D · Football · Mobile Touch',group:'Browser',emoji:'⚽',c1:'#237a52',c2:'#152c3d',size:'22 klub · 11v11 · sensorli boshqaruv · yomg‘ir / tun',path:'https://fogboxstudios.itch.io/elite-football-3d-mobile-version',external:true},
@@ -970,7 +978,7 @@ function platformCard(s){return '<div class="platform"><div style="font-size:26p
 $('homePlatforms').innerHTML=systems.filter(s=>s.ok).slice(0,8).map(platformCard).join('');
 $('allPlatforms').innerHTML=systems.map(platformCard).join('');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderLibrary(){const q=$('search').value.toLowerCase();const list=premiumGames.filter(x=>(activeFilter==='all'||x.group===activeFilter)&&x.name.toLowerCase().includes(q));$('gameCount').textContent=list.length+' ta o‘yin';const card=x=>'<article class="game glass" data-rom="'+x.id+'" style="--c1:'+esc(x.c1||'#14506d')+';--c2:'+esc(x.c2||'#211744')+'"><div class="cover"><div class="cover-emoji">'+esc(x.emoji||'🎮')+'</div><img src="'+esc(x.imageUrl||('assets/covers/'+(x.cover||x.id)+'.svg'))+'" alt="'+esc(x.name)+' screenshot" loading="lazy" onerror="this.remove()"><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+(x.size?' · '+esc(x.size):'')+'</small></div></article>';$('libraryCards').innerHTML=list.map(card).join('')||'<div class="panel glass muted" style="grid-column:1/-1">Hali o‘yin qo‘shilmagan. “Fayl qo‘shish” tugmasini bosing.</div>';$('recentCards').innerHTML=premiumGames.map(card).join('')||'<div class="panel glass muted" style="grid-column:1/-1">O‘yinlaringiz shu yerda ko‘rinadi.</div>'}
+function renderLibrary(){const q=$('search').value.toLowerCase();const list=premiumGames.filter(x=>(activeFilter==='all'||x.group===activeFilter)&&x.name.toLowerCase().includes(q));$('gameCount').textContent=list.length+' ta o‘yin';const card=x=>'<article class="game glass" data-rom="'+x.id+'" style="--c1:'+esc(x.c1||'#14506d')+';--c2:'+esc(x.c2||'#211744')+'"><div class="cover"><div class="cover-emoji">'+esc(x.emoji||'🎮')+'</div><img src="'+esc(x.imageUrl||('assets/covers/'+(x.cover||x.id)+'.svg'))+'" alt="'+esc(x.name)+' screenshot" loading="lazy" onerror="this.remove()"><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform)+(x.size?' · '+esc(x.size):'')+'</small></div></article>';$('libraryCards').innerHTML=list.map(card).join('')||'<div class="panel glass muted" style="grid-column:1/-1">Hali o‘yin qo‘shilmagan. “Fayl qo‘shish” tugmasini bosing.</div>';$('recentCards').innerHTML=premiumGames.map(card).join('')||'<div class="panel glass muted" style="grid-column:1/-1">O‘yinlaringiz shu yerda ko‘rinadi.</div>';const homeCount=$('homeGameCount');if(homeCount)homeCount.textContent=premiumGames.length+' TA'}
 
 /* PlayStation Glass home console — restored from the supplied design */
 let fpStageSelected=premiumGames[0]?.id||'';
@@ -1120,7 +1128,7 @@ function startPhone(id){
 function showDeviceMode(mode){$('deviceModePicker').style.display='none';$('tvModePanel').style.display=mode==='tv'?'block':'none';$('phoneModePanel').style.display=mode==='phone'?'block':'none';if(mode==='phone')$('manualPeerId').focus()}$('selectTvMode').onclick=()=>showDeviceMode('tv');$('selectPhoneMode').onclick=()=>showDeviceMode('phone');$('backToModesTv').onclick=()=>{$('tvModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('backToModesPhone').onclick=()=>{$('phoneModePanel').style.display='none';$('deviceModePicker').style.display='grid'};$('hostMode').onclick=startHost;$('manualConnect').onclick=()=>startPhone($('manualPeerId').value);$('manualPeerId').addEventListener('keydown',e=>{if(e.key==='Enter')startPhone(e.target.value)});
 let friendPeer=null, friendConn=null, friendRoomId='';
 const friendConnections=new Map(), friendPlayers=new Map();
-let friendIsHost=false, friendLocalName='Mehmon';
+let friendIsHost=false, friendLocalName='Mehmon', friendHostName='Mezbon';
 function friendSlug(value){
  const raw=String(value||'').trim().toLowerCase();
  return raw.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,14);
@@ -1133,7 +1141,7 @@ function friendEmit(detail){
 }
 function friendRenderPlayers(){
  const list=$('friendPlayers'); if(!list)return;
- const rows=[{id:'host',name:friendIsHost?friendLocalName:'Mezbon',host:true},...Array.from(friendPlayers.entries()).map(([id,p])=>({id,name:p.name||'Mehmon',host:false}))];
+ const rows=[{id:'host',name:friendIsHost?friendLocalName:friendHostName,host:true},...Array.from(friendPlayers.entries()).map(([id,p])=>({id,name:p.name||'Mehmon',host:false}))];
  list.innerHTML=rows.map(p=>'<div class="row" style="justify-content:space-between;padding:7px 9px;margin:5px 0;border:1px solid #ffffff22;border-radius:9px"><span>'+String(p.name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span><small class="muted">'+(p.host?'Mezbon':'Ulandi ✓')+'</small></div>').join('');
  $('friendRoomStatus').textContent='Xonada '+rows.length+' kishi';
 }
@@ -1156,7 +1164,7 @@ function friendRoomMessage(connection,data){
   if(data.type==='fps'){applyFPSPreference(data.fps,false);friendBroadcast(data,connection.peer);return}
   if(data.type==='game-event'){friendEmit({type:'game-event',payload:data.payload,from:connection.peer});friendBroadcast(data,connection.peer);return}
  }else{
-  if(data.type==='room-state'||data.type==='players'){friendPlayers.clear();(data.players||[]).forEach(p=>friendPlayers.set(p.id,{name:p.name}));friendRenderPlayers();friendEmit({type:'players',players:data.players||[]});return}
+  if(data.type==='room-state'||data.type==='players'){if(data.type==='room-state'&&data.host)friendHostName=String(data.host).slice(0,18);friendPlayers.clear();(data.players||[]).forEach(p=>friendPlayers.set(p.id,{name:p.name}));friendRenderPlayers();friendEmit({type:'players',host:friendHostName,players:data.players||[]});return}
   if(data.type==='remote-key'){dispatchGameKey({type:'key',key:data.key,action:data.action});return}
   if(data.type==='game-event'){friendEmit({type:'game-event',payload:data.payload,from:data.from});return}
   if(data.type==='key'){dispatchGameKey(data);return}
@@ -1165,6 +1173,7 @@ function friendRoomMessage(connection,data){
  }
 }
 function closeFriendPeer(){
+ friendHostName='Mezbon';
  friendConnections.forEach(c=>{try{c.close()}catch(e){}});
  friendConnections.clear(); friendPlayers.clear();
  try{if(friendConn)friendConn.close()}catch(e){}
@@ -1175,7 +1184,7 @@ function createFriendRoom(){
  const nickname=$('friendNick').value.trim(), slug=friendSlug(nickname);
  if(!slug){toast('Avval taxallus kiriting');return}
  if(!window.Peer){toast('Ulanish kutubxonasi yuklanmadi');return}
- closeFriendPeer(); friendLocalName=nickname.slice(0,18); friendIsHost=true;
+ closeFriendPeer(); friendLocalName=nickname.slice(0,18); friendHostName=friendLocalName; friendIsHost=true;
  const id='fp-'+slug+'-'+Math.random().toString(36).slice(2,6);
  friendPeer=new Peer(id,{debug:0}); friendRoomId=id;
  friendPeer.on('open',pid=>{
@@ -1211,7 +1220,7 @@ function searchFriendRooms(){
 }
 function joinFriendRoom(id){
  if(!window.Peer)return;
- closeFriendPeer(); friendIsHost=false; friendLocalName=($('friendNick').value.trim()||'Mehmon').slice(0,18);
+ closeFriendPeer(); friendIsHost=false; friendHostName='Mezbon'; friendLocalName=($('friendNick').value.trim()||'Mehmon').slice(0,18);
  friendPeer=new Peer(undefined,{debug:0});
  friendPeer.on('open',()=>{
   friendConn=friendPeer.connect(id,{reliable:true,serialization:'json',metadata:{nickname:friendLocalName}});
