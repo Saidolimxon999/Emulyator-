@@ -1256,10 +1256,13 @@ function launchLocal(item){
  let loaded=false;
  const wait=setTimeout(()=>{
   if(!loaded&&frame.isConnected){
-   $('runStatus').textContent='Ichki oynada yuklanmadi';
-   $('playerHint').textContent='Bu o‘yin ichki oynada ochilishni cheklashi yoki javob bermasligi mumkin. Yuqoridagi “Alohida oynada” tugmasini bosing. O‘yin alohida sahifada ochiladi.';
+   $('runStatus').textContent='Ichki oyna javob bermadi — tashqi sahifaga o‘tilmoqda...';
+   $('playerHint').textContent='O‘yin ichki oynada yuklanmadi. PlayMax uni rasmiy manzilida alohida ochmoqda.';
    const fallback=$('fpOpenExternal');
-   if(fallback){fallback.hidden=false;fallback.textContent='↗ O‘yinni alohida ochish';fallback.classList.add('primary');fallback.style.boxShadow='0 0 0 2px rgba(88,234,255,.38),0 0 22px rgba(88,234,255,.24)';}
+   if(fallback){fallback.hidden=false;fallback.textContent='↗ Alohida ochilmoqda';}
+   // Faqat iframe umuman javob bermagan holatda avtomatik zaxira yo‘l.
+   // Iframe yuklangan o‘yinlarga tegilmaydi.
+   if(target.origin!==location.origin) location.assign(target.href);
   }
  },18000);
  frame.onload=()=>{
@@ -1271,8 +1274,9 @@ function launchLocal(item){
  };
  frame.onerror=()=>{
   clearTimeout(wait);
-  $('runStatus').textContent='Yuklashda xato';
-  $('playerHint').textContent='O‘yin sahifasi yuklanmadi. Internet yoki tashqi saytning iframe ruxsatini tekshiring.';
+  $('runStatus').textContent='Ichki yuklash xatosi — tashqi sahifaga o‘tilmoqda...';
+  $('playerHint').textContent='Ichki oyna xato berdi. O‘yin rasmiy manzilida ochilmoqda.';
+  if(target.origin!==location.origin) location.assign(target.href);
  };
  const area=$('gameArea');
  area.replaceChildren(frame);
