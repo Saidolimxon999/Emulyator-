@@ -759,6 +759,19 @@ body.fp-game-immersive .app{display:block;padding:0;max-width:none}
 body.fp-game-immersive .sidebar,body.fp-game-immersive .top{display:none!important}
 body.fp-game-immersive #player{position:fixed;inset:0;z-index:9999;background:#050914;padding:0;margin:0}
 body.fp-game-immersive #gameArea{height:100dvh!important;min-height:100dvh!important;width:100vw;border:0;border-radius:0}
+/* FIVEPLAY GAME OVERLAY: exit + settings + controller connection */
+#fpGameTools{position:absolute;z-index:2147483001;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:flex;gap:8px;align-items:flex-start}
+#fpGameTools button{border:1px solid #ffffff66;border-radius:12px;background:#07111bdc;color:#fff;padding:10px 13px;font-weight:800;font-size:13px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#fpGameSettings{display:none;position:absolute;z-index:2147483002;top:58px;right:10px;width:min(290px,calc(100vw - 24px));padding:14px;border:1px solid #9ddfff66;border-radius:16px;background:#081326ed;color:#f5f8ff;box-shadow:0 18px 50px #0009;backdrop-filter:blur(18px)}
+#fpGameSettings.open{display:grid;gap:10px}
+#fpGameSettings button{width:100%;text-align:left;padding:12px;border:1px solid #9ddfff44;border-radius:11px;background:#ffffff10;color:#fff;font-weight:750}
+#gameArea.game-immersive{touch-action:manipulation}
+#gameArea.game-immersive iframe{object-fit:contain}
+@media(max-width:600px){#fpGameTools button{padding:9px 11px;font-size:12px}#fpGameSettings{top:54px}}
+/* Keep the featured home artwork within the hero card on narrow screens */
+#home .poster-art{min-width:0;max-width:100%;overflow:hidden}
+#home .poster-art strong{font-size:clamp(22px,5vw,42px);line-height:1.05;overflow-wrap:anywhere}
+@media(max-width:520px){#home .poster-art{min-height:150px}#home .poster-art strong{font-size:clamp(20px,6vw,30px)}}
 </style>
 </head>
 <body>
@@ -927,6 +940,9 @@ const wasmGames=[];
 const premiumGames=[
 /* NEW · Online multiplayer, mobile WebGL racing */
 {id:'fp-skybeam-rally',cover:'fp-skybeam-rally',name:'SKYBEAM RALLY',platform:'3D · WebGL · Online 1v1 · Mobile Touch',group:'Browser',emoji:'🏁',c1:'#3476a4',c2:'#171d3b',size:'15 ta osmon trassasi · do‘st bilan maxfiy xona · WebRTC · AI raqiblar',path:'https://www.xrhshui.com/games/skybeam-rally/play',external:true},
+{id:'fp-highway-heat',cover:'fp-highway-heat',name:'HIGHWAY HEAT',platform:'HTML5 · 3D Racing · Online Multiplayer · Mobile',group:'Browser',emoji:'🏎️',c1:'#a74722',c2:'#1b1425',size:'Telefon brauzeri · global poygalar · 6 ta challenge xonasi',path:'https://1games.io/highway-heat',external:true},
+{id:'fp-real-city-driver',cover:'fp-real-city-driver',name:'REAL CITY DRIVER',platform:'3D · Unity WebGL · Desktop only',group:'Browser',emoji:'🚘',c1:'#3b647d',c2:'#151c2d',size:'Katta shahar · kunduz/tun · mashina sozlash · klaviatura talab qiladi',path:'https://www.addictinggames.com/car/real-city-driver',external:true},
+
 /* NEW · DEC 2026 — verified browser games; multiplayer is native only where the game supports it */
 {id:'fp-project-endurance',cover:'fp-project-endurance',name:'PROJECT ENDURANCE',platform:'3D · WebGPU Racing · Online',group:'Browser',emoji:'🏎️',c1:'#225c82',c2:'#10182c',size:'GT3 · yomg‘ir / akslanish · Free Drive · native multiplayer',path:'https://endurance-racing.vercel.app/',external:true},
 {id:'fp-browser-gp',cover:'fp-browser-gp',name:'BROWSER GP',platform:'3D · Formula Racing · Online Multiplayer',group:'Browser',emoji:'🏁',c1:'#1e4776',c2:'#12182e',size:'Telefon touch · xona kodi · onlayn poyga · 23+ trassa',path:'https://browsergp.com/',external:true},
@@ -1062,6 +1078,20 @@ function launchBuiltin(item){currentRom=item;go('player');$('playingTitle').text
 function enterGameFullscreen(){
  const area=$('gameArea');if(!area)return;
  area.classList.add('game-immersive');document.body.classList.add('fp-game-immersive');
+ let tools=$('fpGameTools');
+ if(!tools){
+  tools=document.createElement('div');tools.id='fpGameTools';
+  tools.innerHTML='<button type="button" id="fpGameExit">⟵ Chiqish</button><button type="button" id="fpGameSettingsBtn">⚙ Sozlama</button>';
+  area.appendChild(tools);
+  const panel=document.createElement('div');panel.id='fpGameSettings';
+  panel.innerHTML='<b>O‘yin sozlamalari</b><button type="button" id="fpGameConnect">🎮 Joystick ulash / qurilma ulash</button><button type="button" id="fpGameFullscreenToggle">⛶ To‘liq ekran</button><button type="button" id="fpGameOpenTab">↗ Alohida oynada ochish</button><small style="color:#b8c9dc">Joystick ulash FivePlay ulanish sahifasini ochadi. Tashqi o‘yinda boshqaruv uning o‘z imkoniyatlariga bog‘liq.</small>';
+  area.appendChild(panel);
+  $('fpGameExit').onclick=()=>{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});area.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');$('stopGame').click();go('home');};
+  $('fpGameSettingsBtn').onclick=()=>panel.classList.toggle('open');
+  $('fpGameConnect').onclick=()=>{panel.classList.remove('open');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});area.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');go('connect');};
+  $('fpGameFullscreenToggle').onclick=()=>{if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(()=>{});area.classList.add('game-immersive');document.body.classList.add('fp-game-immersive')}else{enterGameFullscreen()}};
+  $('fpGameOpenTab').onclick=()=>{if(currentRom&&currentRom.path)window.open(currentRom.path,'_blank','noopener,noreferrer');};
+ }
  let exit=$('fpImmersiveExit');
  if(!exit){exit=document.createElement('button');exit.id='fpImmersiveExit';exit.type='button';exit.setAttribute('aria-label','To‘liq ekrandan chiqish');exit.textContent='×';area.appendChild(exit);exit.addEventListener('click',()=>{area.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});});}
  try{
@@ -1072,7 +1102,7 @@ function enterGameFullscreen(){
  }catch(e){area.classList.add('game-immersive');document.body.classList.add('fp-game-immersive');}
 }
 
-function launchLocal(item){currentRom=item;if(item.external){const w=window.open(item.path,'_blank','noopener,noreferrer');if(!w){toast('Yangi oyna bloklandi. Brauzerda pop-up ruxsatini bering.');return}return}go('player');$('playingTitle').textContent=item.name;$('coreLabel').textContent='FivePlay · HTML5 / WebGL';$('runStatus').textContent='Yuklanmoqda...';const frame=document.createElement('iframe');frame.title=item.name;frame.allow='fullscreen; gamepad; autoplay; pointer-lock';frame.allowFullscreen=true;frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;background:#07111b';frame.src=item.path;frame.tabIndex=0;let loaded=false;const wait=setTimeout(()=>{if(!loaded){$('runStatus').textContent='Yuklanish cho‘zildi';$('playerHint').textContent='O‘yin sahifasi sekin javob bermoqda. Alohida oynada ochish tugmasi orqali sinab ko‘ring.'}},14000);frame.onload=()=>{loaded=true;clearTimeout(wait);let blank=false;try{const d=frame.contentDocument;blank=!!(d&&d.body&&!d.body.children.length)}catch(e){}$('runStatus').textContent=blank?'Bo‘sh sahifa':'Sahifa yuklandi';if(blank)$('playerHint').textContent='O‘yin bo‘sh sahifa qaytardi. Alohida oynada ochib ko‘ring.';applyFPSPreference(window.fpTargetFPS||60,false);try{frame.contentWindow.focus()}catch(e){}};frame.onerror=()=>{clearTimeout(wait);$('runStatus').textContent='Yuklashda xato';$('playerHint').textContent='O‘yin sahifasi yuklanmadi. Alohida oynada ochib ko‘ring.'};$('gameArea').replaceChildren(frame);$('playerHint').textContent='O‘yin FivePlay ichida yuklanmoqda. Agar ko‘rinmasa, “Alohida oynada” tugmasini bosing.';enterGameFullscreen();}
+function launchLocal(item){currentRom=item;go('player');$('playingTitle').textContent=item.name;$('coreLabel').textContent='FivePlay · HTML5 / WebGL';$('runStatus').textContent='Yuklanmoqda...';const frame=document.createElement('iframe');frame.title=item.name;frame.allow='fullscreen; gamepad; autoplay; pointer-lock';frame.allowFullscreen=true;frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;background:#07111b';frame.src=item.path;frame.tabIndex=0;let loaded=false;const wait=setTimeout(()=>{if(!loaded){$('runStatus').textContent='Yuklanish cho‘zildi';$('playerHint').textContent='O‘yin sahifasi sekin javob bermoqda. Alohida oynada ochish tugmasi orqali sinab ko‘ring.'}},14000);frame.onload=()=>{loaded=true;clearTimeout(wait);let blank=false;try{const d=frame.contentDocument;blank=!!(d&&d.body&&!d.body.children.length)}catch(e){}$('runStatus').textContent=blank?'Bo‘sh sahifa':'Sahifa yuklandi';if(blank)$('playerHint').textContent='O‘yin bo‘sh sahifa qaytardi. Alohida oynada ochib ko‘ring.';applyFPSPreference(window.fpTargetFPS||60,false);try{frame.contentWindow.focus()}catch(e){}};frame.onerror=()=>{clearTimeout(wait);$('runStatus').textContent='Yuklashda xato';$('playerHint').textContent='O‘yin sahifasi yuklanmadi. Alohida oynada ochib ko‘ring.'};$('gameArea').replaceChildren(frame);$('playerHint').textContent='O‘yin FivePlay ichida yuklanmoqda. Agar ko‘rinmasa, “Alohida oynada” tugmasini bosing.';enterGameFullscreen();}
 window.launchLocal=launchLocal;window.enterGameFullscreen=enterGameFullscreen;
 function launchInfo(item){return launchLocal(item);}
 function launchWasm(item){return launchLocal(item);}
