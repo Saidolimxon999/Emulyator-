@@ -800,6 +800,48 @@ body{background:radial-gradient(ellipse at 12% 0%,#15345b55,transparent 38%),rad
 @media(hover:none){.game:hover{transform:none;box-shadow:0 14px 42px #0003}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="fp-responsive-themes">
+/* FivePlay selectable themes */
+:root{--fp-accent:#58eaff;--fp-accent2:#a78bfa;--fp-glow:rgba(88,234,255,.22)}
+html[data-fp-theme="neon"]{--fp-accent:#58eaff;--fp-accent2:#a78bfa;--fp-glow:rgba(88,234,255,.24)}
+html[data-fp-theme="playstation"]{--fp-accent:#8fc9ff;--fp-accent2:#477bdb;--fp-glow:rgba(80,145,255,.2)}
+html[data-fp-theme="cyberpunk"]{--fp-accent:#ff65d4;--fp-accent2:#42eaff;--fp-glow:rgba(255,75,205,.23)}
+html[data-fp-theme="premium"]{--fp-accent:#e5c58c;--fp-accent2:#9bafd0;--fp-glow:rgba(210,180,120,.2)}
+html[data-fp-theme="fusion"]{--fp-accent:#64f0db;--fp-accent2:#ff72cb;--fp-glow:rgba(110,190,255,.24)}
+html[data-fp-theme] .eyebrow{color:var(--fp-accent)}
+html[data-fp-theme] .field:focus,html[data-fp-theme] .nav button.active,html[data-fp-theme] .tab.active{border-color:var(--fp-accent)}
+html[data-fp-theme] .primary{background:linear-gradient(110deg,color-mix(in srgb,var(--fp-accent) 48%,transparent),color-mix(in srgb,var(--fp-accent2) 48%,transparent));border-color:color-mix(in srgb,var(--fp-accent) 65%,white)}
+html[data-fp-theme] .game:hover{border-color:var(--fp-accent);box-shadow:0 15px 40px var(--fp-glow)}
+html[data-fp-theme] .logo{background:linear-gradient(135deg,var(--fp-accent),var(--fp-accent2))}
+html[data-fp-theme="playstation"] body{background:radial-gradient(ellipse at 12% 0%,#244b79 0,transparent 40%),linear-gradient(135deg,#050914,#101a30 60%,#050914)}
+html[data-fp-theme="cyberpunk"] body{background:radial-gradient(ellipse at 10% 0%,#6d1c69 0,transparent 42%),radial-gradient(ellipse at 95% 20%,#07536a 0,transparent 38%),linear-gradient(135deg,#100817,#090d1d)}
+html[data-fp-theme="premium"] body{background:radial-gradient(ellipse at 12% 0%,#51452b 0,transparent 40%),radial-gradient(ellipse at 90% 20%,#273c58 0,transparent 38%),linear-gradient(135deg,#090b10,#151a22 60%,#080a0e)}
+html[data-fp-theme="fusion"] body{background:radial-gradient(ellipse at 8% 0%,#174f68 0,transparent 38%),radial-gradient(ellipse at 95% 15%,#6a285e 0,transparent 38%),radial-gradient(ellipse at 50% 100%,#514124 0,transparent 42%),#070914}
+.fp-theme-panel{margin-bottom:14px}
+.fp-theme-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.fp-theme-choice{min-width:0;padding:9px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;color:var(--txt);text-align:left;display:grid;gap:6px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.fp-theme-choice:hover,.fp-theme-choice[aria-pressed="true"]{transform:translateY(-2px);border-color:var(--fp-accent);box-shadow:0 8px 25px var(--fp-glow)}
+.fp-theme-choice[aria-pressed="true"]{background:linear-gradient(135deg,#ffffff18,#ffffff06);outline:1px solid var(--fp-accent)}
+.fp-theme-choice b{font-size:12px}.fp-theme-choice small{font-size:10px;color:var(--muted);line-height:1.3}
+.fp-theme-preview{height:65px;border-radius:10px;display:flex;align-items:end;gap:5px;padding:8px;overflow:hidden}
+.fp-theme-preview i{display:block;flex:1;height:65%;border-radius:5px 5px 2px 2px;background:#ffffff35;border:1px solid #ffffff55}
+.fp-theme-preview i:nth-child(2){height:90%}.fp-theme-preview i:nth-child(3){height:48%}
+.fp-preview-neon{background:linear-gradient(130deg,#07182c,#183b66,#50346f)}
+.fp-preview-playstation{background:linear-gradient(130deg,#071326,#174276,#315b91)}
+.fp-preview-cyberpunk{background:linear-gradient(130deg,#250b31,#812b78,#07536a)}
+.fp-preview-premium{background:linear-gradient(130deg,#151515,#51452b,#28384c)}
+.fp-preview-fusion{background:linear-gradient(130deg,#123a51,#63335f,#63512c)}
+.fp-theme-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+@media(max-width:900px){.fp-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.fp-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fp-theme-choice{padding:8px}.fp-theme-preview{height:55px}.fp-theme-current{align-items:flex-start;flex-direction:column}.fp-theme-panel{padding:12px}}
+/* TV / large-screen layout */
+@media(min-width:1200px){.app{max-width:1920px;grid-template-columns:clamp(235px,16vw,310px) minmax(0,1fr);gap:22px;padding:clamp(18px,2vw,34px)}.cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.cover{height:clamp(140px,12vw,220px)}.gameinfo{padding:15px}.gameinfo b{font-size:16px}.nav button,.btn{padding:13px 16px;font-size:15px}.hero{min-height:clamp(260px,24vw,390px)}.fp-theme-grid{gap:14px}.fp-theme-choice{padding:13px}.fp-theme-preview{height:90px}.fp-theme-choice b{font-size:15px}.fp-theme-choice small{font-size:12px}}
+@media(min-width:1600px){.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}
+@media(max-width:600px){.glass{backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}.app{width:100%;max-width:100%;overflow-x:clip}.page{min-width:0}.panel{min-width:0}}
+@media(prefers-reduced-motion:reduce){.fp-theme-choice,.game,.nav button,.primary{transition:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -905,6 +947,18 @@ body{background:radial-gradient(ellipse at 12% 0%,#15345b55,transparent 38%),rad
 </section>
 <section id="systems" class="page"><div class="eyebrow">SUPPORTED SYSTEMS</div><h1>Platformalar</h1><p class="muted">Brauzer emulyatsiyasi qurilma kuchi va o‘yin formatiga bog‘liq.</p><div class="platforms" id="allPlatforms"></div><div class="panel glass" style="margin-top:15px"><b>Nega ayrim platformalar mavjud emas?</b><p class="muted">PS2, PS3, PS4, Xbox 360, Xbox One va 3DS kabi tizimlar uchun ushbu brauzer emulyatori mos emas yoki barqaror ishlash kafolati yo‘q. Ularni “qo‘llab-quvvatlaydi” deb ko‘rsatmaymiz. Keyinchalik alohida, ishonchli emulyator yoki PC streaming integratsiyasi kerak bo‘ladi.</p></div></section>
 <section id="settings" class="page"><div class="eyebrow">PREFERENCES</div><h1>Sozlamalar</h1><div class="panel glass"><div class="setting"><div><b>Interfeys ovozi</b><div class="muted">Tugma va bo‘lim tovushlari</div></div><input id="fp-volume" type="range" min="0" max="100" value="65" aria-label="Ovoz balandligi"></div><div class="setting"><div><b>Shaffoflik</b><div class="muted">Glass blur kuchi</div></div><select class="field" id="blur"><option value="14">Yengil</option><option value="24" selected>Yuqori</option><option value="36">Juda yuqori</option></select></div><div class="setting"><div><b>Emulyator ma’lumotlari</b><div class="muted">Tashqi EmulatorJS yadrolari talab qilinadi</div></div><span class="tag">ON-DEMAND</span></div><div class="setting"><div><b>O‘yin fayllari</b><div class="muted">Brauzer xotirasida saqlanadi</div></div><button class="btn" id="clearLibrary">Kutubxonani tozalash</button></div><div class="setting"><div><b>Reklama</b><div class="muted">Interfeysda reklama bloklari yo‘q</div></div><span class="tag">O‘CHIRILGAN</span></div></div>
+
+<div class="panel glass fp-theme-panel" id="fp-theme-settings">
+ <div class="spread"><div><div class="eyebrow">PERSONALIZE YOUR HUB</div><h2>🎨 Mavzular</h2><p class="muted">FivePlay ko‘rinishini tanlang. Mavzu avtomatik saqlanadi va telefon hamda televizorga moslashadi.</p></div><span class="tag">5 THEMES</span></div>
+ <div class="fp-theme-grid" role="group" aria-label="Interfeys mavzusini tanlash">
+  <button type="button" class="fp-theme-choice" data-fp-theme="neon" aria-pressed="false"><span class="fp-theme-preview fp-preview-neon"><i></i><i></i><i></i></span><b>Neon Glass</b><small>Moviy · Binafsha · Shisha</small></button>
+  <button type="button" class="fp-theme-choice" data-fp-theme="playstation" aria-pressed="false"><span class="fp-theme-preview fp-preview-playstation"><i></i><i></i><i></i></span><b>PlayStation</b><small>Minimal · Konsol uslubi</small></button>
+  <button type="button" class="fp-theme-choice" data-fp-theme="cyberpunk" aria-pressed="false"><span class="fp-theme-preview fp-preview-cyberpunk"><i></i><i></i><i></i></span><b>Cyberpunk</b><small>Pushti · Moviy neon</small></button>
+  <button type="button" class="fp-theme-choice" data-fp-theme="premium" aria-pressed="false"><span class="fp-theme-preview fp-preview-premium"><i></i><i></i><i></i></span><b>Premium 3D</b><small>To‘q · Hajmli effektlar</small></button>
+  <button type="button" class="fp-theme-choice" data-fp-theme="fusion" aria-pressed="false"><span class="fp-theme-preview fp-preview-fusion"><i></i><i></i><i></i></span><b>Fusion Mix</b><small>Barcha uslublar uyg‘unligi</small></button>
+ </div>
+ <div class="fp-theme-current"><span id="fp-theme-current-label">Faol mavzu: Neon Glass</span><button type="button" class="btn" id="fp-theme-reset">Standart mavzu</button></div>
+</div>
 <div class="panel glass fp-settings-pad">
  <div class="spread"><div><div class="eyebrow">CONTROLLER CUSTOMIZATION</div><h2>🎮 Joystick dizayni va sozlamalari</h2><p class="muted">Tugmalar joylashuvi, o‘lchami va shaffofligini shu yerdan boshqaring.</p></div><span class="tag">PLAYSTATION GLASS</span></div>
  <div class="fp-controller-settings">
@@ -1133,7 +1187,33 @@ function launchLocal(item){currentRom=item;go('player');$('playingTitle').textCo
 window.launchLocal=launchLocal;window.enterGameFullscreen=enterGameFullscreen;
 function launchInfo(item){return launchLocal(item);}
 function launchWasm(item){return launchLocal(item);}
-async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sys||!sys.ok){toast('Bu platforma brauzerda mavjud emas');return}if(!item.blob){toast('O‘yin fayli topilmadi. Faylni qayta qo‘shing.');return}currentRom=item;go('player');$('playingTitle').textContent=item.name+' · '+item.platform;$('coreLabel').textContent=item.platform+' Emulator Core';$('runStatus').textContent='Yuklanmoqda...';if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');area.innerHTML='';const frame=document.createElement('iframe');frame.title='FivePlay game emulator';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals');frame.style.cssText='width:100%;height:100%;border:0;background:#050914';area.appendChild(frame);currentBlobUrl=URL.createObjectURL(item.blob);const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#050914;overflow:hidden}#game{min-height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_gameUrl='+JSON.stringify(currentBlobUrl)+';window.EJS_core='+JSON.stringify(item.core)+';window.EJS_gameName='+JSON.stringify(item.name)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.addEventListener("error",function(e){parent.postMessage({type:"fiveplay-error",message:e.message||"Emulyator xatosi"},"*")});var s=document.createElement("script");s.src="https://cdn.emulatorjs.org/stable/data/loader.js";s.onload=function(){parent.postMessage({type:"fiveplay-loader-loaded"},"*")};s.onerror=function(){parent.postMessage({type:"fiveplay-error",message:"EmulatorJS loader yuklanmadi"},"*")};document.body.appendChild(s);<\/script></body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
+async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sys||!sys.ok){toast('Bu platforma brauzerda mavjud emas');return}if(!item.blob){toast('O‘yin fayli topilmadi. Faylni qayta qo‘shing.');return}currentRom=item;go('player');$('playingTitle').textContent=item.name+' · '+item.platform;$('coreLabel').textContent=item.platform+' Emulator Core';$('runStatus').textContent='Yuklanmoqda...';if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');area.innerHTML='';const frame=document.createElement('iframe');frame.title='FivePlay game emulator';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals');frame.style.cssText='width:100%;height:100%;border:0;background:#050914';area.appendChild(frame);currentBlobUrl=URL.createObjectURL(item.blob);const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#050914;overflow:hidden}#game{min-height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_gameUrl='+JSON.stringify(currentBlobUrl)+';window.EJS_core='+JSON.stringify(item.core)+';window.EJS_gameName='+JSON.stringify(item.name)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.addEventListener("error",function(e){parent.postMessage({type:"fiveplay-error",message:e.message||"Emulyator xatosi"},"*")});var s=document.createElement("script");s.src="https://cdn.emulatorjs.org/stable/data/loader.js";s.onload=function(){parent.postMessage({type:"fiveplay-loader-loaded"},"*")};s.onerror=function(){parent.postMessage({type:"fiveplay-error",message:"EmulatorJS loader yuklanmadi"},"*")};document.body.appendChild(s);<\/script>
+<script id="fp-theme-manager">
+(()=>{
+ const root=document.documentElement;
+ const names={neon:'Neon Glass',playstation:'PlayStation',cyberpunk:'Cyberpunk',premium:'Premium 3D',fusion:'Fusion Mix'};
+ const allowed=Object.keys(names);
+ function applyTheme(theme,save){
+  if(!allowed.includes(theme))theme='neon';
+  root.dataset.fpTheme=theme;
+  document.querySelectorAll('[data-fp-theme]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.fpTheme===theme)));
+  const label=document.getElementById('fp-theme-current-label');
+  if(label)label.textContent='Faol mavzu: '+names[theme];
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=theme==='cyberpunk'?'#170b20':theme==='premium'?'#101114':theme==='playstation'?'#071326':theme==='fusion'?'#0b1722':'#080b16';
+  if(save!==false){try{localStorage.setItem('fiveplay-theme',theme)}catch(e){}}
+ }
+ document.addEventListener('click',e=>{
+  const choice=e.target.closest('[data-fp-theme]');
+  if(choice)applyTheme(choice.dataset.fpTheme,true);
+  if(e.target.closest('#fp-theme-reset'))applyTheme('neon',true);
+ });
+ let saved='neon';try{saved=localStorage.getItem('fiveplay-theme')||'neon'}catch(e){}
+ applyTheme(saved,false);
+})();
+</script>
+
+</body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
 $('blur').addEventListener('change',e=>document.documentElement.style.setProperty('--blur',e.target.value+'px'));
