@@ -842,6 +842,30 @@ html[data-fp-theme="fusion"] body{background:radial-gradient(ellipse at 8% 0%,#1
 @media(prefers-reduced-motion:reduce){.fp-theme-choice,.game,.nav button,.primary{transition:none!important}}
 </style>
 
+<style id="fp-tv-remote-optimization">
+/* Smart TV remote navigation and 10-foot UI */
+html.fp-tv-mode{--fp-tv-focus:#69e6ff}
+html.fp-tv-mode body{font-size:17px}
+html.fp-tv-mode .app{max-width:1920px!important;gap:clamp(18px,2vw,34px)!important;padding:clamp(20px,2.2vw,42px)!important}
+html.fp-tv-mode .nav{gap:12px}
+html.fp-tv-mode .nav button,html.fp-tv-mode button.btn,html.fp-tv-mode button.primary,html.fp-tv-mode .tab{min-height:54px;padding:14px 20px;font-size:16px}
+html.fp-tv-mode .cards,html.fp-tv-mode .home-all-games{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:18px!important}
+html.fp-tv-mode .cover{height:clamp(150px,13vw,230px)!important}
+html.fp-tv-mode .gameinfo{padding:15px!important}
+html.fp-tv-mode .gameinfo b{font-size:17px}
+html.fp-tv-mode button:focus-visible,html.fp-tv-mode [data-rom]:focus-visible,html.fp-tv-mode [data-page]:focus-visible,html.fp-tv-mode input:focus-visible,html.fp-tv-mode select:focus-visible{outline:4px solid var(--fp-tv-focus)!important;outline-offset:5px!important;box-shadow:0 0 0 8px #58dfff30,0 0 28px #58dfff66!important;transform:scale(1.035);z-index:5}
+html.fp-tv-mode .fp-tv-remote-panel{border-color:#58dfff77}
+.fp-tv-remote-keys{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.fp-tv-remote-keys span{display:grid;gap:4px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#ffffff09;font-weight:800;font-size:12px}
+.fp-tv-remote-keys small,.fp-tv-toggle small{font-size:10px;color:var(--muted);font-weight:500}
+.fp-tv-toggle{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;cursor:pointer}
+.fp-tv-toggle input{width:20px;height:20px;accent-color:#58dfff}
+.fp-tv-toggle span{display:grid;gap:3px}
+#fp-tv-remote-hint{position:fixed;right:18px;bottom:18px;z-index:9998;padding:10px 14px;border:1px solid #70ddff77;border-radius:12px;background:#071426ed;color:#f4faff;font-size:12px;box-shadow:0 8px 28px #0008;pointer-events:none;opacity:0;transform:translateY(8px);transition:.2s}
+html.fp-tv-mode #fp-tv-remote-hint{opacity:1;transform:none}
+@media(max-width:900px){html.fp-tv-mode body{font-size:15px}html.fp-tv-mode .app{padding:10px!important;gap:10px!important}html.fp-tv-mode .nav button{min-height:42px;padding:8px 11px;font-size:12px}html.fp-tv-mode .cards,html.fp-tv-mode .home-all-games{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.fp-tv-mode .cover{height:auto!important;aspect-ratio:16/10!important}}
+@media(prefers-reduced-motion:reduce){html.fp-tv-mode button:focus-visible,html.fp-tv-mode [data-rom]:focus-visible{transform:none}}
+</style>
 </head>
 <body>
 
@@ -948,6 +972,12 @@ html[data-fp-theme="fusion"] body{background:radial-gradient(ellipse at 8% 0%,#1
 <section id="systems" class="page"><div class="eyebrow">SUPPORTED SYSTEMS</div><h1>Platformalar</h1><p class="muted">Brauzer emulyatsiyasi qurilma kuchi va o‘yin formatiga bog‘liq.</p><div class="platforms" id="allPlatforms"></div><div class="panel glass" style="margin-top:15px"><b>Nega ayrim platformalar mavjud emas?</b><p class="muted">PS2, PS3, PS4, Xbox 360, Xbox One va 3DS kabi tizimlar uchun ushbu brauzer emulyatori mos emas yoki barqaror ishlash kafolati yo‘q. Ularni “qo‘llab-quvvatlaydi” deb ko‘rsatmaymiz. Keyinchalik alohida, ishonchli emulyator yoki PC streaming integratsiyasi kerak bo‘ladi.</p></div></section>
 <section id="settings" class="page"><div class="eyebrow">PREFERENCES</div><h1>Sozlamalar</h1><div class="panel glass"><div class="setting"><div><b>Interfeys ovozi</b><div class="muted">Tugma va bo‘lim tovushlari</div></div><input id="fp-volume" type="range" min="0" max="100" value="65" aria-label="Ovoz balandligi"></div><div class="setting"><div><b>Shaffoflik</b><div class="muted">Glass blur kuchi</div></div><select class="field" id="blur"><option value="14">Yengil</option><option value="24" selected>Yuqori</option><option value="36">Juda yuqori</option></select></div><div class="setting"><div><b>Emulyator ma’lumotlari</b><div class="muted">Tashqi EmulatorJS yadrolari talab qilinadi</div></div><span class="tag">ON-DEMAND</span></div><div class="setting"><div><b>O‘yin fayllari</b><div class="muted">Brauzer xotirasida saqlanadi</div></div><button class="btn" id="clearLibrary">Kutubxonani tozalash</button></div><div class="setting"><div><b>Reklama</b><div class="muted">Interfeysda reklama bloklari yo‘q</div></div><span class="tag">O‘CHIRILGAN</span></div></div>
 
+<div class="panel glass fp-tv-remote-panel">
+ <div class="spread"><div><div class="eyebrow">SMART TV NAVIGATION</div><h2>📺 Televizor pulti</h2><p class="muted">TV pultidagi yo‘nalish, OK va Orqaga tugmalari bilan FivePlay menyusini boshqaring.</p></div><span class="tag">TV MODE</span></div>
+ <div class="fp-tv-remote-keys"><span>▲ ▼ ◀ ▶ <small>Harakat</small></span><span>OK / ENTER <small>Tanlash</small></span><span>BACK / RETURN <small>Orqaga</small></span></div>
+ <label class="fp-tv-toggle"><input type="checkbox" id="fp-tv-navigation-toggle" checked> <span><b>TV pult boshqaruvi</b><small>Avtomatik aniqlash va klaviatura/pult navigatsiyasi</small></span></label>
+ <p class="muted" id="fp-tv-navigation-status" aria-live="polite">TV pulti aniqlansa, menyu elementlari kattaroq fokus bilan ajratiladi.</p>
+</div>
 <div class="panel glass fp-theme-panel" id="fp-theme-settings">
  <div class="spread"><div><div class="eyebrow">PERSONALIZE YOUR HUB</div><h2>🎨 Mavzular</h2><p class="muted">FivePlay ko‘rinishini tanlang. Mavzu avtomatik saqlanadi va telefon hamda televizorga moslashadi.</p></div><span class="tag">5 THEMES</span></div>
  <div class="fp-theme-grid" role="group" aria-label="Interfeys mavzusini tanlash">
@@ -1213,6 +1243,83 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
 })();
 </script>
 
+<div id="fp-tv-remote-hint" role="status">▲▼◀▶ Harakat · OK Tanlash · BACK Orqaga</div>
+<script id="fp-tv-remote-manager">
+(()=>{
+ const root=document.documentElement;
+ const toggle=document.getElementById('fp-tv-navigation-toggle');
+ const status=document.getElementById('fp-tv-navigation-status');
+ const hint=document.getElementById('fp-tv-remote-hint');
+ const ua=navigator.userAgent||'';
+ const tvUA=/SmartTV|SMART-TV|GoogleTV|Android TV|HbbTV|Tizen|Web0S|webOS|NetCast|AppleTV|BRAVIA|AFT[A-Z]/i.test(ua);
+ let enabled=true,detected=tvUA,lastHint=0;
+ const excluded='input,textarea,select,[contenteditable="true"],#gameArea iframe,#gameArea canvas';
+ function setMode(on,auto){
+  enabled=!!on;
+  root.classList.toggle('fp-tv-mode',enabled&&detected);
+  if(toggle)toggle.checked=enabled;
+  if(status)status.textContent=detected?'Televizor rejimi faol. Pultdagi strelka, OK va BACK tugmalari ishlaydi.':enabled?'Avtomatik TV aniqlash kutilyapti. Pult strelkasini bossangiz rejim yoqiladi.':'TV pult navigatsiyasi o‘chirilgan.';
+  if(auto&&enabled&&hint){hint.textContent='TV PULTI: strelkalar · OK · BACK';}
+ }
+ function visible(el){if(!el||el.matches('[disabled],[aria-hidden="true"]'))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}
+ function items(){return [...document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"]),[data-rom]')].filter(el=>visible(el)&&!el.closest('#fp-intro,#fp-boot,#fp-tv-remote-hint')&&!el.matches(excluded)&&!el.closest('#gameArea'))}
+ function announce(){if(!hint)return;hint.style.opacity='1';lastHint=Date.now();clearTimeout(announce.timer);announce.timer=setTimeout(()=>{if(!root.classList.contains('fp-tv-mode'))hint.style.opacity='0'},2600)}
+ function moveFocus(key){
+  const all=items();if(!all.length)return false;
+  const active=document.activeElement;
+  if(!all.includes(active)){all[0].focus({preventScroll:true});all[0].scrollIntoView({block:'nearest',inline:'nearest'});return true}
+  const a=active.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
+  let best=null,bestScore=Infinity;
+  for(const el of all){if(el===active)continue;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;
+   const primary=key==='ArrowRight'?dx:key==='ArrowLeft'?-dx:key==='ArrowDown'?dy:-dy;
+   const cross=key==='ArrowRight'||key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);
+   if(primary<=4)continue;
+   const score=primary+cross*2.25+(cross>primary?cross*1.5:0);
+   if(score<bestScore){bestScore=score;best=el}
+  }
+  if(!best){
+   const same=all.filter(el=>el!==active);
+   best=same.sort((x,y)=>{const rx=x.getBoundingClientRect(),ry=y.getBoundingClientRect();return key==='ArrowRight'?rx.left-ry.left:key==='ArrowLeft'?ry.right-rx.right:key==='ArrowDown'?rx.top-ry.top:ry.bottom-rx.bottom})[0];
+  }
+  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return true}
+  return false;
+ }
+ function goBack(){
+  if(document.getElementById('fp-intro')&&!document.getElementById('fp-intro').classList.contains('hidden'))return false;
+  const active=document.activeElement;
+  if(active&&active.matches('input,textarea,select')){active.blur();return true}
+  const player=document.getElementById('player');
+  if(player&&player.classList.contains('active')){if(typeof go==='function')go('home');return true}
+  const current=document.querySelector('.page.active');
+  if(current&&current.id!=='home'){if(typeof go==='function')go('home');const first=document.querySelector('.topbar [data-page="home"]');first?.focus();return true}
+  return false;
+ }
+ document.addEventListener('keydown',e=>{
+  const key=e.key;
+  const back=key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'||e.keyCode===10009||e.keyCode===461;
+  if(!enabled)return;
+  if(back){if(goBack()){e.preventDefault();e.stopImmediatePropagation();announce()}return}
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
+   const target=e.target;
+   if(target&&target.matches(excluded))return;
+   detected=true;root.classList.add('fp-tv-mode');announce();
+   if(moveFocus(key)){e.preventDefault();e.stopImmediatePropagation()}
+   return;
+  }
+  if(key==='Enter'||key===' '){
+   const target=document.activeElement;
+   if(target&&target.matches(excluded))return;
+   if(target&&target!==document.body&&target!==document.documentElement&&target.matches('button,a,[data-rom],[data-page],[tabindex]')){
+    e.preventDefault();e.stopImmediatePropagation();target.click();announce();
+   }else if(items()[0]){e.preventDefault();items()[0].focus();announce()}
+  }
+ },true);
+ document.addEventListener('focusin',e=>{if(enabled&&detected&&e.target&&e.target.matches('button,[data-rom],[data-page]'))announce()});
+ if(toggle)toggle.addEventListener('change',()=>{if(!toggle.checked){enabled=false;root.classList.remove('fp-tv-mode');if(status)status.textContent='TV pult navigatsiyasi o‘chirilgan.'}else{detected=true;setMode(true,true)}});
+ setMode(true,false);
+ if(tvUA){detected=true;setMode(true,true);setTimeout(()=>{const first=document.querySelector('.topbar [data-page="home"]')||items()[0];first?.focus({preventScroll:true})},700)}
+})();
+</script>
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
