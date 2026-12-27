@@ -761,7 +761,7 @@ body.fp-game-immersive #player{position:fixed;inset:0;z-index:9999;background:#0
 body.fp-game-immersive #gameArea{height:100dvh!important;min-height:100dvh!important;width:100vw;border:0;border-radius:0}
 /* FIVEPLAY GAME OVERLAY: exit + settings + controller connection */
 #fpGameTools{position:absolute;z-index:2147483001;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:flex;gap:8px;align-items:flex-start}
-#fpGameTools button{border:1px solid #ffffff66;border-radius:12px;background:#07111bdc;color:#fff;padding:10px 13px;font-weight:800;font-size:13px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#fpGameTools button{border:1px solid #ffffff66;border-radius:12px;background:#07111bdc;color:#fff;padding:10px 13px;font-weight:800;font-size:13px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#fpGameOpenExternalInline{border-color:#63e4ff99!important}
 #fpGameSettings{display:none;position:absolute;z-index:2147483002;top:58px;right:10px;width:min(290px,calc(100vw - 24px));padding:14px;border:1px solid #9ddfff66;border-radius:16px;background:#081326ed;color:#f5f8ff;box-shadow:0 18px 50px #0009;backdrop-filter:blur(18px)}
 #fpGameSettings.open{display:grid;gap:10px}
 #fpGameSettings button{width:100%;text-align:left;padding:12px;border:1px solid #9ddfff44;border-radius:11px;background:#ffffff10;color:#fff;font-weight:750}
@@ -1192,8 +1192,11 @@ function enterGameFullscreen(){
  let tools=$('fpGameTools');
  if(!tools){
   tools=document.createElement('div');tools.id='fpGameTools';
-  tools.innerHTML='<button type="button" id="fpGameExit">⟵ Chiqish</button><button type="button" id="fpGameSettingsBtn">⚙ Sozlama</button>';
+  tools.innerHTML='<button type="button" id="fpGameExit">⟵ Chiqish</button><button type="button" id="fpGameSettingsBtn">⚙ Sozlama</button><button type="button" id="fpGameOpenExternalInline">↗ Tashqi sayt</button>';
   area.appendChild(tools);
+  const openExternalInline=$('fpGameOpenExternalInline');
+  openExternalInline.title='O‘yin sayt ichida ochilmasa, asl saytni alohida oynada ochish';
+  openExternalInline.onclick=()=>{if(currentRom&&currentRom.path){const w=window.open(currentRom.path,'_blank','noopener,noreferrer');if(!w)toast('Brauzer yangi oynani blokladi. Ruxsat bering yoki pastdagi tugmadan foydalaning.')}};
   const panel=document.createElement('div');panel.id='fpGameSettings';
   panel.innerHTML='<b>O‘yin sozlamalari</b><button type="button" id="fpGameConnect">🎮 Joystick ulash / qurilma ulash</button><button type="button" id="fpGameFullscreenToggle">⛶ To‘liq ekran</button><button type="button" id="fpGameOpenTab">↗ Alohida oynada ochish</button><small style="color:#b8c9dc">Joystick ulash FivePlay ulanish sahifasini ochadi. Tashqi o‘yinda boshqaruv uning o‘z imkoniyatlariga bog‘liq.</small>';
   area.appendChild(panel);
