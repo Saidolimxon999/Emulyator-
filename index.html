@@ -1243,83 +1243,7 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
 })();
 </script>
 
-<div id="fp-tv-remote-hint" role="status">▲▼◀▶ Harakat · OK Tanlash · BACK Orqaga</div>
-<script id="fp-tv-remote-manager">
-(()=>{
- const root=document.documentElement;
- const toggle=document.getElementById('fp-tv-navigation-toggle');
- const status=document.getElementById('fp-tv-navigation-status');
- const hint=document.getElementById('fp-tv-remote-hint');
- const ua=navigator.userAgent||'';
- const tvUA=/SmartTV|SMART-TV|GoogleTV|Android TV|HbbTV|Tizen|Web0S|webOS|NetCast|AppleTV|BRAVIA|AFT[A-Z]/i.test(ua);
- let enabled=true,detected=tvUA,lastHint=0;
- const excluded='input,textarea,select,[contenteditable="true"],#gameArea iframe,#gameArea canvas';
- function setMode(on,auto){
-  enabled=!!on;
-  root.classList.toggle('fp-tv-mode',enabled&&detected);
-  if(toggle)toggle.checked=enabled;
-  if(status)status.textContent=detected?'Televizor rejimi faol. Pultdagi strelka, OK va BACK tugmalari ishlaydi.':enabled?'Avtomatik TV aniqlash kutilyapti. Pult strelkasini bossangiz rejim yoqiladi.':'TV pult navigatsiyasi o‘chirilgan.';
-  if(auto&&enabled&&hint){hint.textContent='TV PULTI: strelkalar · OK · BACK';}
- }
- function visible(el){if(!el||el.matches('[disabled],[aria-hidden="true"]'))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}
- function items(){return [...document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"]),[data-rom]')].filter(el=>visible(el)&&!el.closest('#fp-intro,#fp-boot,#fp-tv-remote-hint')&&!el.matches(excluded)&&!el.closest('#gameArea'))}
- function announce(){if(!hint)return;hint.style.opacity='1';lastHint=Date.now();clearTimeout(announce.timer);announce.timer=setTimeout(()=>{if(!root.classList.contains('fp-tv-mode'))hint.style.opacity='0'},2600)}
- function moveFocus(key){
-  const all=items();if(!all.length)return false;
-  const active=document.activeElement;
-  if(!all.includes(active)){all[0].focus({preventScroll:true});all[0].scrollIntoView({block:'nearest',inline:'nearest'});return true}
-  const a=active.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
-  let best=null,bestScore=Infinity;
-  for(const el of all){if(el===active)continue;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;
-   const primary=key==='ArrowRight'?dx:key==='ArrowLeft'?-dx:key==='ArrowDown'?dy:-dy;
-   const cross=key==='ArrowRight'||key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);
-   if(primary<=4)continue;
-   const score=primary+cross*2.25+(cross>primary?cross*1.5:0);
-   if(score<bestScore){bestScore=score;best=el}
-  }
-  if(!best){
-   const same=all.filter(el=>el!==active);
-   best=same.sort((x,y)=>{const rx=x.getBoundingClientRect(),ry=y.getBoundingClientRect();return key==='ArrowRight'?rx.left-ry.left:key==='ArrowLeft'?ry.right-rx.right:key==='ArrowDown'?rx.top-ry.top:ry.bottom-rx.bottom})[0];
-  }
-  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return true}
-  return false;
- }
- function goBack(){
-  if(document.getElementById('fp-intro')&&!document.getElementById('fp-intro').classList.contains('hidden'))return false;
-  const active=document.activeElement;
-  if(active&&active.matches('input,textarea,select')){active.blur();return true}
-  const player=document.getElementById('player');
-  if(player&&player.classList.contains('active')){if(typeof go==='function')go('home');return true}
-  const current=document.querySelector('.page.active');
-  if(current&&current.id!=='home'){if(typeof go==='function')go('home');const first=document.querySelector('.topbar [data-page="home"]');first?.focus();return true}
-  return false;
- }
- document.addEventListener('keydown',e=>{
-  const key=e.key;
-  const back=key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'||e.keyCode===10009||e.keyCode===461;
-  if(!enabled)return;
-  if(back){if(goBack()){e.preventDefault();e.stopImmediatePropagation();announce()}return}
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
-   const target=e.target;
-   if(target&&target.matches(excluded))return;
-   detected=true;root.classList.add('fp-tv-mode');announce();
-   if(moveFocus(key)){e.preventDefault();e.stopImmediatePropagation()}
-   return;
-  }
-  if(key==='Enter'||key===' '){
-   const target=document.activeElement;
-   if(target&&target.matches(excluded))return;
-   if(target&&target!==document.body&&target!==document.documentElement&&target.matches('button,a,[data-rom],[data-page],[tabindex]')){
-    e.preventDefault();e.stopImmediatePropagation();target.click();announce();
-   }else if(items()[0]){e.preventDefault();items()[0].focus();announce()}
-  }
- },true);
- document.addEventListener('focusin',e=>{if(enabled&&detected&&e.target&&e.target.matches('button,[data-rom],[data-page]'))announce()});
- if(toggle)toggle.addEventListener('change',()=>{if(!toggle.checked){enabled=false;root.classList.remove('fp-tv-mode');if(status)status.textContent='TV pult navigatsiyasi o‘chirilgan.'}else{detected=true;setMode(true,true)}});
- setMode(true,false);
- if(tvUA){detected=true;setMode(true,true);setTimeout(()=>{const first=document.querySelector('.topbar [data-page="home"]')||items()[0];first?.focus({preventScroll:true})},700)}
-})();
-</script>
+
 </body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'});enterGameFullscreen()}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
@@ -1993,4 +1917,81 @@ html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidde
 .home-all-games .cover{aspect-ratio:4/3;height:auto}
 @media(max-width:520px){.home-all-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-all-games .cover{aspect-ratio:1}}
 </style>
+<div id="fp-tv-remote-hint" role="status">▲▼◀▶ Harakat · OK Tanlash · BACK Orqaga</div>
+<script id="fp-tv-remote-manager">
+(()=>{
+ const root=document.documentElement;
+ const toggle=document.getElementById('fp-tv-navigation-toggle');
+ const status=document.getElementById('fp-tv-navigation-status');
+ const hint=document.getElementById('fp-tv-remote-hint');
+ const ua=navigator.userAgent||'';
+ const tvUA=/SmartTV|SMART-TV|GoogleTV|Android TV|HbbTV|Tizen|Web0S|webOS|NetCast|AppleTV|BRAVIA|AFT[A-Z]/i.test(ua);
+ let enabled=true,detected=tvUA,lastHint=0;
+ const excluded='input,textarea,select,[contenteditable="true"],#gameArea iframe,#gameArea canvas';
+ function setMode(on,auto){
+  enabled=!!on;
+  root.classList.toggle('fp-tv-mode',enabled&&detected);
+  if(toggle)toggle.checked=enabled;
+  if(status)status.textContent=detected?'Televizor rejimi faol. Pultdagi strelka, OK va BACK tugmalari ishlaydi.':enabled?'Avtomatik TV aniqlash kutilyapti. Pult strelkasini bossangiz rejim yoqiladi.':'TV pult navigatsiyasi o‘chirilgan.';
+  if(auto&&enabled&&hint){hint.textContent='TV PULTI: strelkalar · OK · BACK';}
+ }
+ function visible(el){if(!el||el.matches('[disabled],[aria-hidden="true"]'))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}
+ function items(){return [...document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"]),[data-rom]')].filter(el=>visible(el)&&!el.closest('#fp-intro,#fp-boot,#fp-tv-remote-hint')&&!el.matches(excluded)&&!el.closest('#gameArea'))}
+ function announce(){if(!hint)return;hint.style.opacity='1';lastHint=Date.now();clearTimeout(announce.timer);announce.timer=setTimeout(()=>{if(!root.classList.contains('fp-tv-mode'))hint.style.opacity='0'},2600)}
+ function moveFocus(key){
+  const all=items();if(!all.length)return false;
+  const active=document.activeElement;
+  if(!all.includes(active)){all[0].focus({preventScroll:true});all[0].scrollIntoView({block:'nearest',inline:'nearest'});return true}
+  const a=active.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
+  let best=null,bestScore=Infinity;
+  for(const el of all){if(el===active)continue;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;
+   const primary=key==='ArrowRight'?dx:key==='ArrowLeft'?-dx:key==='ArrowDown'?dy:-dy;
+   const cross=key==='ArrowRight'||key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);
+   if(primary<=4)continue;
+   const score=primary+cross*2.25+(cross>primary?cross*1.5:0);
+   if(score<bestScore){bestScore=score;best=el}
+  }
+  if(!best){
+   const same=all.filter(el=>el!==active);
+   best=same.sort((x,y)=>{const rx=x.getBoundingClientRect(),ry=y.getBoundingClientRect();return key==='ArrowRight'?rx.left-ry.left:key==='ArrowLeft'?ry.right-rx.right:key==='ArrowDown'?rx.top-ry.top:ry.bottom-rx.bottom})[0];
+  }
+  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return true}
+  return false;
+ }
+ function goBack(){
+  if(document.getElementById('fp-intro')&&!document.getElementById('fp-intro').classList.contains('hidden'))return false;
+  const active=document.activeElement;
+  if(active&&active.matches('input,textarea,select')){active.blur();return true}
+  const player=document.getElementById('player');
+  if(player&&player.classList.contains('active')){if(typeof go==='function')go('home');return true}
+  const current=document.querySelector('.page.active');
+  if(current&&current.id!=='home'){if(typeof go==='function')go('home');const first=document.querySelector('.topbar [data-page="home"]');first?.focus();return true}
+  return false;
+ }
+ document.addEventListener('keydown',e=>{
+  const key=e.key;
+  const back=key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'||e.keyCode===10009||e.keyCode===461;
+  if(!enabled)return;
+  if(back){if(goBack()){e.preventDefault();e.stopImmediatePropagation();announce()}return}
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
+   const target=e.target;
+   if(target&&target.matches(excluded))return;
+   detected=true;root.classList.add('fp-tv-mode');announce();
+   if(moveFocus(key)){e.preventDefault();e.stopImmediatePropagation()}
+   return;
+  }
+  if(key==='Enter'||key===' '){
+   const target=document.activeElement;
+   if(target&&target.matches(excluded))return;
+   if(target&&target!==document.body&&target!==document.documentElement&&target.matches('button,a,[data-rom],[data-page],[tabindex]')){
+    e.preventDefault();e.stopImmediatePropagation();target.click();announce();
+   }else if(items()[0]){e.preventDefault();items()[0].focus();announce()}
+  }
+ },true);
+ document.addEventListener('focusin',e=>{if(enabled&&detected&&e.target&&e.target.matches('button,[data-rom],[data-page]'))announce()});
+ if(toggle)toggle.addEventListener('change',()=>{if(!toggle.checked){enabled=false;root.classList.remove('fp-tv-mode');if(status)status.textContent='TV pult navigatsiyasi o‘chirilgan.'}else{detected=true;setMode(true,true)}});
+ setMode(true,false);
+ if(tvUA){detected=true;setMode(true,true);setTimeout(()=>{const first=document.querySelector('.topbar [data-page="home"]')||items()[0];first?.focus({preventScroll:true})},700)}
+})();
+</script>
 </body></html>
