@@ -1101,7 +1101,7 @@ const premiumGames=[
 
 ];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
-function go(id){if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+function go(id){const target=document.getElementById(id);if(!target||!target.classList.contains('page')){toast('Bo‘lim topilmadi: '+id);return false}if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');if(area)area.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive')}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);return true}
 document.addEventListener('click',e=>{let n=e.target.closest('[data-page]');if(n){go(n.dataset.page);return}let g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}let f=e.target.closest('[data-filter]');if(f){activeFilter=f.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===f));renderLibrary();return}let card=e.target.closest('[data-rom]');if(card){if(card.closest('#sShelf')){const id=card.dataset.rom;if(id!==fpStageSelected){fpStageSelected=id;fpStageSelect();toast('O‘yin tanlandi. BOSHLASH tugmasini bosing.')}return}const item=[...premiumGames,...(library||[])].find(x=>x.id===card.dataset.rom);if(item){if(item.path)launchLocal(item);else if(item.infoUrl)launchInfo(item);else if(item.url)launchWasm(item);else if(item.kind)launchBuiltin(item);else if(item.blob)launch(item);else if(item.id==='fp-kestrel-head')toast('KESTREL HEAD fayllari GitHub repoda yo‘q. O‘yin fayllarini qo‘shish kerak.');else toast('O‘yin fayli topilmadi. Qayta qo‘shib ko‘ring.')}return}});
 function platformCard(s){return '<div class="platform"><div style="font-size:26px">'+s.emoji+'</div><b>'+s.short+'</b><small>'+s.group+' · '+(s.ok?' <span class="status-ok">Brauzerda mavjud</span>':s.experimental?' <span class="status-no">Tajriba</span>':' <span class="status-no">Hozircha yo‘q</span>')+'</small></div>'}
 $('homePlatforms').innerHTML=systems.filter(s=>s.ok).slice(0,8).map(platformCard).join('');
@@ -1133,7 +1133,9 @@ function fpStageLayout(){
  document.body.classList.remove('stage-on');
  if(fpStage){fpStage.style.display='none';fpStage.setAttribute('aria-hidden','true');}
  const app=document.querySelector('.app');
- if(app){app.style.visibility='visible';app.style.display='flex';}
+ if(app){app.style.visibility='visible';app.style.display='grid';app.style.gridTemplateColumns='minmax(0,1fr)';app.style.width='100%';app.style.minWidth='0';}
+ const main=app&&app.querySelector(':scope > main');
+ if(main){main.style.width='100%';main.style.minWidth='0';}
 }
 const fpBaseGo=go;
 go=function(id){fpBaseGo(id);fpStageLayout();};
