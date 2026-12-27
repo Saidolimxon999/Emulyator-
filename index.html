@@ -1967,8 +1967,18 @@ html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidde
   const delta=key==='ArrowRight'?1:-1;
   return focus(all[(i+delta+all.length)%all.length]);
  }
+ function scrollPage(key){
+  const amount=Math.max(220,Math.round((window.innerHeight||600)*0.68));
+  const before=window.scrollY||document.documentElement.scrollTop||0;
+  window.scrollBy({top:key==='ArrowDown'?amount:-amount,left:0,behavior:'smooth'});
+  const page=activePage();
+  if(page&&page.scrollHeight>page.clientHeight+8){
+   page.scrollBy({top:key==='ArrowDown'?amount:-amount,left:0,behavior:'smooth'});
+  }
+  return (window.scrollY||document.documentElement.scrollTop||0)!==before || !!page;
+ }
  function moveInPage(key){
-  const all=pageItems();if(!all.length)return false;
+  const all=pageItems();if(!all.length)return scrollPage(key);
   const active=document.activeElement;
   if(!all.includes(active)){
    const first=all.find(el=>el.matches('[data-rom],[data-go],button,a[href]'))||all[0];
@@ -1985,7 +1995,7 @@ html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidde
    const score=primary+cross*2.1+(cross>primary?cross:0);
    if(score<bestScore){bestScore=score;best=el}
   }
-  if(!best)return false;
+  if(!best)return scrollPage(key);
   return focus(best);
  }
  function goBack(){
