@@ -1225,7 +1225,22 @@ function launchLocal(item){
  if(!go('player'))return;
  $('playingTitle').textContent=item.name||'O‘yin';
  const externalButton=$('fpOpenExternal');
- if(externalButton){externalButton.hidden=false;externalButton.textContent='↗ Alohida oynada';externalButton.classList.remove('primary');externalButton.style.boxShadow='';}
+ if(externalButton){
+  externalButton.hidden=false;
+  externalButton.textContent='↗ Alohida oynada';
+  externalButton.classList.remove('primary');
+  externalButton.style.boxShadow='';
+  // Barcha o‘yinlar uchun iframe cheklovini chetlab o‘tmaydigan,
+  // foydalanuvchi bosishi bilan bevosita rasmiy manzilni ochadigan fallback.
+  externalButton.onclick=()=>{
+   const url=currentRom?.path||target.href;
+   const opened=window.open(url,'_blank','noopener,noreferrer');
+   if(!opened){
+    $('runStatus').textContent='Yangi oyna bloklandi';
+    $('playerHint').textContent='Brauzer yangi oynani blokladi. Sayt ruxsatini yoqing yoki havolani nusxalash uchun o‘yin nomini bosing.';
+   }
+  };
+ }
  $('coreLabel').textContent='PlayMax · Ichki brauzer';
  $('runStatus').textContent='Yuklanmoqda...';
  $('playerHint').textContent='O‘yin PlayMax ichidagi brauzer oynasida ochilmoqda. Yuklanishi biroz vaqt olishi mumkin.';
