@@ -868,6 +868,8 @@ html.fp-tv-mode #fp-tv-remote-hint{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div class="fp-lightning-layer" aria-hidden="true"></div>
+
 
 <canvas id="fp-glass-fx" aria-hidden="true"></canvas>
 <div id="fp-intro" role="button" tabindex="0" aria-label="PlayMaxga kirish">
@@ -2114,4 +2116,55 @@ html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidde
  setMode(true,false);
  if(tvUA){detected=true;setMode(true,true);setTimeout(()=>focus(document.querySelector('.topbar .nav [data-page="home"]')),700)}
 })();</script>
+
+<style id="playmax-glass-icons-and-storm">
+/* Shaffof shisha menyu ikonkalari */
+.nav button svg,.topbar .nav button svg,.s-nav svg,.console-icons button svg,
+.menu-icon svg,.icon-go svg,.ticker svg,.s-ctl svg{
+  background:transparent!important;
+  fill:rgba(180,235,255,.10)!important;
+  stroke:rgba(205,244,255,.78)!important;
+  filter:drop-shadow(0 0 7px rgba(78,218,255,.42));
+  transition:stroke .25s,filter .25s,opacity .25s;
+  opacity:.88;
+}
+.nav button,.topbar .nav button,.s-nav,.console-icons button{
+  background-color:rgba(190,225,255,.035)!important;
+  border-color:rgba(180,230,255,.16)!important;
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+}
+.nav button.active svg,.topbar .nav button.active svg,.s-nav.active svg,
+.nav button:hover svg,.topbar .nav button:hover svg{
+  stroke:rgba(225,250,255,.98)!important;
+  opacity:1;
+  filter:drop-shadow(0 0 5px #58eaff) drop-shadow(0 0 13px #58eaff99);
+}
+.logo,.fp-emblem,.s-logo{background:rgba(150,220,255,.08)!important;fill:rgba(120,220,255,.08)}
+/* Fon ortidagi vaqti-vaqti bilan chaqnaydigan chaqmoq */
+.fp-lightning-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.78}
+.fp-lightning-layer:before,.fp-lightning-layer:after{
+ content:"";position:absolute;top:-8%;width:clamp(110px,22vw,300px);height:78vh;
+ opacity:0;
+ background:linear-gradient(180deg,transparent 0%,rgba(120,225,255,.08) 16%,rgba(190,240,255,.92) 17%,rgba(104,203,255,.20) 18%,transparent 21%,transparent 100%);
+ clip-path:polygon(48% 0,58% 0,51% 20%,72% 20%,35% 54%,47% 34%,25% 34%);
+ filter:drop-shadow(0 0 10px #65dfff) drop-shadow(0 0 28px #7a9cff);
+ animation:fpLightningFlash 11s infinite;
+}
+.fp-lightning-layer:before{left:13%;animation-delay:1.8s}
+.fp-lightning-layer:after{right:12%;transform:scaleX(-1) scaleY(.82);animation-delay:6.4s}
+@keyframes fpLightningFlash{
+ 0%,68%,70%,72%,100%{opacity:0}
+ 68.5%{opacity:.15}
+ 69%{opacity:.9}
+ 69.4%{opacity:.08}
+ 69.8%{opacity:.72}
+ 70.4%{opacity:0}
+ 71%{opacity:.35}
+}
+.fp-lightning-layer{background:radial-gradient(ellipse at 18% 24%,rgba(80,170,255,.10),transparent 38%),radial-gradient(ellipse at 84% 34%,rgba(155,105,255,.08),transparent 36%);animation:fpStormGlow 11s infinite}
+@keyframes fpStormGlow{0%,67%,72%,100%{filter:brightness(1)}69%{filter:brightness(1.8)}70%{filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.fp-lightning-layer,.fp-lightning-layer:before,.fp-lightning-layer:after{animation:none!important;opacity:0!important}}
+</style>
+
 </body></html>
