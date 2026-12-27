@@ -1234,11 +1234,11 @@ function launchLocal(item){
   // foydalanuvchi bosishi bilan bevosita rasmiy manzilni ochadigan fallback.
   externalButton.onclick=()=>{
    const url=currentRom?.path||target.href;
-   const opened=window.open(url,'_blank','noopener,noreferrer');
-   if(!opened){
-    $('runStatus').textContent='Yangi oyna bloklandi';
-    $('playerHint').textContent='Brauzer yangi oynani blokladi. Sayt ruxsatini yoqing yoki havolani nusxalash uchun o‘yin nomini bosing.';
-   }
+   // Android in-app browsers often block window.open even after a tap.
+   // Navigate the current tab instead; browser Back returns to PlayMax.
+   $('runStatus').textContent='O‘yin alohida sahifada ochilmoqda...';
+   $('playerHint').textContent='O‘yin tashqi sahifada ochiladi. PlayMax’ga qaytish uchun brauzerning Orqaga tugmasini bosing.';
+   location.assign(url);
   };
  }
  $('coreLabel').textContent='PlayMax · Ichki brauzer';
