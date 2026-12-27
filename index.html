@@ -1196,7 +1196,7 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
  function applyTheme(theme,save){
   if(!allowed.includes(theme))theme='neon';
   root.dataset.fpTheme=theme;
-  document.querySelectorAll('[data-fp-theme]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.fpTheme===theme)));
+  document.querySelectorAll('.fp-theme-choice').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.fpTheme===theme)));
   const label=document.getElementById('fp-theme-current-label');
   if(label)label.textContent='Faol mavzu: '+names[theme];
   const meta=document.querySelector('meta[name="theme-color"]');
@@ -1204,7 +1204,7 @@ async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sy
   if(save!==false){try{localStorage.setItem('fiveplay-theme',theme)}catch(e){}}
  }
  document.addEventListener('click',e=>{
-  const choice=e.target.closest('[data-fp-theme]');
+  const choice=e.target.closest('.fp-theme-choice');
   if(choice)applyTheme(choice.dataset.fpTheme,true);
   if(e.target.closest('#fp-theme-reset'))applyTheme('neon',true);
  });
