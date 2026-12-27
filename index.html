@@ -1252,8 +1252,9 @@ function launchLocal(item){
   externalButton.classList.remove('primary');
   externalButton.style.boxShadow='';
   externalButton.onclick=()=>{
-   const opened=window.open(target.href,'_blank','noopener,noreferrer');
+   const opened=window.open(target.href,'_blank');
    if(opened){
+    try{opened.opener=null}catch(e){}
     $('runStatus').textContent='O‘yin yangi oynada ochildi';
     $('playerHint').textContent='O‘yin tashqi manbada ochildi. PlayMax oynasi ham ochiq qoladi.';
    }else{
