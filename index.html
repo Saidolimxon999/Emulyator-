@@ -1918,80 +1918,144 @@ html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidde
 @media(max-width:520px){.home-all-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-all-games .cover{aspect-ratio:1}}
 </style>
 <div id="fp-tv-remote-hint" role="status">▲▼◀▶ Harakat · OK Tanlash · BACK Orqaga</div>
-<script id="fp-tv-remote-manager">
-(()=>{
+<script id="fp-tv-remote-manager">(()=>{
  const root=document.documentElement;
  const toggle=document.getElementById('fp-tv-navigation-toggle');
  const status=document.getElementById('fp-tv-navigation-status');
  const hint=document.getElementById('fp-tv-remote-hint');
  const ua=navigator.userAgent||'';
  const tvUA=/SmartTV|SMART-TV|GoogleTV|Android TV|HbbTV|Tizen|Web0S|webOS|NetCast|AppleTV|BRAVIA|AFT[A-Z]/i.test(ua);
- let enabled=true,detected=tvUA,lastHint=0;
+ let enabled=true,detected=tvUA;
+ const navSelector='.topbar .nav [data-page],.topbar .nav [data-bump]';
  const excluded='input,textarea,select,[contenteditable="true"],#gameArea iframe,#gameArea canvas';
  function setMode(on,auto){
   enabled=!!on;
   root.classList.toggle('fp-tv-mode',enabled&&detected);
   if(toggle)toggle.checked=enabled;
-  if(status)status.textContent=detected?'Televizor rejimi faol. Pultdagi strelka, OK va BACK tugmalari ishlaydi.':enabled?'Avtomatik TV aniqlash kutilyapti. Pult strelkasini bossangiz rejim yoqiladi.':'TV pult navigatsiyasi o‘chirilgan.';
-  if(auto&&enabled&&hint){hint.textContent='TV PULTI: strelkalar · OK · BACK';}
+  if(status)status.textContent=detected?'Televizor rejimi faol. Strelkalar bilan menyu va elementlarni tanlang, OK bilan oching, BACK bilan qayting.':enabled?'Pult navigatsiyasi tayyor. Birinchi strelka bosilganda TV rejimi faollashadi.':'TV pult navigatsiyasi o‘chirilgan.';
+  if(auto&&hint)hint.textContent='TV PULTI: ▲▼◀▶ Harakat · OK Kirish · BACK Orqaga';
  }
- function visible(el){if(!el||el.matches('[disabled],[aria-hidden="true"]'))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}
- function items(){const all=[...document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"]),[data-rom]')].filter(el=>visible(el)&&!el.closest('#fp-intro,#fp-boot,#fp-tv-remote-hint')&&!el.closest('#gameArea'));all.forEach(el=>{if(el.hasAttribute('data-rom')&&!el.matches('button,a[href],[tabindex]'))el.tabIndex=0});return all}
- function announce(){if(!hint)return;hint.style.opacity='1';lastHint=Date.now();clearTimeout(announce.timer);announce.timer=setTimeout(()=>{if(!root.classList.contains('fp-tv-mode'))hint.style.opacity='0'},2600)}
- function moveFocus(key){
-  const all=items();if(!all.length)return false;
+ function visible(el){
+  if(!el||el.matches('[disabled],[aria-hidden="true"]'))return false;
+  const r=el.getBoundingClientRect();
+  return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden';
+ }
+ function activePage(){return document.querySelector('.page.active')||document.getElementById('home')}
+ function navItems(){return [...document.querySelectorAll(navSelector)].filter(visible)}
+ function pageItems(){
+  const page=activePage();if(!page)return [];
+  const all=[...page.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"]),[data-rom],[data-go],[data-filter]')].filter(el=>visible(el)&&!el.closest('#gameArea'));
+  all.forEach(el=>{if((el.hasAttribute('data-rom')||el.hasAttribute('data-go'))&&!el.matches('button,a[href],[tabindex]'))el.tabIndex=0});
+  return all;
+ }
+ function announce(){
+  if(!hint)return;
+  hint.style.opacity='1';
+  clearTimeout(announce.timer);
+  announce.timer=setTimeout(()=>{if(!root.classList.contains('fp-tv-mode'))hint.style.opacity='0'},2600);
+ }
+ function focus(el){
+  if(!el)return false;
+  el.focus({preventScroll:true});
+  try{el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}catch(_){}
+  return true;
+ }
+ function moveInNav(key){
+  const all=navItems();if(!all.length)return false;
+  const active=document.activeElement;let i=all.indexOf(active);
+  if(i<0){const current=document.querySelector('.topbar .nav [data-page].active');i=all.indexOf(current);if(i<0)i=0;return focus(all[i])}
+  const delta=key==='ArrowRight'?1:-1;
+  return focus(all[(i+delta+all.length)%all.length]);
+ }
+ function moveInPage(key){
+  const all=pageItems();if(!all.length)return false;
   const active=document.activeElement;
-  if(!all.includes(active)){all[0].focus({preventScroll:true});all[0].scrollIntoView({block:'nearest',inline:'nearest'});return true}
+  if(!all.includes(active)){
+   const first=all.find(el=>el.matches('[data-rom],[data-go],button,a[href]'))||all[0];
+   return focus(first);
+  }
   const a=active.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
   let best=null,bestScore=Infinity;
-  for(const el of all){if(el===active)continue;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;
+  for(const el of all){
+   if(el===active)continue;
+   const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;
    const primary=key==='ArrowRight'?dx:key==='ArrowLeft'?-dx:key==='ArrowDown'?dy:-dy;
    const cross=key==='ArrowRight'||key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);
    if(primary<=4)continue;
-   const score=primary+cross*2.25+(cross>primary?cross*1.5:0);
+   const score=primary+cross*2.1+(cross>primary?cross:0);
    if(score<bestScore){bestScore=score;best=el}
   }
-  if(!best){
-   const same=all.filter(el=>el!==active);
-   best=same.sort((x,y)=>{const rx=x.getBoundingClientRect(),ry=y.getBoundingClientRect();return key==='ArrowRight'?rx.left-ry.left:key==='ArrowLeft'?ry.right-rx.right:key==='ArrowDown'?rx.top-ry.top:ry.bottom-rx.bottom})[0];
-  }
-  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return true}
-  return false;
+  if(!best)return false;
+  return focus(best);
  }
  function goBack(){
-  if(document.getElementById('fp-intro')&&!document.getElementById('fp-intro').classList.contains('hidden'))return false;
   const active=document.activeElement;
   if(active&&active.matches('input,textarea,select')){active.blur();return true}
   const player=document.getElementById('player');
-  if(player&&player.classList.contains('active')){if(typeof go==='function')go('home');return true}
-  const current=document.querySelector('.page.active');
-  if(current&&current.id!=='home'){if(typeof go==='function')go('home');const first=document.querySelector('.topbar [data-page="home"]');first?.focus();return true}
+  if(player&&player.classList.contains('active')){if(typeof go==='function')go('home');setTimeout(()=>focus(document.querySelector('.topbar .nav [data-page="home"]')),40);return true}
+  const page=activePage();
+  if(page&&page.id!=='home'){if(typeof go==='function')go('home');setTimeout(()=>focus(document.querySelector('.topbar .nav [data-page="home"]')),40);return true}
+  const nav=document.querySelector('.topbar .nav [data-page="home"]');
+  if(nav)return focus(nav);
   return false;
  }
+ function normalizeKey(e){
+  const c=e.keyCode||e.which;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' ','Escape','Backspace'].includes(e.key))return e.key;
+  if(c===19||c===38)return 'ArrowUp';
+  if(c===20||c===40)return 'ArrowDown';
+  if(c===21||c===37)return 'ArrowLeft';
+  if(c===22||c===39)return 'ArrowRight';
+  if(c===23||c===66||c===13)return 'Enter';
+  if(c===4||c===27||c===10009||c===461)return 'Escape';
+  return e.key;
+ }
  document.addEventListener('keydown',e=>{
-  const key=e.key;
-  const back=key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'||e.keyCode===10009||e.keyCode===461;
   if(!enabled)return;
-  if(back){if(goBack()){e.preventDefault();e.stopImmediatePropagation();announce()}return}
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
-   const target=e.target;
-   if(target&&target.matches(excluded))return;
-   detected=true;root.classList.add('fp-tv-mode');announce();
-   if(moveFocus(key)){e.preventDefault();e.stopImmediatePropagation()}
+  const key=normalizeKey(e),target=e.target;
+  if(target&&target.matches(excluded))return;
+  if(key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'){
+   if(goBack()){e.preventDefault();e.stopImmediatePropagation();announce()}
    return;
   }
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
+   detected=true;root.classList.add('fp-tv-mode');announce();
+   const inNav=!!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.topbar .nav'));
+   let moved=false;
+   if(inNav){
+    if(key==='ArrowLeft'||key==='ArrowRight')moved=moveInNav(key);
+    else if(key==='ArrowDown')moved=moveInPage(key);
+    else moved=focus(document.querySelector('.topbar .nav [data-page].active'));
+   }else{
+    if((key==='ArrowUp')&&document.activeElement===document.body)moved=focus(document.querySelector('.topbar .nav [data-page].active'));
+    else moved=moveInPage(key);
+    if(!moved&&key==='ArrowUp')moved=focus(document.querySelector('.topbar .nav [data-page].active'));
+   }
+   e.preventDefault();e.stopImmediatePropagation();return;
+  }
   if(key==='Enter'||key===' '){
-   const target=document.activeElement;
-   if(target&&target.matches(excluded))return;
-   if(target&&target!==document.body&&target!==document.documentElement&&target.matches('button,a,[data-rom],[data-page],[tabindex]')){
-    e.preventDefault();e.stopImmediatePropagation();target.click();announce();
-   }else if(items()[0]){e.preventDefault();items()[0].focus();announce()}
+   const el=document.activeElement;
+   if(el&&el!==document.body&&el!==document.documentElement&&el.matches('button,a,[data-rom],[data-go],[data-page],[data-filter],[tabindex]')){
+    e.preventDefault();e.stopImmediatePropagation();el.click();announce();
+   }else{
+    const first=document.querySelector('.topbar .nav [data-page].active')||pageItems()[0];
+    if(first){e.preventDefault();focus(first);announce()}
+   }
   }
  },true);
- document.addEventListener('focusin',e=>{if(enabled&&detected&&e.target&&e.target.matches('button,[data-rom],[data-page]'))announce()});
+ document.addEventListener('click',e=>{
+  const nav=e.target&&e.target.closest&&e.target.closest('[data-page]');
+  if(nav){setTimeout(()=>{
+   const page=activePage();
+   if(page&&page.id!=='home'){
+    const first=pageItems().find(el=>el.matches('button,a[href],[data-rom],[data-go],[data-filter]'));
+    if(first)focus(first);
+   }else focus(document.querySelector('.topbar .nav [data-page="home"]'));
+  },80)}
+ },true);
+ document.addEventListener('focusin',e=>{if(enabled&&detected&&e.target&&e.target.matches('button,a,[data-rom],[data-go],[data-page],[data-filter]'))announce()});
  if(toggle)toggle.addEventListener('change',()=>{if(!toggle.checked){enabled=false;root.classList.remove('fp-tv-mode');if(status)status.textContent='TV pult navigatsiyasi o‘chirilgan.'}else{detected=true;setMode(true,true)}});
  setMode(true,false);
- if(tvUA){detected=true;setMode(true,true);setTimeout(()=>{const first=document.querySelector('.topbar [data-page="home"]')||items()[0];first?.focus({preventScroll:true})},700)}
-})();
-</script>
+ if(tvUA){detected=true;setMode(true,true);setTimeout(()=>focus(document.querySelector('.topbar .nav [data-page="home"]')),700)}
+})();</script>
 </body></html>
