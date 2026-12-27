@@ -1936,7 +1936,7 @@ html,body{width:100%;max-width:100%;min-width:0;min-height:100%;overflow-x:hidde
   if(auto&&enabled&&hint){hint.textContent='TV PULTI: strelkalar · OK · BACK';}
  }
  function visible(el){if(!el||el.matches('[disabled],[aria-hidden="true"]'))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}
- function items(){return [...document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"]),[data-rom]')].filter(el=>visible(el)&&!el.closest('#fp-intro,#fp-boot,#fp-tv-remote-hint')&&!el.matches(excluded)&&!el.closest('#gameArea'))}
+ function items(){const all=[...document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"]),[data-rom]')].filter(el=>visible(el)&&!el.closest('#fp-intro,#fp-boot,#fp-tv-remote-hint')&&!el.closest('#gameArea'));all.forEach(el=>{if(el.hasAttribute('data-rom')&&!el.matches('button,a[href],[tabindex]'))el.tabIndex=0});return all}
  function announce(){if(!hint)return;hint.style.opacity='1';lastHint=Date.now();clearTimeout(announce.timer);announce.timer=setTimeout(()=>{if(!root.classList.contains('fp-tv-mode'))hint.style.opacity='0'},2600)}
  function moveFocus(key){
   const all=items();if(!all.length)return false;
