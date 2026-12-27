@@ -1172,7 +1172,7 @@ const fpOriginalRenderLibrary=renderLibrary;
 renderLibrary=function(){fpOriginalRenderLibrary();fpStageRender();};
 const fpClock=()=>{const d=new Date();if($('sTime'))$('sTime').textContent=$('time')?.textContent||d.toLocaleTimeString();if($('sDate'))$('sDate').textContent=d.toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'})};
 fpClock();setInterval(fpClock,10000);fpStageRender();fpStageLayout();
-$('sLaunch').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const item=fpAllGames().find(g=>g.id===fpStageSelected);if(!item){toast('Avval o‘yinni tanlang');return}launchLocal(item)});
+/* sLaunch is handled by the delegated launcher above; avoid a second launch that overwrites the correct game URL. */
 
 function detect(file){const ext='.'+(file.name.split('.').pop()||'').toLowerCase();return systems.find(s=>s.ok&&s.ext&&s.ext.includes(ext))||null}
 $('addGame').onclick=()=>$('romInput').click();
