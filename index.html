@@ -1304,21 +1304,36 @@ function applyPadSettings(){const pad=$('remotePad');if(!pad)return;const layout
 function setRainEffect(enabled){const area=$('gameArea');if(!area)return;let overlay=area.querySelector('.fp-rain-overlay');if(enabled&&!overlay){overlay=document.createElement('div');overlay.className='fp-rain-overlay';overlay.setAttribute('aria-hidden','true');area.appendChild(overlay)}else if(!enabled&&overlay)overlay.remove()}
 function status(s){$('connectionStatus').textContent=s}
 function peerError(e){const code=e&&e.type||'unknown';status('Ulanish xatosi: '+code);toast(code==='peer-unavailable'?'TV kodi topilmadi. TV rejimini qayta yoqing.':code==='network'?'Internet yoki WebRTC tarmog‘ini tekshiring.':'Ulanish xatosi: '+code)}
-function closePeer(){if(remoteConn){try{remoteConn.close()}catch(e){}remoteConn=null}if(remotePeer){try{remotePeer.destroy()}catch(e){}remotePeer=null}}
+function closePeer(){releaseAllGameKeys();if(remoteConn){try{remoteConn.close()}catch(e){}remoteConn=null}if(remotePeer){try{remotePeer.destroy()}catch(e){}remotePeer=null}}
+const fpPressedGameKeys=new Map();
 function dispatchGameKey(d){
  if(!d||d.type!=='key')return;
- const code=String(d.key||''),type=d.action==='down'?'keydown':'keyup';
+ const code=String(d.key||'');if(!code)return;
+ const action=d.action==='down'?'down':'up',type=action==='down'?'keydown':'keyup';
  const key=code==='Space'?' ':code==='ShiftLeft'?'Shift':code==='ControlLeft'?'Control':code==='AltLeft'?'Alt':code.startsWith('Key')?code.slice(3).toLowerCase():code.startsWith('Digit')?code.slice(5):code;
- const init={key,code,bubbles:true,cancelable:true,composed:true,repeat:false};
- const frame=$('gameArea').querySelector('iframe');
+ const previous=fpPressedGameKeys.has(code);
+ if(action==='down')fpPressedGameKeys.set(code,{key,code});else fpPressedGameKeys.delete(code);
+ const init={key,code,bubbles:true,cancelable:true,composed:true,repeat:action==='down'&&previous,keyCode:({ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Space:32,Enter:13,Escape:27,ShiftLeft:16,ControlLeft:17,KeyW:87,KeyA:65,KeyS:83,KeyD:68}[code]||0),which:({ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Space:32,Enter:13,Escape:27,ShiftLeft:16,ControlLeft:17,KeyW:87,KeyA:65,KeyS:83,KeyD:68}[code]||0)};
+ const frame=$('gameArea')?.querySelector('iframe');
  if(frame){
-  try{const doc=frame.contentDocument;if(doc){doc.dispatchEvent(new KeyboardEvent(type,init));doc.activeElement?.dispatchEvent(new KeyboardEvent(type,init));}}catch(e){}
-  try{frame.contentWindow.postMessage({type:'fiveplay-key',key,code,action:d.action},'*')}catch(e){}
+  try{
+   const win=frame.contentWindow,doc=frame.contentDocument;
+   if(doc){
+    const ev=()=>new KeyboardEvent(type,init);
+    win.dispatchEvent(ev());doc.dispatchEvent(ev());
+    const active=doc.activeElement;if(active&&active!==doc.body)active.dispatchEvent(ev());
+   }
+  }catch(e){}
+  try{frame.contentWindow.postMessage({type:'fiveplay-key',key,code,action},'*')}catch(e){}
  }
  window.dispatchEvent(new KeyboardEvent(type,init));
  document.dispatchEvent(new KeyboardEvent(type,init));
 }
-function acceptController(c){if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d)return;if(d.type==='rain'){setRainEffect(!!d.enabled);return}if(d.type==='fps'){applyFPSPreference(d.fps,false);return}dispatchGameKey(d)});c.on('close',()=>{if(remoteConn===c)remoteConn=null;status('Telefon uzildi — qayta ulanish kutilmoqda')});c.on('error',peerError)}
+function releaseAllGameKeys(){
+ for(const item of fpPressedGameKeys.values())dispatchGameKey({type:'key',key:item.code,action:'up'});
+ fpPressedGameKeys.clear();
+}
+function acceptController(c){if(remoteConn&&remoteConn!==c)try{remoteConn.close()}catch(e){}remoteConn=c;c.on('open',()=>status('Telefon ulandi ✓'));c.on('data',d=>{if(!d)return;if(d.type==='rain'){setRainEffect(!!d.enabled);return}if(d.type==='fps'){applyFPSPreference(d.fps,false);return}dispatchGameKey(d)});c.on('close',()=>{if(remoteConn===c){remoteConn=null;releaseAllGameKeys()}status('Telefon uzildi — qayta ulanish kutilmoqda')});c.on('error',peerError)}
 function startHost(){if(!window.Peer){status('Joystick kutubxonasi yuklanmadi');toast('Internetni tekshiring va sahifani yangilang');return}closePeer();remoteRole='host';showDeviceMode('tv');status('TV rejimi ochilmoqda...');remotePeer=new Peer(undefined,{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}});remotePeer.on('open',id=>{const link=location.href.split('#')[0].split('?')[0]+'?fiveplay-pad='+encodeURIComponent(id);$('paircode').textContent=id;$('qrholder').innerHTML='<img alt="Joystick QR" style="width:150px;height:150px;background:white;padding:6px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(link)+'">';$('hostPanel').style.display='block';$('controllerPanel').style.display='none';status('TV tayyor · telefonni ulang')});remotePeer.on('connection',acceptController);remotePeer.on('disconnected',()=>status('Server bilan aloqa uzildi — qayta urinilmoqda'));remotePeer.on('error',peerError)}
 function startPhone(id){
  id=String(id||'').trim();
@@ -1390,7 +1405,7 @@ function friendRoomMessage(connection,data){
  }
 }
 function closeFriendPeer(){
- friendHostName='Mezbon';
+ releaseAllGameKeys();friendHostName='Mezbon';
  friendConnections.forEach(c=>{try{c.close()}catch(e){}});
  friendConnections.clear(); friendPlayers.clear();
  try{if(friendConn)friendConn.close()}catch(e){}
@@ -1448,7 +1463,7 @@ function joinFriendRoom(id){
    friendRenderPlayers();
   });
   friendConn.on('data',data=>{if(data&&data.type==='room-full'){toast('Xona to‘la');return}friendRoomMessage(friendConn,data)});
-  friendConn.on('close',()=>{$('friendResults').textContent='Xona aloqasi uzildi.';friendConnections.clear();friendPlayers.clear();friendRenderPlayers()});
+  friendConn.on('close',()=>{releaseAllGameKeys();$('friendResults').textContent='Xona aloqasi uzildi.';friendConnections.clear();friendPlayers.clear();friendRenderPlayers()});
  });
  friendPeer.on('error',()=>toast('Do‘st xonasiga ulanib bo‘lmadi'));
 }
