@@ -1146,10 +1146,6 @@ const premiumGames=[
 {id:'fp-lifesim-san-francisco',cover:'pg-3d-city',name:'LIFESIM · SAN FRANCISCO',platform:'3D · Real-world City · Social Simulation · Browser',group:'Browser',emoji:'🌉',c1:'#397c9b',c2:'#17263d',size:'Haqiqiy joylar xaritasi · personaj yaratish · shaharni kashf qilish',path:'https://play.lifesim.com/',external:true},
 /* FivePlay Social City — original low-poly public city with realtime avatars, chat and optional WebRTC voice/video */
 {id:'fp-mollyverse',cover:'pg-3d-city',name:'MOLLYVERSE · CENTRAL PARK MMO',platform:'3D · Global multiplayer · World chat · Telefon / PC',group:'Browser',emoji:'🌳',c1:'#247d91',c2:'#14263d',size:'Bitta umumiy 3D dunyo · mehmon sifatida kirish · mobil joystick · global va yaqin chat',path:'https://molly.com/horizon',external:true},
-/* Relm — separate 3D social platform; alpha service */
-{id:'fp-relm-social',cover:'pg-3d-city',name:'RELM · SOCIAL WORLD',platform:'3D · Ovoz / Video · Brauzer',group:'Browser',emoji:'🌐',c1:'#446c91',c2:'#1a2340',size:'Relm alpha · alohida xizmat · video va audio imkoniyatlari',path:'https://relm.us/welcome',external:true},
-/* tommieChat — browser-based multiplayer world with text chat */
-{id:'fp-tommie-chat',cover:'pg-3d-city',name:'TOMMIECHAT',platform:'3D · MMO · Onlayn chat · Telefon / PC',group:'Browser',emoji:'💬',c1:'#326e7c',c2:'#17283d',size:'Tajriba serveri · real-time avatarlar va matnli chat',path:'https://mmo.tommie.jp/',external:true},
 /* Added · mobile-ready 3D cyber runner; external browser version */
 {id:'fp-neon-rush-3d',cover:'pg-night-run',name:'NEON RUSH 3D',platform:'3D · Cyber Runner · Telefon / PC',group:'Browser',emoji:'⚡',c1:'#235b91',c2:'#17142e',size:'HTML5 · sensorli swipe boshqaruvi · 3D shahar · tashqi sahifada ochiladi',path:'https://playsmallcat.itch.io/neon-rush-3d',external:true},
 
@@ -1360,7 +1356,7 @@ function launchLocal(item){
  try{target=new URL(item.path,location.href)}catch(e){toast('O‘yin manzili noto‘g‘ri');return}
  if(!['http:','https:','blob:'].includes(target.protocol)){toast('Bu manzil turi qo‘llab-quvvatlanmaydi');return}
  // These hosted social worlds reject iframe embedding on some browsers. Open them directly instead.
- if(['fp-flyff-universe','fp-hordesio','fp-world-claudecraft','fp-mollyverse','fp-social-city','fp-relm-social','fp-tommie-chat'].includes(item.id)){
+ if(['fp-flyff-universe','fp-hordesio','fp-world-claudecraft','fp-mollyverse','fp-social-city'].includes(item.id)){
   toast('O‘yin alohida sahifada ochilmoqda...');
   location.assign(target.href);
   return;
