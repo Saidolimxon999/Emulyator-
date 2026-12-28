@@ -1377,11 +1377,28 @@ function launchLocal(item){
  let responded=false;
  const wait=setTimeout(()=>{
   if(!responded&&frame.isConnected){
-   $('runStatus').textContent='O‘yin ichki oynada javob bermadi';
-   $('playerHint').textContent='Sayt ichki oynada ochilishni cheklagan yoki sekin yuklanmoqda. “Alohida oynada ochish” tugmasini bosing.';
-   if(externalButton&&!isLocal){externalButton.hidden=false;externalButton.classList.add('primary');externalButton.textContent='↗ Brauzer oynasida ochish'}
+   $('runStatus').textContent='Ichki yuklash vaqti tugadi';
+   $('playerHint').textContent='Bu o‘yin PlayMax ichidagi oynada ochilmadi. Internetni tekshiring yoki tashqi brauzerda oching.';
+   if(externalButton&&!isLocal){
+    externalButton.hidden=false;externalButton.classList.add('primary');
+    externalButton.textContent='↗ O‘yinni brauzerda ochish';
+   }
+   const fallback=document.createElement('div');
+   fallback.id='fpLoadFallback';
+   fallback.style.cssText='position:absolute;z-index:10002;inset:52px 12px 12px;display:grid;place-items:center;padding:20px;text-align:center;background:#07111bf2;border:1px solid #8bdfff66;border-radius:16px;color:#eff8ff;font:14px system-ui';
+   const panel=document.createElement('div');
+   const heading=document.createElement('h2');heading.textContent='O‘yin ichki oynada ochilmadi';
+   const detail=document.createElement('p');detail.textContent='Ba’zi o‘yin saytlari boshqa sayt ichida ishlashga ruxsat bermaydi. Quyidagi tugma o‘yinni brauzerda ochadi.';
+   detail.style.cssText='max-width:420px;line-height:1.5;color:#c5d6e8';
+   const launch=document.createElement('button');launch.type='button';launch.textContent='↗ Brauzerda ochish';
+   launch.style.cssText='padding:12px 18px;border:1px solid #65dfff;border-radius:12px;background:#12334a;color:white;font-weight:700';
+   launch.onclick=()=>location.assign(target.href);
+   const retry=document.createElement('button');retry.type='button';retry.textContent='↻ Qayta urinish';
+   retry.style.cssText='margin-left:8px;padding:12px 18px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff12;color:white';
+   retry.onclick=()=>{responded=false;fallback.remove();$('runStatus').textContent='Qayta yuklanmoqda...';frame.src=target.href;};
+   panel.append(heading,detail,launch,retry);fallback.appendChild(panel);$('gameArea').appendChild(fallback);
   }
- },12000);
+ },10000);
  frame.onload=()=>{
   responded=true;
   $('runStatus').textContent='Sahifa yuklandi · o‘yin holati tekshirilmoqda';
