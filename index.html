@@ -1265,7 +1265,7 @@ function fpStageLayout(){
  if(main){main.style.width='100%';main.style.minWidth='0';}
 }
 const fpBaseGo=go;
-go=function(id){fpBaseGo(id);fpStageLayout();};
+go=function(id){const result=fpBaseGo(id);fpStageLayout();return result;};
 addEventListener('resize',fpStageLayout);
 document.addEventListener('click',e=>{
  const add=e.target.closest('#sShelf [data-add]');if(add){$('romInput').click();return}
