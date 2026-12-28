@@ -84,8 +84,8 @@ function removePlayer(id){const u=users.get(id);if(u){scene.remove(u.group);u.gr
 function line(text){const d=document.createElement('div');d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;while(messages.children.length>35)messages.firstChild.remove()}
 function send(data){if(socket&&socket.readyState===1)socket.send(JSON.stringify(data))}
 const wsUrl=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';
-function connect(){socket=new WebSocket(wsUrl);socket.onopen=()=>{status.textContent=' · onlayn';send({type:'hello',name:myName})};socket.onclose=()=>{status.textContent=' · uzildi';setTimeout(connect,3000)};socket.onerror=()=>{status.textContent=' · ulanish xatosi'};socket.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
- if(m.type==='welcome'){myId=m.id;for(const p of m.players||[])addPlayer(p);line('Shaharga xush kelibsiz. Boshqalar avtomatik ko‘rinadi.');updatePeople()}
+function connect(){socket=new WebSocket(wsUrl);socket.onopen=()=>{status.textContent=' · onlayn';send({type:'hello',name:myName})};socket.onclose=()=>{status.textContent=' · uzildi';for(const id of [...peers.keys()])closePeer(id);for(const id of [...users.keys()])if(id!=='local')removePlayer(id);myId=null;setTimeout(connect,3000)};socket.onerror=()=>{status.textContent=' · ulanish xatosi'};socket.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+ if(m.type==='welcome'){myId=m.id;for(const p of m.players||[]){addPlayer(p);makePeer(p.id)}line('Shaharga xush kelibsiz. Boshqalar avtomatik ko‘rinadi.');updatePeople()}
  if(m.type==='full'){status.textContent=' · xona to‘la';line(m.message)}
  if(m.type==='joined'){addPlayer(m.player);line(m.player.name+' shaharga kirdi.')}
  if(m.type==='renamed'){const u=users.get(m.player.id);if(u)u.name=m.player.name;updatePeople()}
@@ -96,16 +96,35 @@ function connect(){socket=new WebSocket(wsUrl);socket.onopen=()=>{status.textCon
  }}
 connect();
 function closePeer(id){const p=peers.get(id);if(!p)return;try{p.pc.close()}catch{}if(p.video)p.video.remove();peers.delete(id)}
-function makePeer(id,initiator){if(peers.has(id))return peers.get(id).pc;const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});const entry={pc,video:null};peers.set(id,entry);
+function makePeer(id){
+ if(peers.has(id))return peers.get(id);
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
+ const entry={pc,video:null,polite:!!(myId&&myId.localeCompare(id)>0),makingOffer:false,ignoreOffer:false};
+ peers.set(id,entry);
  if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
  pc.onicecandidate=e=>{if(e.candidate)send({type:'signal',to:id,signal:{candidate:e.candidate}})};
  pc.ontrack=e=>{let v=entry.video;if(!v){v=document.createElement('video');v.className='video';v.autoplay=true;v.playsInline=true;v.controls=false;v.title='Shahardagi mehmon';media.appendChild(v);entry.video=v}if(e.streams&&e.streams[0])v.srcObject=e.streams[0]};
- pc.onnegotiationneeded=async()=>{try{const offer=await pc.createOffer();await pc.setLocalDescription(offer);send({type:'signal',to:id,signal:{description:pc.localDescription}})}catch(err){console.warn(err)}};
+ pc.onnegotiationneeded=async()=>{try{entry.makingOffer=true;await pc.setLocalDescription();send({type:'signal',to:id,signal:{description:pc.localDescription}})}catch(err){console.warn('WebRTC offer',err)}finally{entry.makingOffer=false}};
  pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState))closePeer(id)};
- return pc}
-async function handleSignal(id,sig){let pc=makePeer(id,false);try{if(sig.description){await pc.setRemoteDescription(sig.description);if(sig.description.type==='offer'){const answer=await pc.createAnswer();await pc.setLocalDescription(answer);send({type:'signal',to:id,signal:{description:pc.localDescription}})}}if(sig.candidate)await pc.addIceCandidate(sig.candidate)}catch(err){console.warn('WebRTC signal',err)}}
+ return entry;
+}
+async function handleSignal(id,sig){
+ const entry=makePeer(id),pc=entry.pc;
+ try{
+  if(sig.description){
+   const collision=sig.description.type==='offer'&&(entry.makingOffer||pc.signalingState!=='stable');
+   entry.ignoreOffer=!entry.polite&&collision;
+   if(entry.ignoreOffer)return;
+   if(collision&&entry.polite)await pc.setLocalDescription({type:'rollback'});
+   await pc.setRemoteDescription(sig.description);
+   if(sig.description.type==='offer'){await pc.setLocalDescription();send({type:'signal',to:id,signal:{description:pc.localDescription}})}
+  }else if(sig.candidate){
+   try{await pc.addIceCandidate(sig.candidate)}catch(err){if(!entry.ignoreOffer)throw err}
+  }
+ }catch(err){console.warn('WebRTC signal',err)}
+}
 $('avBtn').onclick=async()=>{if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;$('avBtn').textContent='🎙️ Ovoz + kamera';$('micBtn').disabled=true;$('camBtn').disabled=true;const v=$('localPreview');if(v)v.remove();for(const [id,e] of peers){try{e.pc.getSenders().forEach(s=>{if(s.track)s.track.stop()})}catch{}}line('Mikrofon va kamera o‘chirildi.');return}
- try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:{facingMode:'user',width:{ideal:640},height:{ideal:360},frameRate:{ideal:20,max:24}}});const v=document.createElement('video');v.id='localPreview';v.className='video';v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=localStream;media.prepend(v);v.style.display='block';$('avBtn').textContent='⏹ Ovoz/kamerani o‘chirish';$('micBtn').disabled=false;$('camBtn').disabled=false;for(const [id,e] of peers){localStream.getTracks().forEach(t=>e.pc.addTrack(t,localStream))}line('Kamera va mikrofon yoqildi.');}
+ try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:{facingMode:'user',width:{ideal:640},height:{ideal:360},frameRate:{ideal:20,max:24}}});const v=document.createElement('video');v.id='localPreview';v.className='video';v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=localStream;media.prepend(v);v.style.display='block';$('avBtn').textContent='⏹ Ovoz/kamerani o‘chirish';$('micBtn').disabled=false;$('camBtn').disabled=false;for(const [id,e] of peers){localStream.getTracks().forEach(t=>{if(!e.pc.getSenders().some(s=>s.track===t))e.pc.addTrack(t,localStream)})}line('Kamera va mikrofon yoqildi.');}
  catch(err){line('Ruxsat berilmadi yoki qurilmada kamera/mikrofon topilmadi. Brauzer sozlamalarini tekshiring.');console.warn(err)}};
 $('micBtn').onclick=()=>{if(!localStream)return;const t=localStream.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$('micBtn').textContent='Mic: '+(t.enabled?'ON':'OFF')}};
 $('camBtn').onclick=()=>{if(!localStream)return;const t=localStream.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$('camBtn').textContent='Cam: '+(t.enabled?'ON':'OFF')}};
