@@ -1361,6 +1361,25 @@ function launchLocal(item){
  };
  const area=$('gameArea');
  area.replaceChildren(frame);
+ // Compact in-page browser chrome for games that need a browser-like view.
+ if(!isLocal){
+  const bar=document.createElement('div');
+  bar.id='fpEmbeddedBrowserBar';
+  bar.style.cssText='position:absolute;z-index:10003;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #8bdfff55;border-radius:12px;background:#07111bdc;backdrop-filter:blur(16px);color:#eaf7ff;font:12px system-ui;box-shadow:0 6px 24px #0008';
+  const label=document.createElement('span');
+  label.textContent='🌐 '+target.host;
+  label.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+  const reload=document.createElement('button');
+  reload.type='button';reload.textContent='↻';reload.title='Sahifani qayta yuklash';
+  reload.style.cssText='border:1px solid #8bdfff66;border-radius:8px;padding:5px 10px;background:#ffffff12;color:inherit;font:inherit';
+  reload.onclick=()=>{ $('runStatus').textContent='Qayta yuklanmoqda...';frame.src=target.href; };
+  const open=document.createElement('button');
+  open.type='button';open.textContent='↗';open.title='Alohida brauzerda ochish';
+  open.style.cssText=reload.style.cssText;
+  open.onclick=()=>{const w=window.open(target.href,'_blank','noopener,noreferrer');if(!w){$('runStatus').textContent='Brauzer yangi oynani blokladi';}else{$('runStatus').textContent='Alohida brauzerda ochildi';}};
+  bar.append(label,reload,open);
+  area.appendChild(bar);
+ }
  frame.src=target.href;
  enterGameFullscreen();
 }
