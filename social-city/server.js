@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const WebSocket = require('ws');
 
 const PORT = Number(process.env.PORT || 10000);
-const MAX_PLAYERS = 8;
+const MAX_PLAYERS = 6;
 const MAX_MESSAGE = 8192;
 const ROOM = 'fiveplay-public-city';
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
