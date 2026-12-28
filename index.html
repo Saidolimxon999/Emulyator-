@@ -2487,6 +2487,52 @@ set(get()||'chameleon')})();
 <script id="pm-float">
 setTimeout(()=>document.querySelectorAll('button').forEach(b=>{if(/to‘liq ekranga/i.test(b.textContent)&&getComputedStyle(b).position==='fixed'){const s=(k,v)=>b.style.setProperty(k,v,'important');b.setAttribute('aria-label',b.textContent.trim());b.textContent='⛶';s('width','44px');s('height','44px');s('min-width','0');s('padding','0');s('border-radius','50%');s('left','auto');s('right','12px');s('bottom','12px');s('font-size','20px')}}),1500);
 </script>
+
+<script id="playmax-home-and-navigation-repair-20261228">
+(()=> {
+ 'use strict';
+ const getGames=()=>{try{return typeof premiumGames!=='undefined'&&Array.isArray(premiumGames)?premiumGames.filter(x=>x&&x.id&&x.name):[]}catch(e){return []}};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function renderHome(){
+  const host=document.getElementById('recentCards');
+  if(!host)return;
+  const list=getGames();
+  if(!list.length){host.innerHTML='<div class="panel glass muted">O‘yinlar ro‘yxati hozircha yuklanmadi.</div>';return}
+  host.innerHTML=list.map(x=>'<article class="game glass" data-rom="'+esc(x.id)+'" role="button" tabindex="0" aria-label="'+esc(x.name)+' o‘yinini ochish" style="--c1:'+esc(x.c1||'#14506d')+';--c2:'+esc(x.c2||'#211744')+'"><div class="cover"><div class="cover-emoji">'+esc(x.emoji||'🎮')+'</div><img src="'+esc(x.imageUrl||('assets/covers/'+encodeURIComponent(x.cover||x.id)+'.svg'))+'" alt="'+esc(x.name)+'" loading="lazy" onerror="this.remove()"><span class="cover-label">'+esc(x.name)+'</span></div><div class="gameinfo"><b>'+esc(x.name)+'</b><small>'+esc(x.platform||'Brauzer o‘yini')+'</small></div></article>').join('');
+  const count=document.getElementById('homeGameCount');if(count)count.textContent=list.length+' TA';
+  host.dataset.playmaxRendered=String(list.length);
+ }
+ function navigate(id){
+  const target=document.getElementById(id);
+  if(!target||!target.classList.contains('page'))return false;
+  if(typeof window.go==='function'){window.go(id);return true}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo(0,0);return true;
+ }
+ document.addEventListener('click',e=>{
+  const nav=e.target.closest&&e.target.closest('[data-page]');
+  if(nav){if(navigate(nav.dataset.page)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}return}
+  const goBtn=e.target.closest&&e.target.closest('[data-go]');
+  if(goBtn){if(navigate(goBtn.dataset.go)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}return}
+  const card=e.target.closest&&e.target.closest('#recentCards [data-rom]');
+  if(card){
+   const item=getGames().find(x=>x.id===card.dataset.rom);
+   if(item&&item.path&&typeof window.launchLocal==='function'){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.launchLocal(item)}
+   else if(item){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const msg=document.getElementById('toast');if(msg){msg.textContent='Bu o‘yin uchun ishga tushirish manzili topilmadi.';msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2200)}}
+  }
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const card=e.target.closest&&e.target.closest('#recentCards [data-rom]');
+  if(card){e.preventDefault();card.click()}
+ });
+ renderHome();
+ [250,700,1600,3200].forEach(ms=>setTimeout(renderHome,ms));
+ window.addEventListener('pageshow',renderHome);
+})();
+</script>
+
 <style id="pm-final">
 /* og'ir animatsiyalar o'chirildi: faqat opacity va transform ishlaydi */
 html body #poster,html body #poster:before,html body #poster:after,html body .feature,html body .feature:before,html body .feature:after,html body #launchBtn{animation:none!important}
