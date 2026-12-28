@@ -2459,7 +2459,7 @@ setTimeout(()=>document.querySelectorAll('button').forEach(b=>{if(/to‘liq ekra
 <script id="playmax-home-and-navigation-repair-20261228">
 (()=> {
  'use strict';
- const getGames=()=>{try{return typeof premiumGames!=='undefined'&&Array.isArray(premiumGames)?premiumGames.filter(x=>x&&x.id&&x.name):[]}catch(e){return []}};
+ const getGames=()=>{try{const a=typeof premiumGames!=='undefined'&&Array.isArray(premiumGames)?premiumGames:[];const b=typeof library!=='undefined'&&Array.isArray(library)?library:[];const seen=new Set();return [...a,...b].filter(x=>x&&x.id&&x.name&&!seen.has(x.id)&&seen.add(x.id))}catch(e){return []}};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function renderHome(){
   const host=document.getElementById('recentCards');
@@ -2486,8 +2486,7 @@ setTimeout(()=>document.querySelectorAll('button').forEach(b=>{if(/to‘liq ekra
   const card=e.target.closest&&e.target.closest('#recentCards [data-rom]');
   if(card){
    const item=getGames().find(x=>x.id===card.dataset.rom);
-   if(item&&item.path&&typeof window.launchLocal==='function'){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.launchLocal(item)}
-   else if(item){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const msg=document.getElementById('toast');if(msg){msg.textContent='Bu o‘yin uchun ishga tushirish manzili topilmadi.';msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2200)}}
+   if(item){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(item.path&&typeof window.launchLocal==='function')window.launchLocal(item);else if(item.infoUrl&&typeof window.launchInfo==='function')window.launchInfo(item);else if(item.url&&typeof window.launchWasm==='function')window.launchWasm(item);else if(item.kind&&typeof window.launchBuiltin==='function')window.launchBuiltin(item);else if(item.blob&&typeof window.launch==='function')window.launch(item);else{const msg=document.getElementById('toast');if(msg){msg.textContent=item.id==='fp-kestrel-head'?'KESTREL HEAD fayllari repoda topilmadi.':'Bu o‘yin uchun ishga tushirish fayli topilmadi.';msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2600)}}}
   }
  },true);
  document.addEventListener('keydown',e=>{
