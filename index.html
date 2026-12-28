@@ -1441,77 +1441,7 @@ function launchLocal(item){
 window.launchLocal=launchLocal;window.enterGameFullscreen=enterGameFullscreen;
 function launchInfo(item){return launchLocal(item);}
 function launchWasm(item){return launchLocal(item);}
-async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sys||!sys.ok){toast('Bu platforma brauzerda mavjud emas');return}if(!item.blob){toast('O‘yin fayli topilmadi. Faylni qayta qo‘shing.');return}currentRom=item;go('player');$('playingTitle').textContent=item.name+' · '+item.platform;$('coreLabel').textContent=item.platform+' Emulator Core';$('runStatus').textContent='Yuklanmoqda...';if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');area.innerHTML='';const frame=document.createElement('iframe');frame.title='FivePlay game emulator';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals');frame.style.cssText='width:100%;height:100%;border:0;background:#050914';area.appendChild(frame);currentBlobUrl=URL.createObjectURL(item.blob);const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#050914;overflow:hidden}#game{min-height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_gameUrl='+JSON.stringify(currentBlobUrl)+';window.EJS_core='+JSON.stringify(item.core)+';window.EJS_gameName='+JSON.stringify(item.name)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.addEventListener("error",function(e){parent.postMessage({type:"fiveplay-error",message:e.message||"Emulyator xatosi"},"*")});var s=document.createElement("script");s.src="https://cdn.emulatorjs.org/stable/data/loader.js";s.onload=function(){parent.postMessage({type:"fiveplay-loader-loaded"},"*")};s.onerror=function(){parent.postMessage({type:"fiveplay-error",message:"EmulatorJS loader yuklanmadi"},"*")};document.body.appendChild(s);<\/script>
-<script id="fiveplay-auto-sort-game-health">
-(()=> {
- 'use strict';
- const KEY='fiveplay-game-health-v1';
- const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
- const write=data=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
- const rank=id=>({ok:0,pending:1,unknown:1,failed:2}[read()[id]?.state]??1);
- const state=id=>read()[id]?.state||'unknown';
- const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function sortContainer(host){
-  if(!host)return;
-  const cards=[...host.children].filter(el=>el.matches('[data-rom]'));
-  if(cards.length<2)return;
-  const sorted=cards.slice().sort((a,b)=>rank(a.dataset.rom)-rank(b.dataset.rom));
-  if(sorted.some((el,i)=>el!==cards[i]))sorted.forEach(el=>host.appendChild(el));
-  cards.forEach(card=>{
-   const id=card.dataset.rom,s=state(id);
-   let badge=card.querySelector('.fp-game-health');
-   if(s==='unknown'){if(badge)badge.remove();return}
-   if(!badge){badge=document.createElement('span');badge.className='fp-game-health';card.appendChild(badge)}
-   badge.textContent=s==='failed'?'OCHILMAYAPTI':s==='pending'?'TEKSHIRILMOQDA':'ISHLAYDI';
-   badge.dataset.state=s;
-  });
- }
- function refresh(){
-  ['#libraryCards','#recentCards','#sShelf'].forEach(sel=>sortContainer(document.querySelector(sel)));
- }
- const style=document.createElement('style');
- style.textContent='.fp-game-health{position:absolute;z-index:4;right:7px;top:7px;padding:4px 7px;border-radius:8px;font:800 9px/1.2 system-ui;letter-spacing:.04em;background:#102438eF;border:1px solid #8bdfff66;color:#c9f5ff}.fp-game-health[data-state=failed]{background:#3a1b25ed;border-color:#ff8b9b99;color:#ffd0d6}.fp-game-health[data-state=pending]{background:#3b2d16ed;border-color:#ffd27a99;color:#ffe6ae}.fp-game-health[data-state=ok]{background:#123629ed;border-color:#72e8b499;color:#c4ffe0}#sShelf .fp-game-health{font-size:8px;top:4px;right:4px}';
-  document.head.appendChild(style);
- const original=window.launchLocal;
- if(typeof original==='function'){
-  window.launchLocal=function(item){
-   const id=item&&item.id;
-   if(id){const data=read();data[id]={state:'pending',checkedAt:Date.now()};write(data);refresh()}
-   const result=original.apply(this,arguments);
-   if(id){
-    const started=Date.now();
-    const timer=setTimeout(()=>{
-     const fallback=document.getElementById('fpLoadFallback');
-     const data=read();
-     if(fallback&&Date.now()-started>=9500){data[id]={state:'failed',checkedAt:Date.now()};write(data)}
-     else if(data[id]?.state==='pending'){data[id]={state:'failed',checkedAt:Date.now()};write(data)}
-     refresh();
-    },11000);
-    const watch=()=>{
-     const frame=document.querySelector('#gameArea iframe');
-     if(!frame)return;
-     frame.addEventListener('load',()=>{
-      setTimeout(()=>{
-       const data=read();
-       if(data[id]?.state==='pending'&&!document.getElementById('fpLoadFallback')){
-        data[id]={state:'ok',checkedAt:Date.now()};write(data);refresh();
-       }
-      },900);
-     },{once:true});
-    };
-    setTimeout(watch,0);
-    setTimeout(()=>{const data=read();if(document.getElementById('fpLoadFallback')){data[id]={state:'failed',checkedAt:Date.now()};write(data);refresh()}},10500);
-   }
-   return result;
-  };
- }
- const observer=new MutationObserver(()=>refresh());
- const start=()=>{['#libraryCards','#recentCards','#sShelf'].forEach(sel=>{const el=document.querySelector(sel);if(el)observer.observe(el,{childList:true})});refresh()};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
- window.addEventListener('pageshow',refresh);
-})();
-</script>
-</body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'})}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('playerFullscreenBtn').onclick=()=>{if(currentRom)enterGameFullscreen();else toast('Avval o‘yinni tanlang')};$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
+async function launch(item){const sys=systems.find(s=>s.core===item.core);if(!sys||!sys.ok){toast('Bu platforma brauzerda mavjud emas');return}if(!item.blob){toast('O‘yin fayli topilmadi. Faylni qayta qo‘shing.');return}currentRom=item;go('player');$('playingTitle').textContent=item.name+' · '+item.platform;$('coreLabel').textContent=item.platform+' Emulator Core';$('runStatus').textContent='Yuklanmoqda...';if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');area.innerHTML='';const frame=document.createElement('iframe');frame.title='FivePlay game emulator';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals');frame.style.cssText='width:100%;height:100%;border:0;background:#050914';area.appendChild(frame);currentBlobUrl=URL.createObjectURL(item.blob);const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#050914;overflow:hidden}#game{min-height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_gameUrl='+JSON.stringify(currentBlobUrl)+';window.EJS_core='+JSON.stringify(item.core)+';window.EJS_gameName='+JSON.stringify(item.name)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.addEventListener("error",function(e){parent.postMessage({type:"fiveplay-error",message:e.message||"Emulyator xatosi"},"*")});var s=document.createElement("script");s.src="https://cdn.emulatorjs.org/stable/data/loader.js";s.onload=function(){parent.postMessage({type:"fiveplay-loader-loaded"},"*")};s.onerror=function(){parent.postMessage({type:"fiveplay-error",message:"EmulatorJS loader yuklanmadi"},"*")};document.body.appendChild(s);<\/script></body></html>';frame.srcdoc=doc;$('runStatus').textContent='Emulyator ishga tushmoqda...';frame.addEventListener('load',()=>{$('runStatus').textContent='Emulyator sahifasi ochildi'})}window.addEventListener('message',e=>{const frame=$('gameArea').querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;if(e.data&&e.data.type==='fiveplay-loader-loaded')$('runStatus').textContent='Yadro yuklandi · o‘yin ochilmoqda';if(e.data&&e.data.type==='fiveplay-error'){$('runStatus').textContent='Xatolik';toast('Emulyator: '+(e.data.message||'noma’lum xato'))}});$('playerFullscreenBtn').onclick=()=>{if(currentRom)enterGameFullscreen();else toast('Avval o‘yinni tanlang')};$('stopGame').onclick=()=>{if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const a=$('gameArea');a.innerHTML='<div class="empty"><div><div style="font-size:48px">⏹️</div><h2>O‘yin to‘xtatildi</h2><p>Kutubxonadan boshqa o‘yin tanlang.</p></div></div>';$('runStatus').textContent='To‘xtatildi';currentRom=null};
 $('fullscreen').onclick=()=>{const el=$('gameArea');if(el.classList.contains('game-immersive')||document.fullscreenElement===el){el.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}else{enterGameFullscreen();}};
 $('search').addEventListener('input',renderLibrary);
 $('blur').addEventListener('change',e=>document.documentElement.style.setProperty('--blur',e.target.value+'px'));
@@ -2583,4 +2513,63 @@ html[data-pm-bg]:not([data-pm-bg=white]) body .app .muted,html[data-pm-bg]:not([
 @media(max-width:400px){html body .app .topbar .nav button span{font-size:8px!important;letter-spacing:-.2px}}
 </style>
 <style>@media(max-width:420px){html body .app .rule{font-size:9px!important;letter-spacing:.02em!important;max-width:calc(100vw - 40px)!important;overflow:hidden!important}html body .app .rule *{letter-spacing:.02em!important}}</style>
+
+<script id="fiveplay-auto-sort-game-health">
+(()=> {
+ 'use strict';
+ const KEY='fiveplay-game-health-v1';
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
+ const write=data=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+ const state=id=>read()[id]?.state||'unknown';
+ const rank=id=>({ok:0,pending:1,unknown:1,failed:2}[state(id)]??1);
+ function sortContainer(host){
+  if(!host)return;
+  const cards=[...host.children].filter(el=>el.matches('[data-rom]'));
+  if(cards.length<2)return;
+  const sorted=cards.slice().sort((a,b)=>rank(a.dataset.rom)-rank(b.dataset.rom));
+  if(sorted.some((el,i)=>el!==cards[i]))sorted.forEach(el=>host.appendChild(el));
+  cards.forEach(card=>{
+   const s=state(card.dataset.rom);let badge=card.querySelector('.fp-game-health');
+   if(s==='unknown'){badge?.remove();return}
+   if(!badge){badge=document.createElement('span');badge.className='fp-game-health';card.appendChild(badge)}
+   badge.textContent=s==='failed'?'OCHILMAYAPTI':s==='pending'?'TEKSHIRILMOQDA':'ISHLAYDI';
+   badge.dataset.state=s;
+  });
+ }
+ function refresh(){['#libraryCards','#recentCards','#sShelf'].forEach(sel=>sortContainer(document.querySelector(sel)))}
+ const style=document.createElement('style');
+ style.textContent='.fp-game-health{position:absolute;z-index:4;right:7px;top:7px;padding:4px 7px;border-radius:8px;font:800 9px/1.2 system-ui;background:#102438ef;border:1px solid #8bdfff66;color:#c9f5ff}.fp-game-health[data-state=failed]{background:#3a1b25ed;border-color:#ff8b9b99;color:#ffd0d6}.fp-game-health[data-state=pending]{background:#3b2d16ed;border-color:#ffd27a99;color:#ffe6ae}.fp-game-health[data-state=ok]{background:#123629ed;border-color:#72e8b499;color:#c4ffe0}#sShelf .fp-game-health{font-size:8px;top:4px;right:4px}';
+ document.head.appendChild(style);
+ const original=window.launchLocal;
+ if(typeof original==='function')window.launchLocal=function(item){
+  const id=item?.id;
+  if(id){const data=read();data[id]={state:'pending',checkedAt:Date.now()};write(data);refresh()}
+  const result=original.apply(this,arguments);
+  if(id){
+   setTimeout(()=>{const frame=document.querySelector('#gameArea iframe');if(!frame)return;
+    frame.addEventListener('load',()=>setTimeout(()=>{
+     const data=read();
+     if(data[id]?.state==='pending'&&!document.getElementById('fpLoadFallback')){
+      data[id]={state:'ok',checkedAt:Date.now()};write(data);refresh();
+     }
+    },900),{once:true});
+   },0);
+   setTimeout(()=>{
+    const data=read();
+    if(document.getElementById('fpLoadFallback')||data[id]?.state==='pending'){
+     data[id]={state:'failed',checkedAt:Date.now()};write(data);refresh();
+    }
+   },11000);
+  }
+  return result;
+ };
+ const start=()=>{
+  const observer=new MutationObserver(refresh);
+  ['#libraryCards','#recentCards','#sShelf'].forEach(sel=>{const el=document.querySelector(sel);if(el)observer.observe(el,{childList:true})});
+  refresh();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ addEventListener('pageshow',refresh);
+})();
+</script>
 </body></html>
