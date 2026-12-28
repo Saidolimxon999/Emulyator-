@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fiveplay-social-city
+    name: fiveplay-social-city-saidolimxon
     runtime: node
     plan: free
     rootDir: social-city
