@@ -1350,6 +1350,14 @@ function launchLocal(item){
  currentRom=item;
  $('playingTitle').textContent=item.name||'O‘yin';
  const isLocal=target.origin===location.origin;
+ // External game hosts often block iframe embedding. Open them directly instead
+ // of leaving the player stuck on a blank/loading screen. Local games stay embedded.
+ if(!isLocal){
+  $('runStatus').textContent='O‘yin ochilmoqda...';
+  $('playerHint').textContent='Tashqi o‘yin sahifasi to‘g‘ridan-to‘g‘ri ochilmoqda. Orqaga tugmasi PlayMax’ga qaytaradi.';
+  location.assign(target.href);
+  return;
+ }
  const externalButton=$('fpOpenExternal');
  if(externalButton){
   externalButton.hidden=isLocal;
