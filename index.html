@@ -1353,6 +1353,12 @@ function launchLocal(item){
  let target;
  try{target=new URL(item.path,location.href)}catch(e){toast('O‘yin manzili noto‘g‘ri');return}
  if(!['http:','https:','blob:'].includes(target.protocol)){toast('Bu manzil turi qo‘llab-quvvatlanmaydi');return}
+ // These hosted social worlds reject iframe embedding on some browsers. Open them directly instead.
+ if(['fp-social-city','fp-relm-social','fp-tommie-chat'].includes(item.id)){
+  toast('O‘yin alohida sahifada ochilmoqda...');
+  location.assign(target.href);
+  return;
+ }
  if(!go('player'))return;
  currentRom=item;
  $('playingTitle').textContent=item.name||'O‘yin';
