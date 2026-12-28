@@ -1353,16 +1353,13 @@ function launchLocal(item){
  const externalButton=$('fpOpenExternal');
  if(externalButton){
   externalButton.hidden=isLocal;
-  externalButton.textContent='↗ Alohida oynada ochish';
+  externalButton.textContent='↗ Tashqi sahifada ochish';
   externalButton.classList.toggle('primary',!isLocal);
   externalButton.onclick=()=>{
-   const opened=window.open(target.href,'_blank','noopener,noreferrer');
-   if(!opened){
-    $('runStatus').textContent='Yangi oyna bloklandi';
-    $('playerHint').textContent='Brauzer yangi oynani blokladi. O‘yin manzilini ochish uchun tugmani yana bosing yoki brauzer ruxsatini tekshiring.';
-   }else{
-    $('runStatus').textContent='O‘yin yangi oynada ochildi';
-   }
+   $('runStatus').textContent='O‘yin manzili ochilmoqda...';
+   $('playerHint').textContent='O‘yin alohida sahifada ochiladi. Orqaga qaytib PlayMax kutubxonasiga qaytishingiz mumkin.';
+   // Same-tab navigation works more reliably in Android WebView than window.open().
+   location.assign(target.href);
   };
  }
  $('coreLabel').textContent=isLocal?'PlayMax · Mahalliy o‘yin':'PlayMax · Ichki brauzer';
@@ -1382,7 +1379,7 @@ function launchLocal(item){
   if(!responded&&frame.isConnected){
    $('runStatus').textContent='O‘yin ichki oynada javob bermadi';
    $('playerHint').textContent='Sayt ichki oynada ochilishni cheklagan yoki sekin yuklanmoqda. “Alohida oynada ochish” tugmasini bosing.';
-   if(externalButton&&!isLocal){externalButton.hidden=false;externalButton.classList.add('primary')}
+   if(externalButton&&!isLocal){externalButton.hidden=false;externalButton.classList.add('primary');externalButton.textContent='↗ Tashqi sahifada ochish'}
   }
  },12000);
  frame.onload=()=>{
@@ -1415,7 +1412,7 @@ function launchLocal(item){
   const open=document.createElement('button');
   open.type='button';open.textContent='↗';open.title='Alohida brauzerda ochish';
   open.style.cssText=reload.style.cssText;
-  open.onclick=()=>{const w=window.open(target.href,'_blank','noopener,noreferrer');if(!w){$('runStatus').textContent='Brauzer yangi oynani blokladi';}else{$('runStatus').textContent='Alohida brauzerda ochildi';}};
+  open.onclick=()=>{ $('runStatus').textContent='Tashqi sahifa ochilmoqda...'; location.assign(target.href); };
   bar.append(label,reload,open);
   area.appendChild(bar);
  }
