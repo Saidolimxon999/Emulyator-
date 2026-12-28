@@ -44,7 +44,7 @@ button:disabled{opacity:.5}
 <div id="people" class="panel">Shahardagilar: 0/8</div>
 <div id="media"></div>
 <div id="chat" class="panel">
-  <div id="messages" aria-live="polite"></div>
+  <div style="font-size:10px;color:#c6e8f6a8">Ommaviy xona: shaxsiy ma’lumotlarni yozmang.</div><div id="messages" aria-live="polite"></div>
   <div class="chatrow"><input id="chatInput" maxlength="180" placeholder="Hammaga xabar yozing…" autocomplete="off"><button id="sendBtn">Yuborish</button></div>
 </div>
 <div id="joystick"><div id="stick"></div></div>
@@ -103,7 +103,7 @@ function makePeer(id){
  peers.set(id,entry);
  if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
  pc.onicecandidate=e=>{if(e.candidate)send({type:'signal',to:id,signal:{candidate:e.candidate}})};
- pc.ontrack=e=>{let v=entry.video;if(!v){v=document.createElement('video');v.className='video';v.autoplay=true;v.playsInline=true;v.controls=false;v.title='Shahardagi mehmon';media.appendChild(v);entry.video=v}if(e.streams&&e.streams[0])v.srcObject=e.streams[0]};
+ pc.ontrack=e=>{let v=entry.video;if(!v){v=document.createElement('video');v.className='video';v.autoplay=true;v.playsInline=true;v.controls=false;v.title='Shahardagi mehmon';media.appendChild(v);entry.video=v}if(e.streams&&e.streams[0]){v.srcObject=e.streams[0];if(!e.streams[0].getVideoTracks().length)v.style.display='none'}};
  pc.onnegotiationneeded=async()=>{try{entry.makingOffer=true;await pc.setLocalDescription();send({type:'signal',to:id,signal:{description:pc.localDescription}})}catch(err){console.warn('WebRTC offer',err)}finally{entry.makingOffer=false}};
  pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState))closePeer(id)};
  return entry;
@@ -124,7 +124,7 @@ async function handleSignal(id,sig){
  }catch(err){console.warn('WebRTC signal',err)}
 }
 $('avBtn').onclick=async()=>{if(localStream){for(const [id,e] of peers){for(const sender of e.pc.getSenders())if(sender.track&&localStream.getTracks().includes(sender.track))e.pc.removeTrack(sender)}localStream.getTracks().forEach(t=>t.stop());localStream=null;const preview=$('localPreview');if(preview)preview.remove();$('avBtn').textContent='🎙️ Ovoz + kamera';$('micBtn').disabled=true;$('camBtn').disabled=true;const v=$('localPreview');if(v)v.remove();for(const [id,e] of peers){try{e.pc.getSenders().forEach(s=>{if(s.track)s.track.stop()})}catch{}}line('Mikrofon va kamera o‘chirildi.');return}
- try{try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:{facingMode:'user',width:{ideal:480},height:{ideal:270},frameRate:{ideal:15,max:18}}})}catch(videoErr){localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});line('Kamera ruxsati olinmadi; hozircha faqat ovoz ishlaydi.')}const v=document.createElement('video');v.id='localPreview';v.className='video';v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=localStream;media.prepend(v);v.style.display='block';$('avBtn').textContent='⏹ Ovoz/kamerani o‘chirish';$('micBtn').disabled=false;$('camBtn').disabled=false;for(const [id,e] of peers){localStream.getTracks().forEach(t=>{if(!e.pc.getSenders().some(s=>s.track===t))e.pc.addTrack(t,localStream)})}line('Kamera va mikrofon yoqildi.');}
+ try{try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:{facingMode:'user',width:{ideal:480},height:{ideal:270},frameRate:{ideal:15,max:18}}})}catch(videoErr){localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});line('Kamera ruxsati olinmadi; hozircha faqat ovoz ishlaydi.')}const v=document.createElement('video');v.id='localPreview';v.className='video';v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=localStream;media.prepend(v);const hasVideo=localStream.getVideoTracks().length>0;v.style.display=hasVideo?'block':'none';$('avBtn').textContent=hasVideo?'⏹ Ovoz/kamerani o‘chirish':'⏹ Mikrofonni o‘chirish';$('micBtn').disabled=false;$('camBtn').disabled=!hasVideo;for(const [id,e] of peers){localStream.getTracks().forEach(t=>{if(!e.pc.getSenders().some(s=>s.track===t))e.pc.addTrack(t,localStream)})}line('Kamera va mikrofon yoqildi.');}
  catch(err){line('Ruxsat berilmadi yoki qurilmada kamera/mikrofon topilmadi. Brauzer sozlamalarini tekshiring.');console.warn(err)}};
 $('micBtn').onclick=()=>{if(!localStream)return;const t=localStream.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$('micBtn').textContent='Mic: '+(t.enabled?'ON':'OFF')}};
 $('camBtn').onclick=()=>{if(!localStream)return;const t=localStream.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$('camBtn').textContent='Cam: '+(t.enabled?'ON':'OFF')}};
