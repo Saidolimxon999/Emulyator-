@@ -1307,35 +1307,28 @@ function launchLocal(item){
  let target;
  try{target=new URL(item.path,location.href)}catch(e){toast('O‘yin manzili noto‘g‘ri');return}
  if(!['http:','https:','blob:'].includes(target.protocol)){toast('Bu manzil turi qo‘llab-quvvatlanmaydi');return}
- currentRom=item;
- // Aniq tashqi deb belgilangan o‘yinlar iframe ichida majburan ochilmaydi.
- // Mahalliy PlayMax o‘yinlari esa doimo ichki o‘yin oynasida qoladi.
- const isLocal=target.origin===location.origin;
- const mustOpenExternal=!isLocal&&item.external===true;
- if(mustOpenExternal){
-  $('playingTitle').textContent=item.name||'O‘yin';
-  $('runStatus').textContent='Rasmiy o‘yin sahifasi ochilmoqda...';
-  $('playerHint').textContent='Bu o‘yin alohida sahifada ishlaydi. PlayMax’ga qaytish uchun brauzerning Orqaga tugmasidan foydalaning.';
-  location.assign(target.href);
-  return;
- }
  if(!go('player'))return;
+ currentRom=item;
  $('playingTitle').textContent=item.name||'O‘yin';
+ const isLocal=target.origin===location.origin;
  const externalButton=$('fpOpenExternal');
  if(externalButton){
-  externalButton.hidden=!(!isLocal);
-  externalButton.textContent='↗ Alohida ochish';
-  externalButton.classList.remove('primary');
-  externalButton.style.boxShadow='';
+  externalButton.hidden=isLocal;
+  externalButton.textContent='↗ Alohida oynada ochish';
+  externalButton.classList.toggle('primary',!isLocal);
   externalButton.onclick=()=>{
-   $('runStatus').textContent='O‘yin alohida sahifada ochilmoqda...';
-   $('playerHint').textContent='PlayMax’ga qaytish uchun brauzerning Orqaga tugmasini bosing.';
-   location.assign(target.href);
+   const opened=window.open(target.href,'_blank','noopener,noreferrer');
+   if(!opened){
+    $('runStatus').textContent='Yangi oyna bloklandi';
+    $('playerHint').textContent='Brauzer yangi oynani blokladi. O‘yin manzilini ochish uchun tugmani yana bosing yoki brauzer ruxsatini tekshiring.';
+   }else{
+    $('runStatus').textContent='O‘yin yangi oynada ochildi';
+   }
   };
  }
  $('coreLabel').textContent=isLocal?'PlayMax · Mahalliy o‘yin':'PlayMax · Ichki brauzer';
  $('runStatus').textContent='Yuklanmoqda...';
- $('playerHint').textContent=isLocal?'O‘yin PlayMax ichida ochilmoqda.':'O‘yin avval PlayMax ichida ochilmoqda. Agar sayt iframe’ni cheklasa, alohida ochish tugmasidan foydalaning.';
+ $('playerHint').textContent=isLocal?'O‘yin PlayMax ichida ochilmoqda.':'O‘yin avval PlayMax ichida yuklanmoqda. Agar tashqi sayt ichki oynani cheklasa, “Alohida oynada ochish” tugmasidan foydalaning.';
  const frame=document.createElement('iframe');
  frame.title=item.name||'PlayMax o‘yini';
  frame.allow='fullscreen; gamepad; autoplay; pointer-lock; clipboard-read; clipboard-write; webgpu';
@@ -1345,35 +1338,32 @@ function launchLocal(item){
  frame.referrerPolicy='strict-origin-when-cross-origin';
  frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;background:#07111b';
  frame.tabIndex=0;
- let loaded=false;
+ let responded=false;
  const wait=setTimeout(()=>{
-  if(!loaded&&frame.isConnected){
-   $('runStatus').textContent='Ichki oyna javob bermadi';
-   $('playerHint').textContent='Bu o‘yin ichki oynada yuklanmadi. Alohida ochish tugmasini bosing.';
-   const fallback=$('fpOpenExternal');
-   if(fallback){fallback.hidden=false;fallback.textContent='↗ O‘yinni alohida ochish';fallback.classList.add('primary');}
+  if(!responded&&frame.isConnected){
+   $('runStatus').textContent='O‘yin ichki oynada javob bermadi';
+   $('playerHint').textContent='Sayt ichki oynada ochilishni cheklagan yoki sekin yuklanmoqda. “Alohida oynada ochish” tugmasini bosing.';
+   if(externalButton&&!isLocal){externalButton.hidden=false;externalButton.classList.add('primary')}
   }
- },18000);
+ },12000);
  frame.onload=()=>{
-  loaded=true;clearTimeout(wait);
-  $('runStatus').textContent='O‘yin sahifasi yuklandi';
-  $('playerHint').textContent='Agar o‘yin maydoni bo‘sh bo‘lsa, tashqi sayt iframe’ni cheklagan bo‘lishi mumkin. Alohida ochish tugmasini bosing.';
+  responded=true;
+  $('runStatus').textContent='O‘yin sahifasi javob berdi';
+  $('playerHint').textContent='Agar o‘yin maydoni bo‘sh qolsa, tashqi sayt iframe’ni cheklagan bo‘lishi mumkin. Alohida oynada ochish tugmasidan foydalaning.';
   applyFPSPreference(window.fpTargetFPS||60,false);
   try{frame.contentWindow.focus()}catch(e){}
  };
  frame.onerror=()=>{
-  clearTimeout(wait);
+  responded=true;clearTimeout(wait);
   $('runStatus').textContent='Ichki yuklash xatosi';
-  $('playerHint').textContent='Ichki oyna xato berdi. Alohida ochish tugmasini bosing.';
-  const fallback=$('fpOpenExternal');
-  if(fallback){fallback.hidden=false;fallback.classList.add('primary');}
+  $('playerHint').textContent='Ichki oyna xato berdi. O‘yinni alohida oynada ochib ko‘ring.';
+  if(externalButton&&!isLocal){externalButton.hidden=false;externalButton.classList.add('primary')}
  };
  const area=$('gameArea');
  area.replaceChildren(frame);
  frame.src=target.href;
  enterGameFullscreen();
 }
-
 window.launchLocal=launchLocal;window.enterGameFullscreen=enterGameFullscreen;
 function launchInfo(item){return launchLocal(item);}
 function launchWasm(item){return launchLocal(item);}
