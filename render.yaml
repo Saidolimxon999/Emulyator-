@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fiveplay-social-city-saidolimxon
+    runtime: node
+    plan: free
+    rootDir: social-city
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://saidolimxon999.github.io

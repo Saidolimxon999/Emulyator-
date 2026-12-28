@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07111c">
+<title>FivePlay · Social City</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#07111c;color:#edf7ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111c}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:3;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.pill,.panel,button,input{border:1px solid #6bdcff55;background:#091725c9;color:#effaff;backdrop-filter:blur(18px);box-shadow:0 8px 30px #0007}
+.pill{padding:9px 13px;border-radius:999px;font-size:12px;pointer-events:auto}
+.actions{display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+button{border-radius:999px;padding:10px 13px;font-weight:650;font-size:12px;cursor:pointer}
+button:disabled{opacity:.5}
+.panel{position:fixed;z-index:4;border-radius:18px;padding:12px}
+#people{top:60px;left:12px;max-width:210px;font-size:12px}
+#chat{right:12px;bottom:12px;width:min(330px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px}
+#messages{height:128px;overflow:auto;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.chatrow{display:flex;gap:6px}input{min-width:0;width:100%;border-radius:12px;padding:11px}
+#chat button{white-space:nowrap}
+#media{position:fixed;z-index:5;right:12px;top:112px;width:min(260px,44vw);display:grid;grid-template-columns:1fr 1fr;gap:6px;pointer-events:none}
+.video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid #69dfff66;background:#091725;pointer-events:auto}
+#localPreview{display:none}
+#joystick{position:fixed;z-index:3;left:22px;bottom:28px;width:112px;height:112px;border:1px solid #79dfff66;border-radius:50%;background:#06132177;touch-action:none}
+#stick{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#83e6ff99;border:1px solid #d8f8ff}
+#hint{position:fixed;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;color:#d7f3ffb0;text-align:center;pointer-events:none}
+@media(max-width:640px){#people{top:60px;max-width:145px}#chat{bottom:10px;right:10px;width:min(290px,calc(100vw - 20px))}#messages{height:90px}#media{top:110px;width:42vw}#joystick{width:96px;height:96px;bottom:170px}#stick{left:27px;top:27px}#hint{bottom:158px;width:55%;left:72%}}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div class="hud">
+  <div class="pill">🏙️ FIVEPLAY · SOCIAL CITY <span id="status">Ulanmoqda…</span></div>
+  <div class="actions">
+    <button id="avBtn">🎙️ Ovoz + kamera</button>
+    <button id="micBtn" disabled>Mic: ON</button>
+    <button id="camBtn" disabled>Cam: ON</button>
+    <button id="fullBtn">⛶</button>
+  </div>
+</div>
+<div id="people" class="panel">Shahardagilar: 0/8</div>
+<div id="media"></div>
+<div id="chat" class="panel">
+  <div style="font-size:10px;color:#c6e8f6a8">Ommaviy xona: shaxsiy ma’lumotlarni yozmang.</div><div id="messages" aria-live="polite"></div>
+  <div class="chatrow"><input id="chatInput" maxlength="180" placeholder="Hammaga xabar yozing…" autocomplete="off"><button id="sendBtn">Yuborish</button></div>
+</div>
+<div id="joystick"><div id="stick"></div></div>
+<div id="hint">WASD / strelkalar yoki chapdagi joystick · kamera va mikrofon tugma bosilganda so‘raladi</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('world'),status=$('status'),people=$('people'),media=$('media'),messages=$('messages');
+let socket=null,myId=null,myName='Mehmon-'+Math.floor(100+Math.random()*900),localStream=null;
+const users=new Map(),peers=new Map(),keys=new Set();
+let localAvatar=null,moveX=0,moveZ=0,rot=0,lastMove=0;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9cc8d8);scene.fog=new THREE.Fog(0x9cc8d8,55,145);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,220);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:innerWidth>650,powerPreference:'low-power'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;
+scene.add(new THREE.HemisphereLight(0xd9f5ff,0x536b72,2));
+const sun=new THREE.DirectionalLight(0xffedcf,2.2);sun.position.set(-35,60,25);scene.add(sun);
+const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.88});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(210,210),mat(0x4b7774));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
+function block(x,z,w,d,h,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,h/2,z);scene.add(m);return m}
+function road(x,z,w,d){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(0x303d49));m.rotation.x=-Math.PI/2;m.position.set(x,.005,z);scene.add(m)}
+road(0,0,210,12);road(0,0,12,210);road(0,34,150,8);road(35,0,8,150);
+for(let i=-4;i<=4;i++){for(let j=-4;j<=4;j++){if(Math.abs(i)<2&&Math.abs(j)<2)continue;const x=i*22,z=j*22,h=8+((i*i+j*j)%5)*3;block(x,z,10,h/2,h,[0x344e65,0x405b70,0x536879,0x3a5668][(i+j+16)%4]);const roof=block(x,z,10.4,h/2+.3,.45,0x8bd3df);roof.position.y=h+.15;for(let wy=2;wy<h-1;wy+=2.2){const strip=new THREE.Mesh(new THREE.BoxGeometry(8,.35,.12),mat(0x9eddf0));strip.position.set(x,wy,z+h/4+.08);scene.add(strip)}}}
+const plaza=new THREE.Mesh(new THREE.CircleGeometry(13,32),mat(0xb3c6bc));plaza.rotation.x=-Math.PI/2;plaza.position.y=.02;scene.add(plaza);
+const fountain=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.8,.7,24),mat(0x718d99));fountain.position.set(0,.35,0);scene.add(fountain);
+const water=new THREE.Mesh(new THREE.CylinderGeometry(2.8,2.8,.12,24),new THREE.MeshStandardMaterial({color:0x48c7db,metalness:.25,roughness:.2}));water.position.set(0,.77,0);scene.add(water);
+function tree(x,z){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.25,.35,2,6),mat(0x73533b));trunk.position.set(x,1,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.45,1),mat(0x3c876e));crown.position.set(x,2.8,z);scene.add(crown)}
+for(let i=0;i<34;i++){const x=((i*17)%170)-85,z=((i*31)%170)-85;if(Math.abs(x)<16||Math.abs(z)<16)continue;tree(x,z)}
+function labelSprite(name){const c=document.createElement('canvas');c.width=256;c.height=64;const ctx=c.getContext('2d');ctx.fillStyle='rgba(3,13,23,.78)';ctx.roundRect(4,4,248,56,18);ctx.fill();ctx.font='bold 25px system-ui';ctx.fillStyle='#effaff';ctx.textAlign='center';ctx.fillText(name.slice(0,18),128,41);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.scale.set(3.4,.85,1);s.position.y=2.5;return s}
+function avatar(id,name,color){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.9,10),mat(color));body.position.y=1.05;g.add(body);const shoulders=new THREE.Mesh(new THREE.SphereGeometry(.43,10,8),mat(color));shoulders.position.y=1.48;g.add(shoulders);const hips=new THREE.Mesh(new THREE.SphereGeometry(.43,10,8),mat(color));hips.position.y=.62;g.add(hips);const head=new THREE.Mesh(new THREE.SphereGeometry(.32,12,10),mat(0xf0c7a7));head.position.y=1.95;g.add(head);g.add(labelSprite(name));scene.add(g);users.set(id,{group:g,name,x:0,z:0,rot:0});return g}
+localAvatar=avatar('local',myName,0x4ac9e6);camera.position.set(0,7,12);
+function updatePeople(){people.textContent='Shahardagilar: '+(users.size)+'/8 · '+[...users.values()].map(u=>u.name).join(', ')}
+function addPlayer(p){if(!p||!p.id||p.id===myId)return;if(users.has(p.id)){users.get(p.id).name=p.name;return}const g=avatar(p.id,p.name,0xa58cff);g.position.set(p.x||0,0,p.z||0);g.rotation.y=p.rot||0;const u=users.get(p.id);Object.assign(u,{x:p.x||0,z:p.z||0,rot:p.rot||0});updatePeople()}
+function removePlayer(id){const u=users.get(id);if(u){scene.remove(u.group);u.group.traverse(o=>{if(o.material){o.material.dispose()}if(o.geometry)o.geometry.dispose()});users.delete(id)}closePeer(id);updatePeople()}
+function line(text){const d=document.createElement('div');d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;while(messages.children.length>35)messages.firstChild.remove()}
+function send(data){if(socket&&socket.readyState===1)socket.send(JSON.stringify(data))}
+const wsUrl=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';
+function connect(){socket=new WebSocket(wsUrl);socket.onopen=()=>{status.textContent=' · onlayn';send({type:'hello',name:myName})};socket.onclose=()=>{status.textContent=' · uzildi';for(const id of [...peers.keys()])closePeer(id);for(const id of [...users.keys()])if(id!=='local')removePlayer(id);myId=null;setTimeout(connect,3000)};socket.onerror=()=>{status.textContent=' · ulanish xatosi'};socket.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+ if(m.type==='welcome'){myId=m.id;for(const p of m.players||[]){addPlayer(p);makePeer(p.id)}line('Shaharga xush kelibsiz. Boshqalar avtomatik ko‘rinadi.');updatePeople()}
+ if(m.type==='full'){status.textContent=' · xona to‘la';line(m.message)}
+ if(m.type==='joined'){addPlayer(m.player);makePeer(m.player.id);line(m.player.name+' shaharga kirdi.')}
+ if(m.type==='renamed'){const u=users.get(m.player.id);if(u)u.name=m.player.name;updatePeople()}
+ if(m.type==='moved'){const u=users.get(m.player.id);if(u){u.x=m.player.x;u.z=m.player.z;u.rot=m.player.rot}}
+ if(m.type==='left'){const u=users.get(m.id);if(u)line(u.name+' shahardan chiqdi.');removePlayer(m.id)}
+ if(m.type==='chat')line(m.name+': '+m.text)
+ if(m.type==='signal')handleSignal(m.from,m.signal)
+ }}
+connect();
+function closePeer(id){const p=peers.get(id);if(!p)return;try{p.pc.close()}catch{}if(p.video)p.video.remove();peers.delete(id)}
+function makePeer(id){
+ if(peers.has(id))return peers.get(id);
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
+ const entry={pc,video:null,polite:!!(myId&&myId.localeCompare(id)>0),makingOffer:false,ignoreOffer:false};
+ peers.set(id,entry);
+ if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+ pc.onicecandidate=e=>{if(e.candidate)send({type:'signal',to:id,signal:{candidate:e.candidate}})};
+ pc.ontrack=e=>{let v=entry.video;if(!v){v=document.createElement('video');v.className='video';v.autoplay=true;v.playsInline=true;v.controls=false;v.title='Shahardagi mehmon';media.appendChild(v);entry.video=v}if(e.streams&&e.streams[0]){v.srcObject=e.streams[0];if(!e.streams[0].getVideoTracks().length)v.style.display='none'}};
+ pc.onnegotiationneeded=async()=>{try{entry.makingOffer=true;await pc.setLocalDescription();send({type:'signal',to:id,signal:{description:pc.localDescription}})}catch(err){console.warn('WebRTC offer',err)}finally{entry.makingOffer=false}};
+ pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState))closePeer(id)};
+ return entry;
+}
+async function handleSignal(id,sig){
+ const entry=makePeer(id),pc=entry.pc;
+ try{
+  if(sig.description){
+   const collision=sig.description.type==='offer'&&(entry.makingOffer||pc.signalingState!=='stable');
+   entry.ignoreOffer=!entry.polite&&collision;
+   if(entry.ignoreOffer)return;
+   if(collision&&entry.polite)await pc.setLocalDescription({type:'rollback'});
+   await pc.setRemoteDescription(sig.description);
+   if(sig.description.type==='offer'){await pc.setLocalDescription();send({type:'signal',to:id,signal:{description:pc.localDescription}})}
+  }else if(sig.candidate){
+   try{await pc.addIceCandidate(sig.candidate)}catch(err){if(!entry.ignoreOffer)throw err}
+  }
+ }catch(err){console.warn('WebRTC signal',err)}
+}
+$('avBtn').onclick=async()=>{if(localStream){for(const [id,e] of peers){for(const sender of e.pc.getSenders())if(sender.track&&localStream.getTracks().includes(sender.track))e.pc.removeTrack(sender)}localStream.getTracks().forEach(t=>t.stop());localStream=null;const preview=$('localPreview');if(preview)preview.remove();$('avBtn').textContent='🎙️ Ovoz + kamera';$('micBtn').disabled=true;$('camBtn').disabled=true;const v=$('localPreview');if(v)v.remove();for(const [id,e] of peers){try{e.pc.getSenders().forEach(s=>{if(s.track)s.track.stop()})}catch{}}line('Mikrofon va kamera o‘chirildi.');return}
+ try{try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:{facingMode:'user',width:{ideal:480},height:{ideal:270},frameRate:{ideal:15,max:18}}})}catch(videoErr){localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});line('Kamera ruxsati olinmadi; hozircha faqat ovoz ishlaydi.')}const v=document.createElement('video');v.id='localPreview';v.className='video';v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=localStream;media.prepend(v);const hasVideo=localStream.getVideoTracks().length>0;v.style.display=hasVideo?'block':'none';$('avBtn').textContent=hasVideo?'⏹ Ovoz/kamerani o‘chirish':'⏹ Mikrofonni o‘chirish';$('micBtn').disabled=false;$('camBtn').disabled=!hasVideo;for(const [id,e] of peers){localStream.getTracks().forEach(t=>{if(!e.pc.getSenders().some(s=>s.track===t))e.pc.addTrack(t,localStream)})}line('Kamera va mikrofon yoqildi.');}
+ catch(err){line('Ruxsat berilmadi yoki qurilmada kamera/mikrofon topilmadi. Brauzer sozlamalarini tekshiring.');console.warn(err)}};
+$('micBtn').onclick=()=>{if(!localStream)return;const t=localStream.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$('micBtn').textContent='Mic: '+(t.enabled?'ON':'OFF')}};
+$('camBtn').onclick=()=>{if(!localStream)return;const t=localStream.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$('camBtn').textContent='Cam: '+(t.enabled?'ON':'OFF')}};
+function chat(){const value=$('chatInput').value.trim();if(value){send({type:'chat',text:value});$('chatInput').value=''}}$('sendBtn').onclick=chat;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')chat()});
+$('fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()};
+addEventListener('keydown',e=>{keys.add(e.key.toLowerCase())});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+const joy=$('joystick'),stick=$('stick');let joyActive=false,joyOrigin=null;
+joy.addEventListener('pointerdown',e=>{joyActive=true;joy.setPointerCapture(e.pointerId);const r=joy.getBoundingClientRect();joyOrigin={x:r.left+r.width/2,y:r.top+r.height/2};joyMove(e)});
+joy.addEventListener('pointermove',e=>{if(joyActive)joyMove(e)});joy.addEventListener('pointerup',()=>{joyActive=false;moveX=moveZ=0;stick.style.transform='translate(0,0)'});joy.addEventListener('pointercancel',()=>{joyActive=false;moveX=moveZ=0;stick.style.transform='translate(0,0)'});
+function joyMove(e){const dx=e.clientX-joyOrigin.x,dy=e.clientY-joyOrigin.y,len=Math.hypot(dx,dy),scale=Math.min(1,38/(len||1));const x=dx*scale,y=dy*scale;moveX=x/38;moveZ=y/38;stick.style.transform='translate('+x+'px,'+y+'px)'}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(.04,clock.getDelta());const forward=(keys.has('w')||keys.has('arrowup')?-1:0)+(keys.has('s')||keys.has('arrowdown')?1:0)+moveZ;const side=(keys.has('d')||keys.has('arrowright')?1:0)+(keys.has('a')||keys.has('arrowleft')?-1:0)+moveX;const len=Math.hypot(side,forward);if(len>.05){const dx=side/Math.max(1,len),dz=forward/Math.max(1,len);localAvatar.position.x=Math.max(-90,Math.min(90,localAvatar.position.x+dx*dt*9));localAvatar.position.z=Math.max(-90,Math.min(90,localAvatar.position.z+dz*dt*9));rot=Math.atan2(dx,dz);localAvatar.rotation.y=rot}
+ const target=new THREE.Vector3(localAvatar.position.x,4.8,localAvatar.position.z+8);camera.position.lerp(target,.12);camera.lookAt(localAvatar.position.x,1.2,localAvatar.position.z);
+ for(const u of users.values()){if(u.group&&u.group!==localAvatar){u.group.position.x+=(u.x-u.group.position.x)*.25;u.group.position.z+=(u.z-u.group.position.z)*.25;u.group.rotation.y=u.rot||0}}
+ const now=performance.now();if(now-lastMove>120&&(Math.abs(localAvatar.position.x-lastNetX)+Math.abs(localAvatar.position.z-lastNetZ)>.08||now-lastMove>1500)){lastMove=now;lastNetX=localAvatar.position.x;lastNetZ=localAvatar.position.z;send({type:'move',x:lastNetX,z:lastNetZ,rot})}
+ renderer.render(scene,camera)}
+const clock=new THREE.Clock();animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5))});
+})();
+</script>
+</body>
+</html>

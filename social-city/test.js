@@ -1,0 +1,12 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const html = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+const libraryTag = html.indexOf('three.min.js');
+const start = html.indexOf('<script>', libraryTag);
+const end = html.indexOf('</script>', start);
+if (start < 0 || end < 0) throw new Error('Could not locate the inline client script');
+const clientSource = html.slice(start + '<script>'.length, end);
+new vm.Script(clientSource, { filename: 'social-city-client.js' });
+new vm.Script(fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8'), { filename: 'social-city-server.js' });
+console.log('Social City client and server JavaScript syntax: OK');
