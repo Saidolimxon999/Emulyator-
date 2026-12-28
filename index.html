@@ -1101,24 +1101,6 @@ const premiumGames=[
 {id:'fp-city-architect',cover:'pg-3d-city',name:'CITY ARCHITECT',platform:'3D City Builder · WebGL',group:'Simulation',emoji:'🏙️',c1:'#426b80',c2:'#172b40',size:'Yo‘llar · transport · shahar boshqaruvi',path:'https://cityarc.se/'},
 {id:'fp-system-city',cover:'pg-3d-city',name:'SYSTEM CITY',platform:'3D City Builder · WebGL',group:'Simulation',emoji:'🌆',c1:'#426b80',c2:'#172b40',size:'Yo‘llar · zonalar · resurs boshqaruvi',path:'https://mattthebot.github.io/System-City/'},
 
-/* PlayMax ichiga ko‘chirilgan GitHub o‘yinlari — lokal fayllar */
-{id:'local-island',cover:'pg-island',name:'ISLAND',platform:'3D · Exploration · Local',group:'3D',emoji:'🏝️',c1:'#247b86',c2:'#15264b',size:'GitHub’dan PlayMax ichiga ko‘chirilgan · WebGL',path:'games/island/index.html'},
-{id:'local-elderglen',cover:'pg-island',name:'ELDERGLEN',platform:'3D · Adventure · Local',group:'3D',emoji:'🌲',c1:'#286b58',c2:'#152b36',size:'GitHub’dan PlayMax ichiga ko‘chirilgan · 3D',path:'games/elderglen/index.html'},
-{id:'local-tinyworld',cover:'pg-3d-city',name:'TINYWORLD',platform:'3D · Sandbox · Local',group:'3D',emoji:'🌎',c1:'#367c9a',c2:'#172b40',size:'GitHub’dan PlayMax ichiga ko‘chirilgan · 3D',path:'games/tinyworld/index.html'},
-{id:'local-gta-world',cover:'pg-ocean',name:'CITY LEGENDS',platform:'3D · Open World · Local',group:'3D',emoji:'🚘',c1:'#087b8c',c2:'#102b49',size:'PlayMax ichida · sensorli boshqaruv',path:'games/gta-world/index.html'},
-{id:'local-voxel-craft',cover:'pg-island',name:'VOXEL CRAFT',platform:'3D · Voxel Sandbox · Local',group:'3D',emoji:'🧱',c1:'#528b58',c2:'#1b3445',size:'PlayMax ichida · sensorli boshqaruv',path:'games/minecraft/index.html'},
-{id:'local-neon-drift',cover:'pg-night-run',name:'NEON DRIFT',platform:'3D · Racing · Local',group:'3D',emoji:'🏎️',c1:'#26385f',c2:'#17172e',size:'PlayMax ichida · sensorli boshqaruv',path:'games/neon-drift/index.html'},
-{id:'local-breakout',cover:'pg-night-run',name:'BREAKOUT',platform:'Arcade · Local',group:'Arcade',emoji:'🧱',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/breakout/index.html'},
-{id:'local-maze-runner',cover:'pg-night-run',name:'MAZE RUNNER',platform:'Arcade · Local',group:'Arcade',emoji:'🧩',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/maze-runner/index.html'},
-{id:'local-memory-match',cover:'pg-night-run',name:'MEMORY MATCH',platform:'Puzzle · Local',group:'Arcade',emoji:'🧠',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/memory-match/index.html'},
-{id:'local-number-merge',cover:'pg-night-run',name:'NUMBER MERGE',platform:'Puzzle · Local',group:'Arcade',emoji:'🔢',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/number-merge/index.html'},
-{id:'local-pong',cover:'pg-night-run',name:'PONG',platform:'Arcade · Local',group:'Arcade',emoji:'🏓',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/pong/index.html'},
-{id:'local-rhythm-tiles',cover:'pg-night-run',name:'RHYTHM TILES',platform:'Music Puzzle · Local',group:'Arcade',emoji:'🎵',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/rhythm-tiles/index.html'},
-{id:'local-simon-says',cover:'pg-night-run',name:'SIMON SAYS',platform:'Memory · Local',group:'Arcade',emoji:'🎨',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/simon-says/index.html'},
-{id:'local-snake',cover:'pg-night-run',name:'SNAKE',platform:'Arcade · Local',group:'Arcade',emoji:'🐍',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/snake/index.html'},
-{id:'local-stack-tower',cover:'pg-night-run',name:'STACK TOWER',platform:'Arcade · Local',group:'Arcade',emoji:'🏗️',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/stack-tower/index.html'},
-{id:'local-tic-tac-toe',cover:'pg-night-run',name:'TIC TAC TOE',platform:'Board · Local',group:'Arcade',emoji:'❎',c1:'#3476a4',c2:'#171d3b',size:'PlayMax ichida',path:'games/tic-tac-toe/index.html'},
-
 ];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function go(id){const target=document.getElementById(id);if(!target||!target.classList.contains('page')){toast('Bo‘lim topilmadi: '+id);return false}if(id!=='player'){const frame=$('gameArea')?.querySelector('iframe');if(frame){try{frame.src='about:blank'}catch(e){}frame.remove()}if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}const area=$('gameArea');if(area)area.classList.remove('game-immersive');document.body.classList.remove('fp-game-immersive')}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);return true}
@@ -1240,27 +1222,29 @@ function launchLocal(item){
  try{target=new URL(item.path,location.href)}catch(e){toast('O‘yin manzili noto‘g‘ri');return}
  if(!['http:','https:','blob:'].includes(target.protocol)){toast('Bu manzil turi qo‘llab-quvvatlanmaydi');return}
  currentRom=item;
- // Barcha o‘yinlar avval PlayMax ichidagi iframe oynasida ishga tushadi.
- // Faqat manba sayt iframe'ni bloklasa, foydalanuvchi alohida ochishni tanlaydi.
+ // Aniq tashqi deb belgilangan o‘yinlar iframe ichida majburan ochilmaydi.
+ // Mahalliy PlayMax o‘yinlari esa doimo ichki o‘yin oynasida qoladi.
  const isLocal=target.origin===location.origin;
+ const mustOpenExternal=!isLocal&&item.external===true;
+ if(mustOpenExternal){
+  $('playingTitle').textContent=item.name||'O‘yin';
+  $('runStatus').textContent='Rasmiy o‘yin sahifasi ochilmoqda...';
+  $('playerHint').textContent='Bu o‘yin alohida sahifada ishlaydi. PlayMax’ga qaytish uchun brauzerning Orqaga tugmasidan foydalaning.';
+  location.assign(target.href);
+  return;
+ }
  if(!go('player'))return;
  $('playingTitle').textContent=item.name||'O‘yin';
  const externalButton=$('fpOpenExternal');
  if(externalButton){
-  externalButton.hidden=isLocal;
+  externalButton.hidden=!(!isLocal);
   externalButton.textContent='↗ Alohida ochish';
   externalButton.classList.remove('primary');
   externalButton.style.boxShadow='';
   externalButton.onclick=()=>{
-   const opened=window.open(target.href,'_blank');
-   if(opened){
-    try{opened.opener=null}catch(e){}
-    $('runStatus').textContent='O‘yin yangi oynada ochildi';
-    $('playerHint').textContent='O‘yin tashqi manbada ochildi. PlayMax oynasi ham ochiq qoladi.';
-   }else{
-    $('runStatus').textContent='Brauzer yangi oynani blokladi';
-    $('playerHint').textContent='Brauzer sozlamalarida ushbu sayt uchun yangi oynalarga ruxsat bering.';
-   }
+   $('runStatus').textContent='O‘yin alohida sahifada ochilmoqda...';
+   $('playerHint').textContent='PlayMax’ga qaytish uchun brauzerning Orqaga tugmasini bosing.';
+   location.assign(target.href);
   };
  }
  $('coreLabel').textContent=isLocal?'PlayMax · Mahalliy o‘yin':'PlayMax · Ichki brauzer';
