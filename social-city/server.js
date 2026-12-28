@@ -18,8 +18,9 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify({ ok: true, room: ROOM, players: clients.size }));
   }
   const file = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-  const full = path.join(__dirname, 'public', file);
-  if (!full.startsWith(path.join(__dirname, 'public'))) {
+  const publicRoot = path.resolve(__dirname, 'public');
+  const full = path.resolve(publicRoot, file);
+  if (full !== publicRoot && !full.startsWith(publicRoot + path.sep)) {
     res.writeHead(403); return res.end('Forbidden');
   }
   fs.readFile(full, (err, data) => {
