@@ -1,0 +1,30 @@
+name: Social City checks
+on:
+  pull_request:
+    paths:
+      - 'social-city/**'
+      - 'render.yaml'
+      - 'index.html'
+  push:
+    branches: [main]
+    paths:
+      - 'social-city/**'
+      - 'render.yaml'
+      - 'index.html'
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install server dependency
+        working-directory: social-city
+        run: npm install
+      - name: Check JavaScript syntax
+        working-directory: social-city
+        run: npm test
+      - name: Verify Render health endpoint code
+        working-directory: social-city
+        run: node --check server.js
