@@ -1931,7 +1931,7 @@ window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWo
  const filters=document.getElementById('pcFilters');
  if(filters)filters.addEventListener('click',e=>{const b=e.target.closest('[data-pc-filter]');if(!b)return;filter=b.dataset.pcFilter;filters.querySelectorAll('[data-pc-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
  document.addEventListener('click',e=>{const card=e.target.closest('[data-pc-rom]');if(!card)return;const item=pcGames.find(g=>g.id===card.dataset.pcRom);if(!item)return;e.preventDefault();e.stopImmediatePropagation();if(typeof launchLocal==='function')launchLocal(item)},true);
- const open=document.getElementById('fpOpenExternal');if(open)open.addEventListener('click',()=>{if(window.currentRom&&window.currentRom.path)window.open(window.currentRom.path,'_blank','noopener,noreferrer');else if(typeof currentRom!=='undefined'&&currentRom?.path)window.open(currentRom.path,'_blank','noopener,noreferrer')});
+ // Legacy popup handler removed: launchLocal owns the single, same-tab navigation action.
  render();
  window.fivePlayPcGameCount=pcGames.length;
 })();
