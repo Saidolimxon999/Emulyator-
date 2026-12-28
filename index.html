@@ -1138,6 +1138,10 @@ const builtins=[];
 const wasmGames=[];
 
 const premiumGames=[
+/* Added in requested order: 1 Flyff Universe, 2 Hordes.io, 3 World of ClaudeCraft */
+{id:'fp-flyff-universe',cover:'pg-3d-city',name:'FLYFF UNIVERSE · 3D MMORPG',platform:'3D · Cross-platform MMORPG · Telefon / PC',group:'Browser',emoji:'🪽',c1:'#397c9b',c2:'#17263d',size:'Brauzerda ishlaydigan 3D MMORPG · mobil va kompyuter · ko‘p o‘yinchi',path:'https://universe.flyff.com/',external:true},
+{id:'fp-hordesio',cover:'pg-3d-city',name:'HORDES.IO · 3D MMO',platform:'3D · Open-world MMORPG · Multiplayer',group:'Browser',emoji:'⚔️',c1:'#4d6c92',c2:'#1a2338',size:'Umumiy 3D dunyo · guruhlar va klanlar · brauzer multiplayer',path:'https://hordes.io/',external:true},
+{id:'fp-world-claudecraft',cover:'pg-3d-city',name:'WORLD OF CLAUDECRAFT · MMO',platform:'3D · Browser MMORPG · Online world',group:'Browser',emoji:'🏰',c1:'#6d8054',c2:'#28351f',size:'Umumiy onlayn dunyo · do‘stlar bilan topshiriqlar va zindonlar',path:'https://worldofclaudecraft.com/',external:true},
 /* Peaceful 3D city exploration / social simulation */
 {id:'fp-lifesim-san-francisco',cover:'pg-3d-city',name:'LIFESIM · SAN FRANCISCO',platform:'3D · Real-world City · Social Simulation · Browser',group:'Browser',emoji:'🌉',c1:'#397c9b',c2:'#17263d',size:'Haqiqiy joylar xaritasi · personaj yaratish · shaharni kashf qilish',path:'https://play.lifesim.com/',external:true},
 /* FivePlay Social City — original low-poly public city with realtime avatars, chat and optional WebRTC voice/video */
@@ -1356,7 +1360,7 @@ function launchLocal(item){
  try{target=new URL(item.path,location.href)}catch(e){toast('O‘yin manzili noto‘g‘ri');return}
  if(!['http:','https:','blob:'].includes(target.protocol)){toast('Bu manzil turi qo‘llab-quvvatlanmaydi');return}
  // These hosted social worlds reject iframe embedding on some browsers. Open them directly instead.
- if(['fp-mollyverse','fp-social-city','fp-relm-social','fp-tommie-chat'].includes(item.id)){
+ if(['fp-flyff-universe','fp-hordesio','fp-world-claudecraft','fp-mollyverse','fp-social-city','fp-relm-social','fp-tommie-chat'].includes(item.id)){
   toast('O‘yin alohida sahifada ochilmoqda...');
   location.assign(target.href);
   return;
