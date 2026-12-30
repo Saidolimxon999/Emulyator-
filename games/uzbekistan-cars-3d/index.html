@@ -7,91 +7,112 @@ const host=document.querySelector('#stage'),scene=new THREE.Scene(),camera=new T
 function car(d){
  if(group)scene.remove(group);group=new THREE.Group();scene.add(group);
  const brand=d[0],name=d[1],kind=d[2],id=name.toLowerCase();
- const bodyMat=new THREE.MeshPhysicalMaterial({color:0xb9c2cb,metalness:.28,roughness:.34,clearcoat:.7});
- const glass=new THREE.MeshPhysicalMaterial({color:0x172b3d,metalness:.25,roughness:.16,transparent:true,opacity:.88});
+ const bodyMat=new THREE.MeshPhysicalMaterial({color:0xb9c2cb,metalness:.28,roughness:.34,clearcoat:.8,clearcoatRoughness:.2});
+ const glass=new THREE.MeshPhysicalMaterial({color:0x142536,metalness:.18,roughness:.13,transparent:true,opacity:.92});
  const rubber=new THREE.MeshStandardMaterial({color:0x101318,roughness:.82});
  const alloy=new THREE.MeshStandardMaterial({color:0x87939d,metalness:.82,roughness:.23});
- const lamp=new THREE.MeshStandardMaterial({color:0xeaf8ff,emissive:0x8bcfff,emissiveIntensity:1.25});
+ const lamp=new THREE.MeshStandardMaterial({color:0xeaf8ff,emissive:0x8bcfff,emissiveIntensity:1.1});
  const tail=new THREE.MeshStandardMaterial({color:0x8d111b,emissive:0x400009,emissiveIntensity:.6});
- const suv=kind==='SUV'||kind==='Van',sport=kind==='Supercar'||kind==='Coupe';
- let L=3.85,W=1.72,wheelX=1.25,roofY=1.72,cabinL=2.25;
- if(suv){L=4.12;W=1.86;wheelX=1.34;roofY=1.96;cabinL=2.62}
- if(kind==='Van'){L=3.55;W=1.68;wheelX=1.18;roofY=2.08;cabinL=2.72}
- if(sport){L=4.22;W=1.86;wheelX=1.42;roofY=1.34;cabinL=1.92}
- if(/Damas/i.test(id)){L=3.4;W=1.62;roofY=2.04;cabinL=2.7}
- if(/G63|GLS|X5|Urus|Q8|RX|Sport|Tiguan|Tracker|Captiva|Song/i.test(id)){roofY+=.1;W+=.04}
- if(/Huracan|Mustang|M4|Seal|Han/i.test(id)){roofY-=.1;cabinL-=.12}
- if(/Matiz|Spark/i.test(id)){L-=.48;W-=.1;wheelX-=.15;cabinL-=.12}
- if(/Malibu|Camry|S-Class|M5|Sonata|K5|Cobalt|Gentra|Nexia|Onix|Chazor/i.test(id)){L+=.12;cabinL+=.08}
- // Rounded lower body: smoothly changing cross-sections instead of a rectangular extrusion.
- const stations=[[-.5,.78,.74],[-.44,.94,.91],[-.30,1,.99],[0,1,1],[.30,1,.97],[.43,.94,.88],[.5,.78,.70]];
- const verts=[],inds=[],n=20;
- for(let i=0;i<stations.length;i++){
-  const [p,w,h]=stations[i],x=p*L;
-  for(let j=0;j<=n;j++){
-   const t=j/n*Math.PI*2;
-   const y=.46+(h*.53)*(.5+.5*Math.sin(t));
-   const z=Math.cos(t)*(W*.5*w);
+ const suv=kind==='SUV',van=kind==='Van',sport=kind==='Supercar'||kind==='Coupe';
+ let L=4.25,W=1.78,roof=1.67,wheelX=1.34,frontAxle=-1.32,rearAxle=1.32;
+ if(suv){L=4.48;W=1.92;roof=1.88;wheelX=1.43;frontAxle=-1.43;rearAxle=1.43}
+ if(van){L=3.72;W=1.70;roof=2.02;wheelX=1.18;frontAxle=-1.18;rearAxle=1.18}
+ if(sport){L=4.42;W=1.88;roof=1.32;wheelX=1.42;frontAxle=-1.42;rearAxle=1.42}
+ // Recognizable proportions by individual model family, not one shared box.
+ let hood=.95, cabinStart=-.92, cabinEnd=.92, trunk=.88, nose=.55, tailHeight=.83;
+ if(/damas/i.test(id)){L=3.48;W=1.64;roof=2.03;hood=.40;cabinStart=-1.42;cabinEnd=1.28;trunk=.30;nose=.32;tailHeight=1.65}
+ if(/matiz/i.test(id)){L=3.48;W=1.58;roof=1.63;hood=.58;cabinStart=-.98;cabinEnd=.96;trunk=.42;nose=.43}
+ if(/spark/i.test(id)){L=3.62;W=1.62;roof=1.60;hood=.70;cabinStart=-1.02;cabinEnd=.92;trunk=.52}
+ if(/cobalt|gentra|nexia|onix|chazor/i.test(id)){L=4.38;W=1.76;roof=1.62;hood=1.05;cabinStart=-.86;cabinEnd=.92;trunk=1.02}
+ if(/malibu|camry|sonata|k5|s-class|m5/i.test(id)){L=4.78;W=1.84;roof=1.58;hood=1.16;cabinStart=-.90;cabinEnd=.88;trunk=1.12}
+ if(/g63|gls/i.test(id)){L=4.62;W=1.98;roof=1.94;hood=1.08;cabinStart=-.95;cabinEnd=1.02;trunk=.88}
+ if(/song plus|captiva|tracker|x5|q8|rx|tiguan|range rover|sport/i.test(id)){L=4.55;W=1.94;roof=1.86;hood=1.02;cabinStart=-1.02;cabinEnd=.94;trunk=.92}
+ if(/urus/i.test(id)){L=4.55;W=1.96;roof=1.68;hood=1.18;cabinStart=-.90;cabinEnd=.84;trunk=1.02}
+ if(/huracan/i.test(id)){L=4.48;W=1.94;roof=1.28;hood=1.40;cabinStart=-.60;cabinEnd=.72;trunk=1.15}
+ if(/mustang/i.test(id)){L=4.62;W=1.90;roof=1.43;hood=1.36;cabinStart=-.66;cabinEnd=.74;trunk=1.18}
+ if(/m4/i.test(id)){L=4.55;W=1.90;roof=1.42;hood=1.18;cabinStart=-.74;cabinEnd=.78;trunk=1.10}
+ if(/seal|han|model s/i.test(id)){L=4.75;W=1.88;roof=1.48;hood=1.12;cabinStart=-.84;cabinEnd=.84;trunk=1.10}
+ const front=-L/2,rear=L/2;
+ // Sculpted lower body: shoulder, rounded beltline and tucked-in lower sill.
+ const profile=[
+  [front,.74,.78],[front+.12,.94,.91],[front+.34,1.00,.98],
+  [-L*.20,1.04,1.00],[0,1.055,.99],[L*.22,1.02,.97],
+  [rear-.34,.98,.93],[rear-.12,.90,.86],[rear,.72,.74]
+ ];
+ const verts=[],inds=[],rings=24;
+ for(let i=0;i<profile.length;i++){
+  const [x,w,top]=profile[i];
+  for(let j=0;j<=rings;j++){
+   const a=j/rings*Math.PI*2, c=Math.cos(a), sn=Math.sin(a);
+   const z=c*(W*.5*w);
+   const y=.48+(top-.48)*Math.pow(Math.max(0,sn),.72);
    verts.push(x,y,z);
   }
  }
- for(let i=0;i<stations.length-1;i++)for(let j=0;j<n;j++){
-  const q=i*(n+1)+j,r=q+n+1;
-  inds.push(q,r,q+1,q+1,r,r+1);
+ for(let i=0;i<profile.length-1;i++)for(let j=0;j<rings;j++){
+  const a=i*(rings+1)+j,b=a+rings+1;inds.push(a,b,a+1,a+1,b,b+1);
  }
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(inds);geo.computeVertexNormals();
- const shell=new THREE.Mesh(geo,bodyMat);group.add(shell);
- // Curved cabin with sloping windscreen and rear glass.
- // Model-specific cabin placement and proportions (front is negative X).
- let cabinCenter=0, frontSlope=.30, rearSlope=.30, roofPeak=roofY, cabinWidth=.43;
- if(kind==='Sedan'){cabinCenter=.04;frontSlope=.38;rearSlope=.34;cabinWidth=.425}
- if(kind==='SUV'){cabinCenter=.02;frontSlope=.34;rearSlope=.31;cabinWidth=.455}
- if(kind==='Van'){cabinCenter=.12;frontSlope=.18;rearSlope=.20;cabinWidth=.46}
- if(kind==='Supercar'){cabinCenter=.10;frontSlope=.43;rearSlope=.39;cabinWidth=.405;roofPeak-=.04}
- if(/Damas/i.test(id)){cabinCenter=.18;frontSlope=.13;rearSlope=.16;cabinWidth=.46}
- if(/Matiz|Spark/i.test(id)){cabinCenter=.06;frontSlope=.23;rearSlope=.24;cabinWidth=.44}
- if(/G63|GLS|X5|Urus|Q8|RX|Sport|Tiguan|Tracker|Captiva|Song/i.test(id)){cabinCenter=.00;frontSlope=.29;rearSlope=.27;cabinWidth=.455}
- if(/Huracan|Mustang|M4/i.test(id)){cabinCenter=.10;frontSlope=.43;rearSlope=.40;cabinWidth=.40}
- const cabFront=cabinCenter-cabinL*.5, cabRear=cabinCenter+cabinL*.5;
- const cabStations=[[cabFront,.70,1.02],[cabFront+frontSlope,.94,roofPeak-.12],[cabinCenter-.12,1,roofPeak],[cabinCenter+.12,1,roofPeak],[cabRear-rearSlope,.92,roofPeak-.10],[cabRear,.68,1.02]];
- const cv=[],ci=[],cn=16;
- for(let i=0;i<cabStations.length;i++){
-  const [p,w,h]=cabStations[i];
-  for(let j=0;j<=cn;j++){
-   const t=j/cn*Math.PI*2;
-   cv.push(p*L,.99+(h-.99)*(.5+.5*Math.sin(t)),Math.cos(t)*(W*cabinWidth*w));
-  }
+ const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));bg.setIndex(inds);bg.computeVertexNormals();
+ group.add(new THREE.Mesh(bg,bodyMat));
+ // Roof/cabin is built from a separate side silhouette; each family has a different rake and roof length.
+ const roofFront=cabinStart,roofRear=cabinEnd;
+ const roofTop=roof;
+ const cabinSide=[
+  [roofFront,.99],[roofFront+.20,roofTop-.10],
+  [roofFront+.42,roofTop],[roofRear-.42,roofTop],
+  [roofRear-.16,roofTop-.09],[roofRear,1.00]
+ ];
+ const shape=new THREE.Shape();shape.moveTo(cabinSide[0][0],cabinSide[0][1]);
+ for(const p of cabinSide.slice(1))shape.lineTo(p[0],p[1]);
+ shape.lineTo(roofRear-.05,1.00);shape.lineTo(roofFront+.05,1.00);shape.closePath();
+ const cabGeo=new THREE.ExtrudeGeometry(shape,{depth:W*.78,bevelEnabled:true,bevelSegments:5,steps:1, bevelSize:.055,bevelThickness:.055});
+ cabGeo.translate(0,0,-W*.39);
+ group.add(new THREE.Mesh(cabGeo,bodyMat));
+ // Side glazing split into front, rear and quarter windows with tapered pillars.
+ function windowPanel(points,z){
+  const sh=new THREE.Shape();sh.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))sh.lineTo(p[0],p[1]);sh.closePath();
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),glass);m.position.z=z;group.add(m);
  }
- for(let i=0;i<cabStations.length-1;i++)for(let j=0;j<cn;j++){
-  const q=i*(cn+1)+j,r=q+cn+1;ci.push(q,r,q+1,q+1,r,r+1);
+ const zSide=W*.395;
+ const winFront=[[roofFront+.12,1.10],[roofFront+.31,roofTop-.17],[0,roofTop-.17],[.02,1.10]];
+ const winRear=[[.10,1.10],[.10,roofTop-.17],[roofRear-.30,roofTop-.17],[roofRear-.12,1.10]];
+ windowPanel(winFront,zSide+.008);windowPanel(winRear,zSide+.008);
+ windowPanel(winFront,-zSide-.008);windowPanel(winRear,-zSide-.008);
+ // Windscreen and rear glass are slanted surfaces, not flat front stickers.
+ function glassQuad(points){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();group.add(new THREE.Mesh(g,glass));}
+ glassQuad([[roofFront+.03,1.08,-W*.36],[roofFront+.29,roofTop-.12,-W*.34],[roofFront+.29,roofTop-.12,W*.34],[roofFront+.03,1.08,W*.36]]);
+ glassQuad([[roofRear-.03,1.08,-W*.36],[roofRear-.29,roofTop-.12,-W*.34],[roofRear-.29,roofTop-.12,W*.34],[roofRear-.03,1.08,W*.36]]);
+ // Wheels, wheel arches, detailed multi-spoke rims.
+ for(const x of[frontAxle,rearAxle])for(const z of[-W*.49,W*.49]){
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.20,40),rubber);tire.rotation.z=Math.PI/2;tire.position.set(x,.48,z);group.add(tire);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.212,32),alloy);rim.rotation.z=Math.PI/2;rim.position.copy(tire.position);group.add(rim);
+  for(let k=0;k<8;k++){const spoke=new THREE.Mesh(new THREE.BoxGeometry(.025,.20,.035),alloy);spoke.position.set(x,.48+Math.sin(k*Math.PI/4)*.11,z+(z>0?.115:-.115));spoke.rotation.x=k*Math.PI/4;group.add(spoke)}
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.22,20),rubber);hub.rotation.z=Math.PI/2;hub.position.copy(tire.position);group.add(hub);
  }
- const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(cv,3));cg.setIndex(ci);cg.computeVertexNormals();
- const cabin=new THREE.Mesh(cg,bodyMat);group.add(cabin);
- // Side windows: tapered dark panels on both sides, following the cabin silhouette.
- function panel(points,z){const sh=new THREE.Shape();sh.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))sh.lineTo(p[0],p[1]);sh.closePath();const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),glass);m.position.z=z;group.add(m)}
- const side=W*cabinWidth*.985;
- const sidePts=[[cabFront+.10,1.08],[cabFront+frontSlope+.04,roofPeak-.13],[cabRear-rearSlope-.04,roofPeak-.13],[cabRear-.10,1.08]];
- panel(sidePts,side+.006);panel(sidePts,-side-.006);
- function box(w,h,l,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);o.position.set(x,y,z);group.add(o);return o}
- // Rounded wheel arches, tyres and inset alloy hubs.
- for(const x of[-wheelX,wheelX])for(const z of[-W*.47,W*.47]){
-  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.19,32),rubber);tire.rotation.z=Math.PI/2;tire.position.set(x,.47,z);group.add(tire);
-  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.205,28),alloy);rim.rotation.z=Math.PI/2;rim.position.copy(tire.position);group.add(rim);
-  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.215,16),rubber);hub.rotation.z=Math.PI/2;hub.position.copy(tire.position);group.add(hub);
+ function part(w,h,l,mat,x,y,z,bevel=.025){
+  const g=new THREE.BoxGeometry(w,h,l);const mesh=new THREE.Mesh(g,mat);mesh.position.set(x,y,z);group.add(mesh);return mesh;
  }
- // Front/rear bumpers, curved light bars, grille and mirrors.
- box(.11,.16,W*.88,rubber,-L*.49,.59,0);box(.11,.16,W*.88,rubber,L*.49,.59,0);
- box(.025,.18,W*.34,alloy,-L*.505,.7,0);
- for(const z of[-W*.34,W*.34]){
-  box(.04,.09,.25,lamp,-L*.49,.79,z);box(.035,.08,.22,tail,L*.49,.79,z);
-  box(.17,.07,.13,bodyMat,-.03,1.12,z*1.13);
-  box(.32,.025,.018,rubber,-.02,1.0,z*1.01);
+ // Distinct front fascia, grille, lamps, rear light shape and mirrors.
+ part(.13,.18,W*.91,rubber,front+.035,.62,0);
+ part(.13,.17,W*.91,rubber,rear-.035,.62,0);
+ part(.035,.13,W*.38,alloy,front-.025,.77,0);
+ for(const z of[-W*.35,W*.35]){
+  part(.045,.10,.28,lamp,front+.11,.82,z);
+  part(.045,.12,.25,tail,rear-.10,.82,z);
+  part(.18,.07,.15,bodyMat,roofFront+.08,1.12,z*1.13);
+  part(.14,.025,.025,rubber,roofFront+.05,1.02,z*1.15);
+  part(.18,.12,.07,bodyMat,roofFront+.34,1.08,z*1.03);
+  part(.12,.035,.03,alloy,roofFront+.34,1.13,z*1.08);
  }
- // Door handles and side sill trim.
- for(const z of[-W*.505,W*.505]){for(const x of[-.18,.35])box(.12,.025,.018,alloy,x*L,.96,z);box(2.35,.065,.06,rubber,0,.48,z)}
- if(sport||/M5|M4|Mustang/i.test(id)){box(.12,.055,W*.68,rubber,L*.39,1.0,0);box(.06,.13,.07,rubber,L*.35,.94,-W*.27);box(.06,.13,.07,rubber,L*.35,.94,W*.27)}
+ // Model-length door seams and side sill.
+ for(const z of[-W*.505,W*.505]){
+  for(const x of[-.22,.30])part(.018,.42,.012,rubber,x,.80,z);
+  part(.13,.025,.02,alloy,-.10,.98,z);
+  part(2.15,.055,.045,rubber,0,.49,z);
+ }
+ if(sport){part(.10,.07,W*.65,rubber,rear-.18,1.03,0);part(.06,.12,.07,rubber,rear-.35,.96,-W*.28);part(.06,.12,.07,rubber,rear-.35,.96,W*.28)}
  document.querySelector('#name').textContent=brand+' '+name;
- document.querySelector('#type').textContent=kind+' · modelga mos kabina, tom va oynalar';
+ document.querySelector('#type').textContent=kind+' · alohida kuzov proporsiyasi va kabina shakli';
 }
 data.forEach((d,i)=>{const b=document.createElement('button');b.className='car'+(!i?' active':'');b.innerHTML='<b>'+d[1]+'</b><small>'+d[0]+'</small>';b.onclick=()=>{document.querySelectorAll('.car').forEach(x=>x.classList.remove('active'));b.classList.add('active');car(d)};document.querySelector('#cars').appendChild(b)});car(data[0]);function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}addEventListener('resize',resize);resize();document.querySelector('#spin').onclick=e=>{auto=!auto;e.target.classList.toggle('active',auto);e.target.textContent=auto?'Ⅱ Aylantirishni to‘xtat':'⟳ Avto aylantirish'};document.querySelector('#reset').onclick=()=>{camera.position.set(6,4,8);controls.target.set(0,1,0)};(function loop(){requestAnimationFrame(loop);if(auto&&group)group.rotation.y+=.006;controls.update();renderer.render(scene,camera)})();
 </script></body></html>
