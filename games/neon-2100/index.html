@@ -452,8 +452,8 @@ html,body{width:100%;height:100%;overscroll-behavior:none}
 }
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import { GLTFLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 window.addEventListener('error',e=>{const l=document.getElementById('loading');if(l){l.style.display='flex';l.innerHTML='<div><b>NEON CITY</b><br>JavaScript xatosi:<br><small>'+String(e.message||e.error||'Unknown error')+'</small></div>'}});
 window.addEventListener('unhandledrejection',e=>{const l=document.getElementById('loading');if(l){l.style.display='flex';l.innerHTML='<div><b>NEON CITY</b><br>Modellar yuklanmadi:<br><small>'+String(e.reason?.message||e.reason||'Network/module error')+'<br>Live Server va internetni tekshiring.</small></div>'}});
 
@@ -469,7 +469,7 @@ const ambient=new THREE.AmbientLight(0x6b4dff,.35);scene.add(ambient);
 const moon=new THREE.DirectionalLight(0x9bbcff,1.0);moon.position.set(-40,100,50);scene.add(moon);
 const loader=new GLTFLoader(), cache={};
 const EMBEDDED_ASSETS=Object.fromEntries(Object.entries(JSON.parse(document.getElementById('embedded-assets').textContent)).map(([k,v])=>[k,'data:model/gltf-binary;base64,'+v.join('')]));
-async function model(path){if(cache[path])return cache[path];let gltf=await loader.loadAsync(EMBEDDED_ASSETS[path]);let s=gltf.scene;s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false; if(o.material){o.material.needsUpdate=true;}}});cache[path]=s;return s}
+async function model(path){if(cache[path])return cache[path];const uri=EMBEDDED_ASSETS[path];if(!uri)throw new Error('3D asset topilmadi: '+path);let gltf;try{gltf=await loader.loadAsync(uri);}catch(e){throw new Error(path+' yuklanmadi: '+(e?.message||e));}let s=gltf.scene;if(!s)throw new Error(path+' ichida scene yo‘q');s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material)o.material.needsUpdate=true;}});cache[path]=s;return s}
 function addClone(src,x,z,scale=1,rot=0){let c=src.clone(true);c.position.set(x,0,z);c.scale.setScalar(scale);c.rotation.y=rot;scene.add(c);return c}
 const buildingColliders=[];
 function addStructure(src,x,z,scale=1,rot=0){const c=addClone(src,x,z,scale,rot);c.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(c);if(Number.isFinite(b.min.x)&&Number.isFinite(b.max.x)){buildingColliders.push({minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z});}return c}
@@ -563,7 +563,7 @@ try{
  animate();loading.style.display='none';$('status').textContent='Neon shahar tayyor — haydab ko‘r!';
  function resizeGame(){const portrait=innerHeight>innerWidth;const w=portrait?innerHeight:innerWidth,h=portrait?innerWidth:innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';}
  resizeGame();addEventListener('resize',resizeGame);addEventListener('orientationchange',()=>setTimeout(resizeGame,120));
-}catch(err){console.error(err);loading.innerHTML='<div><b>NEON CITY</b><br>Model yuklanmadi.<br><small>'+String(err.message||err)+'<br>Acode Live Server orqali ochib ko‘ring.</small></div>'}
+}catch(err){console.error(err);loading.style.display='flex';loading.innerHTML='<div><b>NEON CITY</b><br>Yuklashda xatolik yuz berdi.<br><small>'+String(err.message||err)+'<br>Internetni tekshiring va sahifani yangilang.</small><br><button onclick="location.reload()" style="margin-top:14px;padding:10px 16px;border:1px solid #a855f7;border-radius:10px;background:#251344;color:white;font-weight:700">Qayta yuklash</button></div>'}
 </script>
 
 <script>
