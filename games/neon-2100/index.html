@@ -469,7 +469,23 @@ const ambient=new THREE.AmbientLight(0x6b4dff,.35);scene.add(ambient);
 const moon=new THREE.DirectionalLight(0x9bbcff,1.0);moon.position.set(-40,100,50);scene.add(moon);
 const loader=new GLTFLoader(), cache={};
 const EMBEDDED_ASSETS=Object.fromEntries(Object.entries(JSON.parse(document.getElementById('embedded-assets').textContent)).map(([k,v])=>[k,'data:model/gltf-binary;base64,'+v.join('')]));
-async function model(path){if(cache[path])return cache[path];const uri=EMBEDDED_ASSETS[path];if(!uri)throw new Error('3D asset topilmadi: '+path);let gltf;try{const comma=uri.indexOf(',');if(comma<0)throw new Error('GLB data URI noto‘g‘ri');const b64=uri.slice(comma+1).replace(/\s/g,'');const binary=atob(b64);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);gltf=await loader.parseAsync(bytes.buffer,'');}catch(e){throw new Error(path+' ochilmadi: '+(e?.message||e));}let s=gltf.scene;if(!s)throw new Error(path+' ichida scene yo‘q');s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material)o.material.needsUpdate=true;}});cache[path]=s;return s}
+function decodeBase64Bytes(input){
+ const clean=String(input).replace(/\\s/g,'');
+ if(!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)||clean.length%4===1)throw new Error('Base64 formati noto‘g‘ri');
+ const body=clean.replace(/=+$/,'');
+ if(body.length%4===1)throw new Error('Base64 uzunligi noto‘g‘ri');
+ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+ const out=new Uint8Array(Math.floor(body.length*6/8));
+ let buffer=0,bits=0,index=0;
+ for(let i=0;i<body.length;i++){
+  const value=alphabet.indexOf(body[i]);
+  if(value<0)throw new Error('Base64 ichida noma’lum belgi bor');
+  buffer=(buffer<<6)|value;bits+=6;
+  if(bits>=8){bits-=8;out[index++]=(buffer>>bits)&255;}
+ }
+ return out.slice(0,index);
+}
+async function model(path){if(cache[path])return cache[path];const uri=EMBEDDED_ASSETS[path];if(!uri)throw new Error('3D asset topilmadi: '+path);let gltf;try{const comma=uri.indexOf(',');if(comma<0)throw new Error('GLB data URI noto‘g‘ri');const bytes=decodeBase64Bytes(uri.slice(comma+1));if(bytes.length<12||String.fromCharCode(...bytes.subarray(0,4))!=='glTF')throw new Error('GLB sarlavhasi noto‘g‘ri');const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);const declared=view.getUint32(8,true);if(declared!==bytes.byteLength)throw new Error('GLB hajmi mos emas: '+declared+' / '+bytes.byteLength);gltf=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');}catch(e){throw new Error(path+' ochilmadi: '+(e?.message||e));}let s=gltf.scene;if(!s)throw new Error(path+' ichida scene yo‘q');s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material)o.material.needsUpdate=true;}});cache[path]=s;return s}
 function addClone(src,x,z,scale=1,rot=0){let c=src.clone(true);c.position.set(x,0,z);c.scale.setScalar(scale);c.rotation.y=rot;scene.add(c);return c}
 const buildingColliders=[];
 function addStructure(src,x,z,scale=1,rot=0){const c=addClone(src,x,z,scale,rot);c.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(c);if(Number.isFinite(b.min.x)&&Number.isFinite(b.max.x)){buildingColliders.push({minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z});}return c}
