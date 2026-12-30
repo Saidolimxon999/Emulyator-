@@ -45,7 +45,8 @@ function car(d){
   for(let j=0;j<=rings;j++){
    const a=j/rings*Math.PI*2, c=Math.cos(a), sn=Math.sin(a);
    const z=c*(W*.5*w);
-   const y=.48+(top-.48)*Math.pow(Math.max(0,sn),.72);
+   // To‘liq yumaloq ko‘ndalang kesim: pastki qism ham tekis polka emas.
+   const y=sn>=0 ? .76+(top-.76)*Math.pow(sn,.78) : .76+.28*sn;
    verts.push(x,y,z);
   }
  }
@@ -84,8 +85,10 @@ function car(d){
  glassQuad([[roofRear-.03,1.08,-W*.36],[roofRear-.29,roofTop-.12,-W*.34],[roofRear-.29,roofTop-.12,W*.34],[roofRear-.03,1.08,W*.36]]);
  // Wheels, wheel arches, detailed multi-spoke rims.
  for(const x of[frontAxle,rearAxle])for(const z of[-W*.49,W*.49]){
-  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.20,40),rubber);tire.rotation.z=Math.PI/2;tire.position.set(x,.48,z);group.add(tire);
-  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.212,32),alloy);rim.rotation.z=Math.PI/2;rim.position.copy(tire.position);group.add(rim);
+  // Shina, disk va kuzovga tutash g‘ildirak arka qoplamasi.
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.20,48),rubber);tire.rotation.z=Math.PI/2;tire.position.set(x,.48,z);group.add(tire);
+  const arch=new THREE.Mesh(new THREE.TorusGeometry(.405,.045,10,48,Math.PI),new THREE.MeshStandardMaterial({color:0x202a35,roughness:.72}));arch.position.set(x,.48,z>0?W*.505:-W*.505);group.add(arch);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.212,40),alloy);rim.rotation.z=Math.PI/2;rim.position.copy(tire.position);group.add(rim);
   for(let k=0;k<8;k++){const spoke=new THREE.Mesh(new THREE.BoxGeometry(.025,.20,.035),alloy);spoke.position.set(x,.48+Math.sin(k*Math.PI/4)*.11,z+(z>0?.115:-.115));spoke.rotation.x=k*Math.PI/4;group.add(spoke)}
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.22,20),rubber);hub.rotation.z=Math.PI/2;hub.position.copy(tire.position);group.add(hub);
  }
@@ -93,9 +96,17 @@ function car(d){
   const g=new THREE.BoxGeometry(w,h,l);const mesh=new THREE.Mesh(g,mat);mesh.position.set(x,y,z);group.add(mesh);return mesh;
  }
  // Distinct front fascia, grille, lamps, rear light shape and mirrors.
- part(.13,.18,W*.91,rubber,front+.035,.62,0);
- part(.13,.17,W*.91,rubber,rear-.035,.62,0);
- part(.035,.13,W*.38,alloy,front-.025,.77,0);
+ part(.16,.20,W*.91,rubber,front+.035,.62,0);
+ part(.15,.18,W*.91,rubber,rear-.035,.62,0);
+ // Old panjara: markaziy radiator, gorizontal lamellar va pastki havo kirish joyi.
+ part(.025,.27,W*.38,alloy,front-.055,.78,0);
+ for(let k=0;k<5;k++)part(.025,.018,W*.32,alloy,front-.07,.68+k*.045,0);
+ part(.045,.10,W*.56,rubber,front-.055,.52,0);
+ // Kapot chiziqlari va orqa bagaj qopqog‘i.
+ for(const z of[-W*.29,W*.29])part(1.05,.012,.018,alloy,front+.68,.99,z);
+ part(.85,.012,.018,alloy,rear-.62,.96,-W*.28);
+ // Raqam joyi.
+ part(.025,.075,.34,alloy,front-.085,.57,0);
  for(const z of[-W*.35,W*.35]){
   part(.045,.10,.28,lamp,front+.11,.82,z);
   part(.045,.12,.25,tail,rear-.10,.82,z);
