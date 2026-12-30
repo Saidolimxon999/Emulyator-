@@ -39,22 +39,21 @@ function car(d){
   [-L*.20,1.04,1.00],[0,1.055,.99],[L*.22,1.02,.97],
   [rear-.34,.98,.93],[rear-.12,.90,.86],[rear,.72,.74]
  ];
- const verts=[],inds=[],rings=24;
- for(let i=0;i<profile.length;i++){
-  const [x,w,top]=profile[i];
+ const profileCurve=new THREE.CatmullRomCurve3(profile.map(p=>new THREE.Vector3(p[0],p[1],p[2])),false,'centripetal',.35);
+ const smoothProfile=profileCurve.getPoints(48);
+ const verts=[],inds=[],rings=40;
+ for(let i=0;i<smoothProfile.length;i++){
+  const x=smoothProfile[i].x,w=smoothProfile[i].y,top=smoothProfile[i].z;
   for(let j=0;j<=rings;j++){
-   const a=j/rings*Math.PI*2, c=Math.cos(a), sn=Math.sin(a);
+   const angle=j/rings*Math.PI*2, c=Math.cos(angle), sn=Math.sin(angle);
    const z=c*(W*.5*w);
-   // To‘liq yumaloq ko‘ndalang kesim: pastki qism ham tekis polka emas.
    const y=sn>=0 ? .76+(top-.76)*Math.pow(sn,.78) : .76+.28*sn;
    verts.push(x,y,z);
   }
  }
- for(let i=0;i<profile.length-1;i++)for(let j=0;j<rings;j++){
+ for(let i=0;i<smoothProfile.length-1;i++)for(let j=0;j<rings;j++){
   const a=i*(rings+1)+j,b=a+rings+1;inds.push(a,b,a+1,a+1,b,b+1);
  }
- const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));bg.setIndex(inds);bg.computeVertexNormals();
- group.add(new THREE.Mesh(bg,bodyMat));
  // Roof/cabin is built from a separate side silhouette; each family has a different rake and roof length.
  const roofFront=cabinStart,roofRear=cabinEnd;
  const roofTop=roof;
@@ -63,9 +62,15 @@ function car(d){
   [roofFront+.42,roofTop],[roofRear-.42,roofTop],
   [roofRear-.16,roofTop-.09],[roofRear,1.00]
  ];
- const shape=new THREE.Shape();shape.moveTo(cabinSide[0][0],cabinSide[0][1]);
- for(const p of cabinSide.slice(1))shape.lineTo(p[0],p[1]);
- shape.lineTo(roofRear-.05,1.00);shape.lineTo(roofFront+.05,1.00);shape.closePath();
+ const shape=new THREE.Shape();
+ shape.moveTo(roofFront,1.00);
+ shape.quadraticCurveTo(roofFront+.10,roofTop-.20,roofFront+.42,roofTop);
+ shape.lineTo(roofRear-.42,roofTop);
+ shape.quadraticCurveTo(roofRear-.12,roofTop-.06,roofRear,1.00);
+ shape.quadraticCurveTo(roofRear-.10,.96,roofRear-.24,.96);
+ shape.lineTo(roofFront+.24,.96);
+ shape.quadraticCurveTo(roofFront+.08,.96,roofFront,1.00);
+ shape.closePath();
  const cabGeo=new THREE.ExtrudeGeometry(shape,{depth:W*.78,bevelEnabled:true,bevelSegments:5,steps:1, bevelSize:.055,bevelThickness:.055});
  cabGeo.translate(0,0,-W*.39);
  group.add(new THREE.Mesh(cabGeo,bodyMat));
@@ -123,7 +128,7 @@ function car(d){
  }
  if(sport){part(.10,.07,W*.65,rubber,rear-.18,1.03,0);part(.06,.12,.07,rubber,rear-.35,.96,-W*.28);part(.06,.12,.07,rubber,rear-.35,.96,W*.28)}
  document.querySelector('#name').textContent=brand+' '+name;
- document.querySelector('#type').textContent=kind+' · alohida kuzov proporsiyasi va kabina shakli';
+ document.querySelector('#type').textContent=kind+' · silliq 3D kuzov, yumaloq tom va modelga mos proporsiya';
 }
 data.forEach((d,i)=>{const b=document.createElement('button');b.className='car'+(!i?' active':'');b.innerHTML='<b>'+d[1]+'</b><small>'+d[0]+'</small>';b.onclick=()=>{document.querySelectorAll('.car').forEach(x=>x.classList.remove('active'));b.classList.add('active');car(d)};document.querySelector('#cars').appendChild(b)});car(data[0]);function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}addEventListener('resize',resize);resize();document.querySelector('#spin').onclick=e=>{auto=!auto;e.target.classList.toggle('active',auto);e.target.textContent=auto?'Ⅱ Aylantirishni to‘xtat':'⟳ Avto aylantirish'};document.querySelector('#reset').onclick=()=>{camera.position.set(6,4,8);controls.target.set(0,1,0)};(function loop(){requestAnimationFrame(loop);if(auto&&group)group.rotation.y+=.006;controls.update();renderer.render(scene,camera)})();
 </script></body></html>
