@@ -458,15 +458,15 @@ window.addEventListener('error',e=>{const l=document.getElementById('loading');i
 window.addEventListener('unhandledrejection',e=>{const l=document.getElementById('loading');if(l){l.style.display='flex';l.innerHTML='<div><b>NEON CITY</b><br>Modellar yuklanmadi:<br><small>'+String(e.reason?.message||e.reason||'Network/module error')+'<br>Live Server va internetni tekshiring.</small></div>'}});
 
 const $=id=>document.getElementById(id), root=$('game'), loading=$('loading');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x050313);scene.fog=new THREE.FogExp2(0x07041a,.0035);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1400);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x111a32);scene.fog=new THREE.FogExp2(0x111a32,.0016);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,900);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.1));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.55;
 root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x9b8cff,0x080315,1.1));
-const ambient=new THREE.AmbientLight(0x6b4dff,.35);scene.add(ambient);
-const moon=new THREE.DirectionalLight(0x9bbcff,1.0);moon.position.set(-40,100,50);scene.add(moon);
+scene.add(new THREE.HemisphereLight(0xc4d8ff,0x34304f,1.7));
+const ambient=new THREE.AmbientLight(0xffffff,.85);scene.add(ambient);
+const moon=new THREE.DirectionalLight(0xffffff,1.5);moon.position.set(-40,100,50);scene.add(moon);
 const loader=new GLTFLoader(), cache={};
 const EMBEDDED_ASSETS=Object.fromEntries(Object.entries(JSON.parse(document.getElementById('embedded-assets').textContent)).map(([k,v])=>{const joined=v.join('').trim();return [k,joined.startsWith('data:')?joined:'data:model/gltf-binary;base64,'+joined]}));
 function decodeBase64Bytes(input){
@@ -486,7 +486,7 @@ function decodeBase64Bytes(input){
  return out.slice(0,index);
 }
 async function model(path){if(cache[path])return cache[path];const uri=EMBEDDED_ASSETS[path];if(!uri)throw new Error('3D asset topilmadi: '+path);let gltf;try{const comma=uri.indexOf(',');if(comma<0)throw new Error('GLB data URI noto‘g‘ri');const bytes=decodeBase64Bytes(uri.slice(comma+1));if(bytes.length<12||String.fromCharCode(...bytes.subarray(0,4))!=='glTF')throw new Error('GLB sarlavhasi noto‘g‘ri');const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);const declared=view.getUint32(8,true);if(declared!==bytes.byteLength)throw new Error('GLB hajmi mos emas: '+declared+' / '+bytes.byteLength);gltf=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');}catch(e){throw new Error(path+' ochilmadi: '+(e?.message||e));}let s=gltf.scene;if(!s)throw new Error(path+' ichida scene yo‘q');s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material)o.material.needsUpdate=true;}});cache[path]=s;return s}
-function addClone(src,x,z,scale=1,rot=0){let c=src.clone(true);c.position.set(x,0,z);c.scale.setScalar(scale);c.rotation.y=rot;scene.add(c);return c}
+function addClone(src,x,z,scale=1,rot=0){let c=src.clone(true);c.position.set(x,0,z);c.scale.setScalar(scale);c.rotation.y=rot;c.updateMatrix();c.matrixAutoUpdate=false;scene.add(c);return c}
 const buildingColliders=[];
 function addStructure(src,x,z,scale=1,rot=0){const c=addClone(src,x,z,scale,rot);c.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(c);if(Number.isFinite(b.min.x)&&Number.isFinite(b.max.x)){buildingColliders.push({minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z});}return c}
 function blocked(x,z){const r=1.35;for(const b of buildingColliders){if(x>b.minX-r&&x<b.maxX+r&&z>b.minZ-r&&z<b.maxZ+r)return true;}return false}
@@ -505,16 +505,16 @@ try{
  plane(850,850,basic(0x080719),0,-.18,0);
  const asphalt=basic(0x111321,0x080a20,.25), roadLine=basic(0x24213b,0x431b85,.55);
  // long road beds in 48m city grid
- for(let i=-5;i<=5;i++){
+ for(let i=-3;i<=3;i++){
   let p=i*48;
-  plane(14,560,asphalt,p,-.09,0);
-  plane(560,14,asphalt,0,-.085,p);
+  plane(14,360,asphalt,p,-.09,0);
+  plane(360,14,asphalt,0,-.085,p);
   // neon lane edges
-  cube(.12,.025,560,roadLine,p-6.8,.01,0);cube(.12,.025,560,roadLine,p+6.8,.01,0);
-  cube(560,.025,.12,roadLine,0,.012,p-6.8);cube(560,.025,.12,roadLine,0,.012,p+6.8);
+  cube(.12,.025,360,roadLine,p-6.8,.01,0);cube(.12,.025,360,roadLine,p+6.8,.01,0);
+  cube(360,.025,.12,roadLine,0,.012,p-6.8);cube(360,.025,.12,roadLine,0,.012,p+6.8);
  }
  // road tile models at intersections and straight pieces, retaining emissive kit materials
- for(let gx=-5;gx<=5;gx++)for(let gz=-5;gz<=5;gz++){
+ for(let gx=-3;gx<=3;gx++)for(let gz=-3;gz<=3;gz++){
   addClone(roadCross,gx*48,gz*48,1);
  }
  // sidewalk blocks + buildings, using actual GLB materials (emissive neon signs/windows)
@@ -533,7 +533,7 @@ try{
   if((gx+gz)%2===0)addClone(streetlight,x+17,z-17,.9);
  }
  // background skyline farther out
- for(let i=0;i<45;i++){
+ for(let i=0;i<22;i++){
   let x=(Math.random()-.5)*700,z=(Math.random()-.5)*700;
   if(Math.abs(x)<220&&Math.abs(z)<220)continue;
   let h=35+Math.random()*90,w=12+Math.random()*20;
@@ -546,12 +546,7 @@ try{
  const carModel=car.clone(true);carModel.scale.setScalar(1);carRoot.add(carModel);
  // parked taxi using original model
  addClone(taxi,18,-18,1,Math.PI/2);
- // sparse street neon light sources
- for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
-  if((i+j)%3!==0)continue;
-  let l=new THREE.PointLight((i%2===0)?0x9b30ff:0x00cfff,.8,32,2);
-  l.position.set(i*48+7,5,j*48+7);scene.add(l);
- }
+ // Dynamic point lights removed for smoother mobile rendering; emissive neon materials keep the city glow.
  // input controls
  const keys={};const set=(k,v)=>keys[k]=v;
  document.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);set(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>set(k,false)))});
