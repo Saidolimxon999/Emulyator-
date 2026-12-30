@@ -42,13 +42,24 @@ function car(d){
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(inds);geo.computeVertexNormals();
  const shell=new THREE.Mesh(geo,bodyMat);group.add(shell);
  // Curved cabin with sloping windscreen and rear glass.
- const cabStations=[[-.34,.77,.98],[-.23,1,roofY-.1],[.04,1,roofY],[.25,.94,roofY-.07],[.36,.72,1.02]];
+ // Model-specific cabin placement and proportions (front is negative X).
+ let cabinCenter=0, frontSlope=.30, rearSlope=.30, roofPeak=roofY, cabinWidth=.43;
+ if(kind==='Sedan'){cabinCenter=.04;frontSlope=.38;rearSlope=.34;cabinWidth=.425}
+ if(kind==='SUV'){cabinCenter=.02;frontSlope=.34;rearSlope=.31;cabinWidth=.455}
+ if(kind==='Van'){cabinCenter=.12;frontSlope=.18;rearSlope=.20;cabinWidth=.46}
+ if(kind==='Supercar'){cabinCenter=.10;frontSlope=.43;rearSlope=.39;cabinWidth=.405;roofPeak-=.04}
+ if(/Damas/i.test(id)){cabinCenter=.18;frontSlope=.13;rearSlope=.16;cabinWidth=.46}
+ if(/Matiz|Spark/i.test(id)){cabinCenter=.06;frontSlope=.23;rearSlope=.24;cabinWidth=.44}
+ if(/G63|GLS|X5|Urus|Q8|RX|Sport|Tiguan|Tracker|Captiva|Song/i.test(id)){cabinCenter=.00;frontSlope=.29;rearSlope=.27;cabinWidth=.455}
+ if(/Huracan|Mustang|M4/i.test(id)){cabinCenter=.10;frontSlope=.43;rearSlope=.40;cabinWidth=.40}
+ const cabFront=cabinCenter-cabinL*.5, cabRear=cabinCenter+cabinL*.5;
+ const cabStations=[[cabFront,.70,1.02],[cabFront+frontSlope,.94,roofPeak-.12],[cabinCenter-.12,1,roofPeak],[cabinCenter+.12,1,roofPeak],[cabRear-rearSlope,.92,roofPeak-.10],[cabRear,.68,1.02]];
  const cv=[],ci=[],cn=16;
  for(let i=0;i<cabStations.length;i++){
   const [p,w,h]=cabStations[i];
   for(let j=0;j<=cn;j++){
    const t=j/cn*Math.PI*2;
-   cv.push(p*L,.99+(h-.99)*(.5+.5*Math.sin(t)),Math.cos(t)*(W*.43*w));
+   cv.push(p*L,.99+(h-.99)*(.5+.5*Math.sin(t)),Math.cos(t)*(W*cabinWidth*w));
   }
  }
  for(let i=0;i<cabStations.length-1;i++)for(let j=0;j<cn;j++){
@@ -58,8 +69,8 @@ function car(d){
  const cabin=new THREE.Mesh(cg,bodyMat);group.add(cabin);
  // Side windows: tapered dark panels on both sides, following the cabin silhouette.
  function panel(points,z){const sh=new THREE.Shape();sh.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))sh.lineTo(p[0],p[1]);sh.closePath();const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),glass);m.position.z=z;group.add(m)}
- const side=W*.432;
- const sidePts=[[-cabinL*.42,1.08],[-cabinL*.29,roofY-.12],[cabinL*.22,roofY-.12],[cabinL*.43,1.08]];
+ const side=W*cabinWidth*.985;
+ const sidePts=[[cabFront+.10,1.08],[cabFront+frontSlope+.04,roofPeak-.13],[cabRear-rearSlope-.04,roofPeak-.13],[cabRear-.10,1.08]];
  panel(sidePts,side+.006);panel(sidePts,-side-.006);
  function box(w,h,l,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);o.position.set(x,y,z);group.add(o);return o}
  // Rounded wheel arches, tyres and inset alloy hubs.
@@ -80,7 +91,7 @@ function car(d){
  for(const z of[-W*.505,W*.505]){for(const x of[-.18,.35])box(.12,.025,.018,alloy,x*L,.96,z);box(2.35,.065,.06,rubber,0,.48,z)}
  if(sport||/M5|M4|Mustang/i.test(id)){box(.12,.055,W*.68,rubber,L*.39,1.0,0);box(.06,.13,.07,rubber,L*.35,.94,-W*.27);box(.06,.13,.07,rubber,L*.35,.94,W*.27)}
  document.querySelector('#name').textContent=brand+' '+name;
- document.querySelector('#type').textContent=kind+' · yumaloq kuzov va egri tom';
+ document.querySelector('#type').textContent=kind+' · modelga mos kabina, tom va oynalar';
 }
 data.forEach((d,i)=>{const b=document.createElement('button');b.className='car'+(!i?' active':'');b.innerHTML='<b>'+d[1]+'</b><small>'+d[0]+'</small>';b.onclick=()=>{document.querySelectorAll('.car').forEach(x=>x.classList.remove('active'));b.classList.add('active');car(d)};document.querySelector('#cars').appendChild(b)});car(data[0]);function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}addEventListener('resize',resize);resize();document.querySelector('#spin').onclick=e=>{auto=!auto;e.target.classList.toggle('active',auto);e.target.textContent=auto?'Ⅱ Aylantirishni to‘xtat':'⟳ Avto aylantirish'};document.querySelector('#reset').onclick=()=>{camera.position.set(6,4,8);controls.target.set(0,1,0)};(function loop(){requestAnimationFrame(loop);if(auto&&group)group.rotation.y+=.006;controls.update();renderer.render(scene,camera)})();
 </script></body></html>
