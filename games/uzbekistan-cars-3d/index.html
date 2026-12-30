@@ -1,48 +1,86 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FivePlay — Uzbekistan Cars 3D</title><style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#163b69,#070d1c 70%);color:#f2f7ff;font:15px system-ui;min-height:100vh}.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#081329cc;border-bottom:1px solid #3888d755}.logo{font-weight:900;font-size:20px}.logo span{color:#38aaff}a{color:#9edaff}.wrap{max-width:1200px;margin:auto;padding:14px}.view{height:min(58vh,540px);min-height:310px;position:relative;border:1px solid #3689dc;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse,#18395e,#07101f 68%)}#stage{position:absolute;inset:0}.info{position:absolute;top:12px;left:12px;padding:12px 14px;background:#07152bdd;border:1px solid #4b91d0;border-radius:12px;pointer-events:none}.info h2{margin:0 0 5px}.info small{color:#a9c7e8}.hint{position:absolute;right:12px;bottom:10px;background:#061329dd;padding:7px 10px;border-radius:9px;color:#b8d8ff;font-size:11px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.controls button,.car{border:1px solid #4486c7;background:linear-gradient(145deg,#17345a,#0b1730);color:white;border-radius:11px;padding:10px 13px;font-weight:700}.controls button.active,.car.active{border-color:#45baff;box-shadow:0 0 15px #168cff55}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}.car{text-align:left;cursor:pointer}.car b{display:block}.car small{color:#a7c5e6;font-size:11px}.foot{color:#8ca9c9;font-size:12px;padding:15px 0}@media(max-width:600px){.wrap{padding:8px}.view{height:55vh}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><header class="top"><div class="logo">♛ Five<span>Play</span> · CARS 3D</div><a href="../../index.html">← Play Max bosh sahifa</a></header><main class="wrap"><section class="view"><div id="stage"></div><div class="info"><h2 id="name">Chevrolet Cobalt</h2><small id="type">Sedan · modelga mos 3D kuzov</small></div><div class="hint">Barmoq bilan aylantiring · yaqinlashtirish uchun pinch</div></section><div class="controls"><button id="spin" class="active">⟳ Avto aylantirish</button><button id="reset">↺ Kamerani tiklash</button></div><h3>O‘zbekiston va zamonaviy avtomobillar</h3><div class="grid" id="cars"></div><p class="foot">Har bir avtomobil uchun kuzov turi, o‘lchami, tom balandligi va detallar alohida sozlangan. Bu brauzerda yaratilgan 3D geometriya; ishlab chiqaruvchining aniq CAD modeli emas.</p></main><script type="module">
+</style></head><body><header class="top"><div class="logo">♛ Five<span>Play</span> · CARS 3D</div><a href="../../index.html">← Play Max bosh sahifa</a></header><main class="wrap"><section class="view"><div id="stage"></div><div class="info"><h2 id="name">Chevrolet Cobalt</h2><small id="type">Sedan · modelga mos 3D kuzov</small></div><div class="hint">Barmoq bilan aylantiring · yaqinlashtirish uchun pinch</div></section><div class="controls"><button id="spin" class="active">⟳ Avto aylantirish</button><button id="reset">↺ Kamerani tiklash</button></div><h3>O‘zbekiston va zamonaviy avtomobillar</h3><div class="grid" id="cars"></div><p class="foot">Ranglar hozircha neytral. Keyingi bosqichda har bir avtomobilga alohida rang va haqiqiy model detallari beriladi.</p></main><script type="module">
 import * as THREE from 'https://esm.sh/three@0.160.0';import{OrbitControls}from'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const data=[['Chevrolet','Cobalt','Sedan'],['Chevrolet','Gentra','Sedan'],['Chevrolet','Nexia 3','Sedan'],['Chevrolet','Damas','Van'],['Chevrolet','Spark','Hatchback'],['Chevrolet','Onix','Sedan'],['Chevrolet','Tracker','SUV'],['Chevrolet','Malibu','Sedan'],['Chevrolet','Captiva','SUV'],['Chevrolet','Matiz','Hatchback'],['BYD','Song Plus','SUV'],['BYD','Han','Sedan'],['BYD','Seal','Sedan'],['BYD','Chazor','Sedan'],['Mercedes-Benz','G63 Gelik','SUV'],['Mercedes-Benz','S-Class','Sedan'],['Mercedes-Benz','GLS','SUV'],['BMW','M5','Sedan'],['BMW','M4','Coupe'],['BMW','X5','SUV'],['Lamborghini','Urus','SUV'],['Lamborghini','Huracan','Supercar'],['Audi','Q8','SUV'],['Kia','K5','Sedan'],['Hyundai','Sonata','Sedan'],['Toyota','Camry','Sedan'],['Lexus','RX','SUV'],['Tesla','Model S','Electric'],['Range Rover','Sport','SUV'],['Volkswagen','Tiguan','SUV'],['Ford','Mustang','Coupe']];
 const host=document.querySelector('#stage'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,100),renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(renderer.domElement);scene.add(new THREE.HemisphereLight(0xc7e5ff,0x18243a,2));const sun=new THREE.DirectionalLight(0xffffff,3);sun.position.set(4,8,5);scene.add(sun);const blue=new THREE.PointLight(0x168cff,20,18);blue.position.set(-4,3,-3);scene.add(blue);const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshStandardMaterial({color:0x10233e,metalness:.6,roughness:.3}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;scene.add(floor);const ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.035,12,96),new THREE.MeshBasicMaterial({color:0x168cff}));ring.rotation.x=Math.PI/2;ring.position.y=.01;scene.add(ring);camera.position.set(6,4,8);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI/2.05;let group,auto=true;
 function car(d){
  if(group)scene.remove(group);group=new THREE.Group();scene.add(group);
  const brand=d[0],name=d[1],kind=d[2],id=name.toLowerCase();
- const paint=new THREE.MeshPhysicalMaterial({color:({'Chevrolet':0xe8edf4,'BYD':0x176ac0,'Mercedes-Benz':0x18212e,'BMW':0x205b9c,'Lamborghini':0xe5ad19,'Audi':0x9caec0,'Kia':0xe9edf4,'Hyundai':0xd7e0eb,'Toyota':0xe7e8e9,'Lexus':0x202a36,'Tesla':0xb51d2b,'Range Rover':0x24352d,'Volkswagen':0x7395b5,'Ford':0x164b91})[brand]||0xe5eaf2,metalness:.72,roughness:.22,clearcoat:1,clearcoatRoughness:.12});
- const glass=new THREE.MeshPhysicalMaterial({color:0x10243a,metalness:.25,roughness:.12,transparent:true,opacity:.91});
- const black=new THREE.MeshStandardMaterial({color:0x080d15,roughness:.72}),chrome=new THREE.MeshStandardMaterial({color:0xaab9c8,metalness:.9,roughness:.18});
- const lamp=new THREE.MeshStandardMaterial({color:0xe8f7ff,emissive:0x8bdcff,emissiveIntensity:1.5}),red=new THREE.MeshStandardMaterial({color:0x8c101b,emissive:0x3b0005,emissiveIntensity:.7});
+ const bodyMat=new THREE.MeshPhysicalMaterial({color:0xb9c2cb,metalness:.28,roughness:.34,clearcoat:.7});
+ const glass=new THREE.MeshPhysicalMaterial({color:0x172b3d,metalness:.25,roughness:.16,transparent:true,opacity:.88});
+ const rubber=new THREE.MeshStandardMaterial({color:0x101318,roughness:.82});
+ const alloy=new THREE.MeshStandardMaterial({color:0x87939d,metalness:.82,roughness:.23});
+ const lamp=new THREE.MeshStandardMaterial({color:0xeaf8ff,emissive:0x8bcfff,emissiveIntensity:1.25});
+ const tail=new THREE.MeshStandardMaterial({color:0x8d111b,emissive:0x400009,emissiveIntensity:.6});
  const suv=kind==='SUV'||kind==='Van',sport=kind==='Supercar'||kind==='Coupe';
- let L=3.8,W=1.72,wheelX=1.23,roofY=1.78,cabinL=2.18;
- if(suv){L=4.05;W=1.86;wheelX=1.3;roofY=2.03;cabinL=2.55}
- if(kind==='Van'){L=3.65;W=1.7;wheelX=1.2;roofY=2.2;cabinL=2.65}
- if(sport){L=4.25;W=1.88;wheelX=1.42;roofY=1.38;cabinL=1.85}
- if(/Damas/i.test(id)){L=3.35;W=1.62;roofY=2.12;cabinL=2.75}
- if(/G63|GLS|X5|Urus|Q8|RX|Sport|Tiguan|Tracker|Captiva|Song/i.test(id)){roofY+=.12;W+=.06}
- if(/Huracan|Mustang|M4|Seal|Han/i.test(id)){roofY-=.12;cabinL-=.16}
- if(/Matiz|Spark/i.test(id)){L-=.5;W-=.12;wheelX-=.15;cabinL-=.12}
- if(/Malibu|Camry|S-Class|M5|Sonata|K5|Cobalt|Gentra|Nexia|Onix|Chazor/i.test(id)){L+=.12;cabinL+=.1}
- const shape=new THREE.Shape(),x0=-L/2,x1=L/2;
- const profile=suv?[[x0,.45],[x0+.12,.93],[x0+.42,1.12],[x1-.42,1.12],[x1-.12,.95],[x1,.48]]:sport?[[x0,.42],[x0+.2,.7],[x0+.55,.86],[x1-.42,.78],[x1-.12,.65],[x1,.42]]:[[x0,.42],[x0+.1,.82],[x0+.42,1.02],[x1-.38,.98],[x1-.1,.78],[x1,.42]];
- shape.moveTo(profile[0][0],profile[0][1]);profile.slice(1).forEach(p=>shape.lineTo(p[0],p[1]));shape.closePath();
- const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:W,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.055,bevelThickness:.045}),paint);body.position.z=-W/2;group.add(body);
- const roofShape=new THREE.Shape(),rx=-cabinL/2,rz=cabinL/2,base=suv?1.08:.96;
- roofShape.moveTo(rx,base);roofShape.lineTo(rx+.22,roofY-.1);roofShape.quadraticCurveTo(0,roofY+.06,rz-.18,roofY-.08);roofShape.lineTo(rz,base);roofShape.closePath();
- const roof=new THREE.Mesh(new THREE.ExtrudeGeometry(roofShape,{depth:W*.78,bevelEnabled:true,bevelSegments:2,bevelSize:.035,bevelThickness:.025}),paint);roof.position.z=-W*.39;group.add(roof);
- const winShape=new THREE.Shape();winShape.moveTo(rx+.3,base+.08);winShape.lineTo(rx+.52,roofY-.16);winShape.lineTo(rz-.48,roofY-.15);winShape.lineTo(rz-.25,base+.08);winShape.closePath();
- const windows=new THREE.Mesh(new THREE.ExtrudeGeometry(winShape,{depth:W*.785,bevelEnabled:false}),glass);windows.position.z=-W*.392;group.add(windows);
- function box(w,h,l,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);o.position.set(x,y,z);group.add(o);return o}
- box(.13,.2,W*.92,black,-L/2-.035,.55,0);box(.13,.2,W*.92,black,L/2+.035,.55,0);
- box(.035,.23,W*.48,brand==='BMW'?chrome:black,-L/2-.105,.72,0);
- for(const z of[-W*.37,W*.37]){box(.045,.13,.22,lamp,-L/2-.11,.83,z);box(.035,.12,.2,red,L/2+.1,.82,z);box(.13,.1,.16,paint,-.05,1.15,z*1.08)}
- for(const x of[-wheelX,wheelX])for(const z of[-W*.48,W*.48]){
-  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.2,32),black);tire.rotation.z=Math.PI/2;tire.position.set(x,.43,z);group.add(tire);
-  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.215,24),chrome);rim.rotation.z=Math.PI/2;rim.position.copy(tire.position);group.add(rim);
-  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.225,16),black);hub.rotation.z=Math.PI/2;hub.position.copy(tire.position);group.add(hub);
+ let L=3.85,W=1.72,wheelX=1.25,roofY=1.72,cabinL=2.25;
+ if(suv){L=4.12;W=1.86;wheelX=1.34;roofY=1.96;cabinL=2.62}
+ if(kind==='Van'){L=3.55;W=1.68;wheelX=1.18;roofY=2.08;cabinL=2.72}
+ if(sport){L=4.22;W=1.86;wheelX=1.42;roofY=1.34;cabinL=1.92}
+ if(/Damas/i.test(id)){L=3.4;W=1.62;roofY=2.04;cabinL=2.7}
+ if(/G63|GLS|X5|Urus|Q8|RX|Sport|Tiguan|Tracker|Captiva|Song/i.test(id)){roofY+=.1;W+=.04}
+ if(/Huracan|Mustang|M4|Seal|Han/i.test(id)){roofY-=.1;cabinL-=.12}
+ if(/Matiz|Spark/i.test(id)){L-=.48;W-=.1;wheelX-=.15;cabinL-=.12}
+ if(/Malibu|Camry|S-Class|M5|Sonata|K5|Cobalt|Gentra|Nexia|Onix|Chazor/i.test(id)){L+=.12;cabinL+=.08}
+ // Rounded lower body: smoothly changing cross-sections instead of a rectangular extrusion.
+ const stations=[[-.5,.78,.74],[-.44,.94,.91],[-.30,1,.99],[0,1,1],[.30,1,.97],[.43,.94,.88],[.5,.78,.70]];
+ const verts=[],inds=[],n=20;
+ for(let i=0;i<stations.length;i++){
+  const [p,w,h]=stations[i],x=p*L;
+  for(let j=0;j<=n;j++){
+   const t=j/n*Math.PI*2;
+   const y=.46+(h*.53)*(.5+.5*Math.sin(t));
+   const z=Math.cos(t)*(W*.5*w);
+   verts.push(x,y,z);
+  }
  }
- for(const z of[-W*.505,W*.505]){box(cabinL*.62,.012,.012,black,0,.91,z);box(2.35,.09,.08,black,0,.49,z)}
- if(sport||/M5|M4|Mustang/i.test(id)){box(.12,.07,W*.72,black,L*.39,1.0,0);box(.08,.15,.08,black,L*.35,.94,-W*.28);box(.08,.15,.08,black,L*.35,.94,W*.28)}
+ for(let i=0;i<stations.length-1;i++)for(let j=0;j<n;j++){
+  const q=i*(n+1)+j,r=q+n+1;
+  inds.push(q,r,q+1,q+1,r,r+1);
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(inds);geo.computeVertexNormals();
+ const shell=new THREE.Mesh(geo,bodyMat);group.add(shell);
+ // Curved cabin with sloping windscreen and rear glass.
+ const cabStations=[[-.34,.77,.98],[-.23,1,roofY-.1],[.04,1,roofY],[.25,.94,roofY-.07],[.36,.72,1.02]];
+ const cv=[],ci=[],cn=16;
+ for(let i=0;i<cabStations.length;i++){
+  const [p,w,h]=cabStations[i];
+  for(let j=0;j<=cn;j++){
+   const t=j/cn*Math.PI*2;
+   cv.push(p*L,.99+(h-.99)*(.5+.5*Math.sin(t)),Math.cos(t)*(W*.43*w));
+  }
+ }
+ for(let i=0;i<cabStations.length-1;i++)for(let j=0;j<cn;j++){
+  const q=i*(cn+1)+j,r=q+cn+1;ci.push(q,r,q+1,q+1,r,r+1);
+ }
+ const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(cv,3));cg.setIndex(ci);cg.computeVertexNormals();
+ const cabin=new THREE.Mesh(cg,bodyMat);group.add(cabin);
+ // Side windows: tapered dark panels on both sides, following the cabin silhouette.
+ function panel(points,z){const sh=new THREE.Shape();sh.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))sh.lineTo(p[0],p[1]);sh.closePath();const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),glass);m.position.z=z;group.add(m)}
+ const side=W*.432;
+ const sidePts=[[-cabinL*.42,1.08],[-cabinL*.29,roofY-.12],[cabinL*.22,roofY-.12],[cabinL*.43,1.08]];
+ panel(sidePts,side+.006);panel(sidePts,-side-.006);
+ function box(w,h,l,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);o.position.set(x,y,z);group.add(o);return o}
+ // Rounded wheel arches, tyres and inset alloy hubs.
+ for(const x of[-wheelX,wheelX])for(const z of[-W*.47,W*.47]){
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.19,32),rubber);tire.rotation.z=Math.PI/2;tire.position.set(x,.47,z);group.add(tire);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.205,28),alloy);rim.rotation.z=Math.PI/2;rim.position.copy(tire.position);group.add(rim);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.215,16),rubber);hub.rotation.z=Math.PI/2;hub.position.copy(tire.position);group.add(hub);
+ }
+ // Front/rear bumpers, curved light bars, grille and mirrors.
+ box(.11,.16,W*.88,rubber,-L*.49,.59,0);box(.11,.16,W*.88,rubber,L*.49,.59,0);
+ box(.025,.18,W*.34,alloy,-L*.505,.7,0);
+ for(const z of[-W*.34,W*.34]){
+  box(.04,.09,.25,lamp,-L*.49,.79,z);box(.035,.08,.22,tail,L*.49,.79,z);
+  box(.17,.07,.13,bodyMat,-.03,1.12,z*1.13);
+  box(.32,.025,.018,rubber,-.02,1.0,z*1.01);
+ }
+ // Door handles and side sill trim.
+ for(const z of[-W*.505,W*.505]){for(const x of[-.18,.35])box(.12,.025,.018,alloy,x*L,.96,z);box(2.35,.065,.06,rubber,0,.48,z)}
+ if(sport||/M5|M4|Mustang/i.test(id)){box(.12,.055,W*.68,rubber,L*.39,1.0,0);box(.06,.13,.07,rubber,L*.35,.94,-W*.27);box(.06,.13,.07,rubber,L*.35,.94,W*.27)}
  document.querySelector('#name').textContent=brand+' '+name;
- document.querySelector('#type').textContent=kind+' · modelga mos 3D kuzov';
+ document.querySelector('#type').textContent=kind+' · yumaloq kuzov va egri tom';
 }
 data.forEach((d,i)=>{const b=document.createElement('button');b.className='car'+(!i?' active':'');b.innerHTML='<b>'+d[1]+'</b><small>'+d[0]+'</small>';b.onclick=()=>{document.querySelectorAll('.car').forEach(x=>x.classList.remove('active'));b.classList.add('active');car(d)};document.querySelector('#cars').appendChild(b)});car(data[0]);function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}addEventListener('resize',resize);resize();document.querySelector('#spin').onclick=e=>{auto=!auto;e.target.classList.toggle('active',auto);e.target.textContent=auto?'Ⅱ Aylantirishni to‘xtat':'⟳ Avto aylantirish'};document.querySelector('#reset').onclick=()=>{camera.position.set(6,4,8);controls.target.set(0,1,0)};(function loop(){requestAnimationFrame(loop);if(auto&&group)group.rotation.y+=.006;controls.update();renderer.render(scene,camera)})();
 </script></body></html>
