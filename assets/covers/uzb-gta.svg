@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2674b7"/><stop offset=".58" stop-color="#f5a75e"/><stop offset="1" stop-color="#16263a"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#33475a"/><stop offset="1" stop-color="#080f1a"/></linearGradient>
+ <linearGradient id="car" x2="0" y2="1"><stop stop-color="#5ca4c9"/><stop offset="1" stop-color="#101c2b"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="920" cy="155" r="90" fill="#ffe6a6" opacity=".65"/>
+<path d="M0 380L90 280 170 340 250 245 330 335 410 275 490 360 580 270 680 350 760 250 840 350 940 260 1040 350 1120 275 1200 345V675H0Z" fill="#253d50"/>
+<g fill="#1b2b3b" opacity=".9"><path d="M30 330h95v220H30zM140 280h105v270H140zM255 355h82v195h-82zM350 295h90v255h-90zM960 330h95v220h-95zM1070 275h110v275h-110z"/></g>
+<g fill="#f8d18a" opacity=".8"><path d="M50 360h10v16H50zm25 0h10v16H75zm0 35h10v16H75zm80-65h12v18h-12zm28 0h12v18h-12zm0 38h12v18h-12zm190-45h12v18h-12zm30 0h12v18h-12z"/></g>
+<path d="M0 520L1200 470V675H0Z" fill="url(#road)"/>
+<path d="M0 610L1200 560" stroke="#f5d77b" stroke-width="5" stroke-dasharray="70 55" opacity=".8"/>
+<!-- Uzbek flag -->
+<path d="M65 70Q180 55 300 85V230Q180 200 65 220Z" fill="#fff"/>
+<path d="M65 70Q180 55 300 85V125Q180 100 65 110Z" fill="#1686cf"/>
+<path d="M65 125Q180 115 300 140V178Q180 153 65 165Z" fill="#fff"/>
+<path d="M65 178Q180 165 300 190V230Q180 200 65 220Z" fill="#19a65a"/>
+<path d="M65 119Q180 110 300 134M65 172Q180 160 300 184" stroke="#d72d3d" stroke-width="5" fill="none"/>
+<g fill="#fff"><circle cx="100" cy="88" r="5"/><circle cx="120" cy="91" r="5"/><circle cx="140" cy="94" r="5"/><circle cx="160" cy="97" r="5"/><path d="M190 77a13 13 0 1 0 13 18 11 11 0 1 1-13-18"/></g>
+<!-- landmark dome -->
+<path d="M805 405V330Q805 245 895 225Q985 245 985 330V405Z" fill="#d7b87d" stroke="#765b3e" stroke-width="8"/>
+<path d="M825 330Q895 235 965 330Z" fill="#238ca3" stroke="#d8c08c" stroke-width="8"/>
+<path d="M895 225V190" stroke="#d8bd82" stroke-width="8"/><circle cx="895" cy="184" r="10" fill="#e5bd59"/>
+<path d="M1000 405V350Q1000 295 1060 280Q1120 295 1120 350V405Z" fill="#d9bd8d" stroke="#765b3e" stroke-width="7"/>
+<path d="M1015 350Q1060 288 1105 350Z" fill="#238ca3" stroke="#d8c08c" stroke-width="7"/>
+<!-- helicopter silhouette -->
+<g fill="#1a2837" transform="translate(440 120)"><path d="M20 45q45-35 115-12l42 20-15 20H55Q15 70 20 45Z"/><path d="M145 48l70-40 7 8-55 54z"/><path d="M70 24V8h10v16M0 7h190v5H0z"/><path d="M80 70l-10 22h70l-10-22z"/></g>
+<!-- foreground character silhouette -->
+<ellipse cx="470" cy="615" rx="220" ry="28" fill="#000" opacity=".45" filter="url(#shadow)"/>
+<path d="M260 675Q270 500 330 420Q390 365 480 390Q575 410 625 675Z" fill="#101b2b"/>
+<path d="M360 425Q365 350 440 335Q515 350 525 425L500 475H380Z" fill="#d5a477"/>
+<path d="M355 405Q360 320 445 315Q525 320 530 400L510 420Q470 370 385 420Z" fill="#10151d"/>
+<path d="M370 395L420 390M455 390L505 395" stroke="#10151d" stroke-width="18" stroke-linecap="round"/>
+<path d="M410 450h80" stroke="#8e583d" stroke-width="6"/>
+<path d="M320 470L385 440 410 675H280Z" fill="#202e40"/><path d="M525 445L590 475 640 675H510Z" fill="#202e40"/>
+<path d="M405 510h105v85H405z" fill="#f4f0e7"/><path d="M420 530h70v28h-70z" fill="#fff"/>
+<!-- car -->
+<path d="M665 520Q700 465 770 455H980Q1040 470 1080 530L1100 600H635Z" fill="url(#car)" stroke="#07131f" stroke-width="12"/>
+<path d="M755 465L805 405H930L990 465Z" fill="#152b40" stroke="#8ab7cc" stroke-width="7"/>
+<path d="M820 414h100l40 48H785Z" fill="#7eb3ca" opacity=".7"/>
+<circle cx="735" cy="590" r="42" fill="#090f18" stroke="#8d9da9" stroke-width="10"/><circle cx="735" cy="590" r="17" fill="#9ba9b3"/>
+<circle cx="1020" cy="590" r="42" fill="#090f18" stroke="#8d9da9" stroke-width="10"/><circle cx="1020" cy="590" r="17" fill="#9ba9b3"/>
+<path d="M650 535h75M1060 535h40" stroke="#d9f4ff" stroke-width="10"/>
+<text x="865" y="570" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff" text-anchor="middle">UZB 777</text>
+<!-- title -->
+<text x="650" y="105" font-family="Arial Black,Arial,sans-serif" font-size="75" font-weight="900" fill="#fff" stroke="#111820" stroke-width="14" paint-order="stroke" letter-spacing="-3">GRAND</text>
+<text x="650" y="180" font-family="Arial Black,Arial,sans-serif" font-size="75" font-weight="900" fill="#fff" stroke="#111820" stroke-width="14" paint-order="stroke" letter-spacing="-3">THEFT AUTO</text>
+<text x="770" y="280" font-family="Arial Black,Arial,sans-serif" font-size="112" font-weight="900" fill="#20a95d" stroke="#07151d" stroke-width="18" paint-order="stroke" transform="rotate(-5 900 250)">UZB</text>
+<text x="780" y="320" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#fff" letter-spacing="10">TASHKENT • UZBEKISTAN</text>
+</svg>
