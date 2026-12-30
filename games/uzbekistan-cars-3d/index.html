@@ -54,6 +54,12 @@ function car(d){
  for(let i=0;i<smoothProfile.length-1;i++)for(let j=0;j<rings;j++){
   const a=i*(rings+1)+j,b=a+rings+1;inds.push(a,b,a+1,a+1,b,b+1);
  }
+ // Render the sculpted body shell (previously its vertices were calculated but never added to the scene).
+ const bodyGeo=new THREE.BufferGeometry();
+ bodyGeo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+ bodyGeo.setIndex(inds);
+ bodyGeo.computeVertexNormals();
+ group.add(new THREE.Mesh(bodyGeo,bodyMat));
  // Roof/cabin is built from a separate side silhouette; each family has a different rake and roof length.
  const roofFront=cabinStart,roofRear=cabinEnd;
  const roofTop=roof;
