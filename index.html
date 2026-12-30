@@ -1362,6 +1362,8 @@ function launchLocal(item){
  let target;
  try{target=new URL(item.path,location.href)}catch(e){toast('O‘yin manzili noto‘g‘ri');return}
  if(!['http:','https:','blob:'].includes(target.protocol)){toast('Bu manzil turi qo‘llab-quvvatlanmaydi');return}
+ // Heavy local 3D scenes need their own full browser viewport, not the embedded player iframe.
+ if(['fp-uzbekistan-cars-3d','fp-neon-city-2100'].includes(item.id)){location.assign(target.href);return}
  // These hosted social worlds reject iframe embedding on some browsers. Open them directly instead.
  if(['fp-flyff-universe','fp-hordesio','fp-world-claudecraft','fp-mollyverse','fp-social-city'].includes(item.id)){
   toast('O‘yin alohida sahifada ochilmoqda...');
